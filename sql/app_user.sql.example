@@ -1,0 +1,16 @@
+-- Cambia la contraseña del marcador antes de ejecutar.
+-- Ejecutar como administrador de MySQL después de importar schema.sql.
+CREATE USER 'petricor_app'@'127.0.0.1' IDENTIFIED BY 'REEMPLAZAR_POR_CLAVE_LOCAL';
+
+GRANT SELECT ON petricor_restaurante.roles TO 'petricor_app'@'127.0.0.1';
+GRANT SELECT ON petricor_restaurante.categorias_menu TO 'petricor_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON petricor_restaurante.usuarios TO 'petricor_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON petricor_restaurante.platillos TO 'petricor_app'@'127.0.0.1';
+GRANT SELECT ON petricor_restaurante.mesas TO 'petricor_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON petricor_restaurante.reservaciones TO 'petricor_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON petricor_restaurante.pedidos TO 'petricor_app'@'127.0.0.1';
+GRANT SELECT, INSERT ON petricor_restaurante.pedido_detalles TO 'petricor_app'@'127.0.0.1';
+GRANT SELECT, INSERT ON petricor_restaurante.pagos TO 'petricor_app'@'127.0.0.1';
+GRANT SELECT, UPDATE ON petricor_restaurante.ingredientes TO 'petricor_app'@'127.0.0.1';
+GRANT SELECT ON petricor_restaurante.recetas TO 'petricor_app'@'127.0.0.1';
+GRANT INSERT, SELECT, UPDATE ON petricor_restaurante.movimientos_inventario TO 'petricor_app'@'127.0.0.1';

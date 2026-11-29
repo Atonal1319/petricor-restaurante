@@ -1,0 +1,326 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=red!50!black,urlcolor=blue!60!black}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ruta}[1]{\path{#1}}
+\title{Petricor Restaurante\\Proyecto Final de Desarrollo de Aplicaciones Web}
+\author{Omar Bañuelos Atonal\\Matrícula: 202319666}
+\date{29 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+\begin{center}
+Facultad de Ciencias de la Computación\\
+Benemérita Universidad Autónoma de Puebla
+\end{center}
+\vfill
+\begin{center}
+\textbf{Memoria, modelado, manuales y contrato académico}\\
+Documento elaborado en \LaTeX
+\end{center}
+\newpage
+\tableofcontents
+\newpage
+
+\section{Resumen ejecutivo}
+
+Este proyecto académico desarrolla una aplicación web para Petricor Restaurante,
+ubicado en C. 5 Pte. 105, Centro de Serdán, 75520 Cdad. Serdán, Puebla. El
+propietario identificado por el equipo es Miguel Perez Mora. Los datos de
+contacto compartidos son el teléfono 245 452 2325 y el correo
+\texttt{restaurantepetricor55@gmail.com}.
+
+La aplicación presenta la propuesta del restaurante y modela funciones de
+consulta, cuentas, reservaciones, pedidos, menú e inventario. La interfaz utiliza
+HTML, CSS mobile-first y JavaScript; el servidor utiliza PHP con PDO y la
+persistencia se modela en MariaDB/MySQL con InnoDB. Los platillos y precios se
+transcribieron de la información compartida por el equipo; desayunos, paquetes y
+bebidas no tienen productos detallados. El horario también proviene de la
+información compartida y debe cotejarse antes de una publicación comercial.
+
+\section{Modelado del proyecto}
+
+\subsection{Problema y objetivos}
+
+El proyecto organiza la información pública de Petricor y estructura un sistema
+académico para apoyar la gestión de solicitudes y operaciones. Sus objetivos son:
+\begin{itemize}
+  \item informar sobre la propuesta, ubicación y vías de contacto;
+  \item mantener una estructura clara para el menú y sus categorías;
+  \item almacenar solicitudes de reservación y datos de usuarios;
+  \item modelar pedidos, inventario, pagos manuales y reportes;
+  \item validar datos, sesiones y permisos en el servidor;
+  \item ofrecer navegación responsive, con prioridad para dispositivos móviles.
+\end{itemize}
+
+\subsection{Información confirmada y límites de contenido}
+
+La propuesta incluye desayunos, comidas, paquetes y opciones para visitar en
+pareja, en familia o con amistades. El catálogo contiene 39 platillos con sus
+precios e ingredientes transcritos de la carta compartida: entradas, tostas,
+yakimeshi, teppanyaki, ensaladas, guarniciones, pastas, platos fuertes, rollos
+salados y dulces, snacks y conos. Desayunos, bebidas y paquetes se consultan
+directamente porque no se recibieron sus productos ni precios. El horario
+compartido es lunes de 11:00 a. m. a 6:00 p. m. y martes a domingo de 9:00 a. m.
+a 9:00 p. m.; el formulario de reservación no limita automáticamente por ese
+horario.
+
+\subsection{Requisitos funcionales}
+
+\small
+\begin{longtable}{|p{1.35cm}|p{10.45cm}|p{2cm}|}
+\hline
+\textbf{ID} & \textbf{Requisito} & \textbf{Prioridad}\\ \hline
+RF-01 & Presentar identidad, propuesta, ubicación y contacto de Petricor. & Alta\\ \hline
+RF-02 & Mostrar el catálogo transcrito con categorías, ingredientes y precios; indicar que desayunos, paquetes y bebidas se consultan directamente. & Alta\\ \hline
+RF-03 & Registrar una solicitud de reservación con contacto, fecha futura, hora y personas; guardar en la base sin enviar correo ni confirmar disponibilidad. & Alta\\ \hline
+RF-04 & Registrar cuentas de cliente, iniciar sesión y cerrar sesión. & Alta\\ \hline
+RF-05 & Permitir pedidos de clientes autenticados una vez cargados los platillos verificados. & Alta\\ \hline
+RF-06 & Permitir al personal autorizado consultar pedidos y actualizar estados permitidos. & Alta\\ \hline
+RF-07 & Gestionar estados de reservación mediante transiciones válidas. & Alta\\ \hline
+RF-08 & Administrar platillos y disponibilidad desde una vista protegida. & Alta\\ \hline
+RF-09 & Modelar existencias y movimientos auditables después de cargar ingredientes y recetas reales. & Media\\ \hline
+RF-10 & Registrar manualmente un pago asociado a un pedido, sin pasarela bancaria. & Media\\ \hline
+RF-11 & Consultar ventas registradas, platillos populares e insumos bajo mínimo. & Media\\ \hline
+RF-12 & Adaptar navegación, contenido y formularios a móvil y escritorio. & Alta\\ \hline
+\end{longtable}
+\normalsize
+
+\subsection{Requisitos no funcionales}
+
+\begin{itemize}
+  \item HTML semántico, contraste legible y formularios etiquetados.
+  \item Contraseñas con \ruta{password\_hash} y consultas PDO preparadas.
+  \item Cookie \ruta{HttpOnly}/\ruta{SameSite=Lax}; atributo \ruta{Secure} con HTTPS.
+  \item Token CSRF y validación del servidor en operaciones que modifican datos.
+  \item Autorización por rol en rutas protegidas y acciones POST.
+  \item Transacciones para pedidos, cancelación, inventario y pagos.
+  \item Zona horaria de la aplicación: \ruta{America/Mexico\_City}.
+  \item Sin notificaciones de correo durante la operación actual ni las pruebas.
+\end{itemize}
+
+\subsection{Perfiles}
+
+\begin{longtable}{|p{2.6cm}|p{11.3cm}|}
+\hline
+\textbf{Perfil} & \textbf{Permisos}\\ \hline
+Visitante & Consultar páginas, menú y precios transcritos; registrar solicitud de reservación.\\ \hline
+Cliente & Crear cuenta e iniciar sesión; los pedidos requieren validación previa a producción.\\ \hline
+Mesero & Gestionar reservaciones y pedidos; registrar pagos manuales.\\ \hline
+Cocinero & Consultar pedidos y gestionar inventario.\\ \hline
+Gerente & Administrar menú, operaciones, reservaciones, inventario e informes.\\ \hline
+Administrador & Funciones de gerente; las altas de personal se hacen desde CLI.\\ \hline
+\end{longtable}
+
+\subsection{Mapa del sitio}
+
+\begin{verbatim}
+Inicio /
+|-- Menú /?page=menu
+|   |-- Entradas, tostas, yakimeshi y teppanyaki
+|   |-- Ensaladas, guarniciones, pastas y platos fuertes
+|   |-- Rollos, snacks y conos
+|   `-- Desayunos y paquetes
+|-- Sobre Petricor /?page=story
+|-- Desayunos y reuniones /?page=experiences
+|-- Contacto y ubicación /?page=contact
+|-- Solicitud de reservación /?page=reservation
+|-- Registro e inicio de sesión
+`-- Área autenticada: cuenta, pedidos y funciones de personal
+\end{verbatim}
+
+\subsection{Diagrama de navegación}
+
+\begin{verbatim}
+Inicio
+ |-- Menú --> Revisar productos y precios transcritos
+ |             `--> Consultar desayunos, paquetes y bebidas
+ |-- Sobre Petricor
+ |-- Desayunos y reuniones
+ |-- Contacto: dirección, teléfono, correo, Maps y Facebook
+ |-- Reservación --> Solicitud guardada --> Confirmación directa con el negocio
+ `-- Cuenta --> Pedidos (al habilitar productos verificados)
+      `-- Personal por rol --> Reservaciones, pedidos, menú, inventario, reportes
+\end{verbatim}
+
+\subsection{Guiones de interacción}
+
+\textbf{Consulta de menú.} La persona abre el menú y revisa los platillos,
+ingredientes y precios transcritos de la carta compartida por el equipo. Para
+desayunos, paquetes y bebidas consulta directamente al restaurante. Antes de
+habilitar pedidos en producción, el negocio debe cotejar catálogo y disponibilidad.
+
+\textbf{Solicitud de reservación.} La persona captura nombre, correo, teléfono,
+fecha/hora futura y número de personas. El servidor valida y guarda el registro
+como \ruta{solicitada}. La aplicación no envía un correo ni confirma la
+disponibilidad; la persona llama o escribe al negocio para confirmar. El personal
+puede revisar el registro en su panel.
+
+\textbf{Pedido e inventario.} El sistema conserva la lógica de cuentas, estados
+de pedidos, recetas y movimientos. El seed carga los productos y precios
+transcritos, pero para habilitar pedidos reales se debe cotejar la carta y
+disponibilidad con el negocio. No se incluyen recetas ni existencias.
+
+\textbf{Personal.} Una cuenta creada por administración accede a las vistas
+permitidas para su rol. El sistema valida autorización en servidor. El registro
+de pago es manual y no procesa una transacción bancaria.
+
+\subsection{Estructura de archivos}
+
+\begin{verbatim}
+public/                 Front controller y recursos públicos
+public/index.php        Rutas, controladores GET y vistas
+public/assets/css/      Estilos mobile-first e identidad visual
+public/assets/js/       Navegación, búsqueda y filtros
+public/assets/images/   Logotipo y fotografías publicadas por Petricor
+src/bootstrap.php       Sesión, CSRF, escapes, autorización y validadores
+src/actions.php         Acciones POST, validaciones y transacciones PDO
+src/database.php        Conexión PDO
+src/views/              Plantillas PHP por página
+sql/schema.sql          Esquema relacional InnoDB
+scripts/seed.php        Categorías y productos transcritos del menú
+scripts/create_staff.php Alta controlada de personal
+docs/                   Modelado, manuales, contrato y memoria
+\end{verbatim}
+
+\section{Modelo de datos}
+
+El esquema define doce tablas: \ruta{roles}, \ruta{usuarios},
+\ruta{categorias\_menu}, \ruta{platillos}, \ruta{ingredientes},
+\ruta{recetas}, \ruta{mesas}, \ruta{reservaciones}, \ruta{pedidos},
+\ruta{pedido\_detalles}, \ruta{pagos} y
+\ruta{movimientos\_inventario}.
+
+\begin{verbatim}
+roles 1--* usuarios
+categorias_menu 1--* platillos
+platillos *--* ingredientes (recetas)
+mesas 1--* reservaciones (mesa opcional)
+usuarios 1--* reservaciones y pedidos
+pedidos 1--* pedido_detalles *--1 platillos
+pedidos 1--0..1 pagos
+ingredientes 1--* movimientos_inventario
+\end{verbatim}
+
+El detalle de pedido conserva el precio histórico. Las relaciones y restricciones
+se implementan en InnoDB. La configuración por defecto usa una base nueva
+\ruta{petricor\_restaurante}; la base anterior \ruta{casona\_fogon} no se modifica
+ni migra automáticamente.
+
+\section{Desarrollo e instalación}
+
+\subsection{Tecnologías y seguridad}
+
+La interfaz usa HTML5, CSS3 y JavaScript; el servidor usa PHP 8.1+ y PDO; la
+persistencia utiliza MariaDB/MySQL con InnoDB. Se implementan consultas
+preparadas, hash de contraseñas, regeneración de sesión, token CSRF,
+autorización por rol y transacciones. El pedido toma el precio del catálogo del
+servidor. El consumo/reintegro de inventario depende de recetas cargadas.
+
+\subsection{Instalación local}
+
+Desde la raíz, importar el esquema y cargar las categorías y productos:
+
+\begin{verbatim}
+/usr/local/mysql/bin/mysql -h 127.0.0.1 -u root < sql/schema.sql
+DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed.php
+\end{verbatim}
+
+El esquema crea \ruta{petricor\_restaurante} y doce tablas. El seed inserta las
+categorías y los productos transcritos de la carta, sin duplicar registros
+existentes ni sobrescribir cambios. No agrega recetas ni existencias. Para
+producción deben usarse credenciales de privilegio mínimo y secretos externos al
+código; el negocio debe validar la carta antes de habilitar pedidos reales.
+
+La aplicación local puede servirse con:
+
+\begin{verbatim}
+DB_USER=root DB_PASS='' \
+/Applications/XAMPP/xamppfiles/bin/php -S 127.0.0.1:8080 -t public
+\end{verbatim}
+
+El servidor integrado de PHP es para desarrollo local, no para producción. El
+personal se crea desde CLI mediante \ruta{scripts/create\_staff.php}; no existen
+cuentas predeterminadas.
+
+\section{Manual de usuario}
+
+\subsection{Visitantes y clientes}
+
+La navegación contiene Menú, Sobre Petricor, Desayunos y reuniones, Contacto y
+Reservación. La página de menú muestra platillos y precios transcritos, además
+de la consulta directa para desayunos, paquetes y bebidas. Para reservar se
+completa el formulario; el registro queda pendiente en la base y debe
+confirmarse llamando al 245 452 2325 o escribiendo a
+\texttt{restaurantepetricor55@gmail.com}. El sitio no manda notificaciones
+automáticas.
+
+El registro e inicio de sesión están disponibles. Los pedidos deben mantenerse
+deshabilitados para operación real hasta que el catálogo y su disponibilidad
+sean cotejados con el restaurante.
+
+\subsection{Personal}
+
+Las cuentas las crea el administrador desde CLI. El personal autorizado puede
+gestionar las reservaciones y acceder a las vistas operativas. Antes de usar
+pedidos o inventario, debe verificar y cargar productos, recetas, existencias,
+unidades y costos. Registrar un pago es una anotación manual, no un cobro.
+
+\section{Contrato académico de prestación de servicios}
+
+\textbf{Estado: borrador pendiente de revisión y firma.} Este documento no
+acredita por sí solo un acuerdo comercial.
+
+\begin{itemize}
+  \item \textbf{Cliente:} Petricor Restaurante.
+  \item \textbf{Representante indicado:} Miguel Perez Mora, propietario.
+  \item \textbf{Prestador:} equipo estudiantil; completar nombres y firmas.
+  \item \textbf{Contacto:} 245 452 2325;
+        \texttt{restaurantepetricor55@gmail.com}.
+  \item \textbf{Objeto:} aplicación académica web responsive para presentar el
+        negocio y modelar información y operaciones.
+  \item \textbf{Exclusiones:} hosting, dominio, pasarela bancaria, facturación,
+        email automático, soporte productivo y operación multi-sucursal.
+  \item \textbf{Validación pendiente antes de publicación comercial:} vigencia del
+        menú y precios, ingredientes, alérgenos, paquetes, bebidas y horario.
+  \item \textbf{Entrega académica:} semana del 30 de noviembre al 4 de diciembre
+        de 2026.
+\end{itemize}
+
+\begin{verbatim}
+Cliente / representante: __________________________  Fecha: __________
+Prestador / equipo:      __________________________  Fecha: __________
+\end{verbatim}
+
+\section{Recursos visuales}
+
+La interfaz utiliza el logotipo y fotografías publicadas por Petricor
+Restaurante en Facebook, además de una fotografía atribuida al perfil de
+Restaurante Petricor en Google Maps. Los créditos y las referencias se documentan en
+\ruta{docs/creditos\_imagenes.md}. No se reutilizan fotos atribuidas a otros
+perfiles. Los archivos fotográficos heredados de Pexels no están enlazados en
+las páginas públicas actuales.
+
+\section{Entrega y verificación}
+
+El paquete académico debe incluir el código fuente en un archivo ZIP y la
+documentación en PDF con fuente LaTeX. La memoria se compila desde
+\ruta{docs/memoria.tex}. Los manuales y modelado están también disponibles en
+Markdown.
+
+La validación local consiste en revisar sintaxis PHP/JavaScript, páginas
+responsive y funciones usando datos locales. MariaDB no estuvo disponible
+durante la actualización, por lo que el esquema y el seed no se ejecutaron
+contra una base activa. No se enviaron correos, mensajes, llamadas,
+reservaciones ni pedidos al restaurante.
+
+\end{document}
