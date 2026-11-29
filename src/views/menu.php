@@ -16,6 +16,23 @@ $categoryDescriptions = [
     'Paquetes' => 'Pregunta por los paquetes disponibles.',
     'Bebidas' => 'Consulta las bebidas disponibles.',
 ];
+$dishVisuals = [
+    'Entradas' => ['/assets/images/photography/salad.jpg', 'Referencia visual'],
+    'Tostas' => ['/assets/images/petricor-facebook-03.jpg', 'Publicación oficial'],
+    'Yakimeshi' => ['/assets/images/petricor-facebook-01.jpg', 'Publicación oficial'],
+    'Teppanyaki' => ['/assets/images/petricor-facebook-01.jpg', 'Publicación oficial'],
+    'Ensaladas' => ['/assets/images/photography/salad.jpg', 'Referencia visual'],
+    'Guarniciones' => ['/assets/images/photography/steak.jpg', 'Referencia visual'],
+    'Pastas' => ['/assets/images/photography/pasta.jpg', 'Referencia visual'],
+    'Platos fuertes' => ['/assets/images/petricor-facebook-01.jpg', 'Publicación oficial'],
+    'Rollos salados' => ['/assets/images/petricor-facebook-08.jpg', 'Publicación oficial'],
+    'Rollos dulces' => ['/assets/images/petricor-facebook-08.jpg', 'Publicación oficial'],
+    'Snacks' => ['/assets/images/photography/burger.jpg', 'Referencia visual'],
+    'Conos' => ['/assets/images/petricor-facebook-08.jpg', 'Publicación oficial'],
+    'Desayunos' => ['/assets/images/photography/breakfast.jpg', 'Referencia visual'],
+    'Paquetes' => ['/assets/images/petricor-facebook-05.jpg', 'Ambiente oficial'],
+    'Bebidas' => ['/assets/images/petricor-publicacion-bebida.jpg', 'Publicación oficial'],
+];
 $categoryOrder = array_keys($categoryDescriptions);
 $availableDishes = array_values(array_filter(
     $dishes,
@@ -115,7 +132,15 @@ usort($menuCategories, static function (array $first, array $second) use ($categ
                         </header>
                         <div class="menu-catalog-grid">
                             <?php foreach ($categoryDishes as $dish): ?>
+                                <?php
+                                [$dishImage, $dishImageLabel] = $dishVisuals[$dish['categoria']] ?? ['/assets/images/petricor-plato.jpg', 'Petricor Restaurante'];
+                                ?>
                                 <article class="menu-item-card" data-menu-item data-category="<?= h($dish['categoria']) ?>" data-search="<?= h(strtolower($dish['nombre'] . ' ' . $dish['descripcion'] . ' ' . $dish['categoria'])) ?>">
+                                    <figure class="menu-item-image">
+                                        <img src="<?= h($dishImage) ?>" alt="Presentación visual de <?= h($dish['categoria']) ?> en Petricor Restaurante" loading="lazy">
+                                        <span class="menu-item-number"><?= str_pad((string) (int) $dish['id'], 2, '0', STR_PAD_LEFT) ?></span>
+                                        <span class="menu-image-caption"><?= h($dishImageLabel) ?></span>
+                                    </figure>
                                     <div class="menu-item-copy">
                                         <div class="signature-meta">
                                             <span><?= h($dish['categoria']) ?></span>

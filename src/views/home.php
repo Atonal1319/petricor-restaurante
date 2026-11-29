@@ -152,6 +152,18 @@ $offerCategories = [
                 <img src="/assets/images/petricor-publicacion-bebida.jpg" alt="Bebida con fruta en una fotografía publicada por Petricor Restaurante" loading="lazy">
                 <figcaption><span>Publicación oficial</span>Una bebida para acompañar</figcaption>
             </figure>
+            <figure class="gallery-frame">
+                <img src="/assets/images/petricor-facebook-04.jpg" alt="Interior del restaurante Petricor" loading="lazy">
+                <figcaption><span>Ambiente oficial</span>El espacio de Petricor</figcaption>
+            </figure>
+            <figure class="gallery-frame">
+                <img src="/assets/images/petricor-facebook-05.jpg" alt="Vista del interior de Petricor Restaurante" loading="lazy">
+                <figcaption><span>Ambiente oficial</span>Para compartir tu momento</figcaption>
+            </figure>
+            <figure class="gallery-frame">
+                <img src="/assets/images/photography/interior.jpg" alt="Referencia visual de ambiente contemporáneo para hospitalidad" loading="lazy">
+                <figcaption><span>Referencia visual</span>Atmosfera para disfrutar</figcaption>
+            </figure>
         </div>
     </div>
 </section>
