@@ -110,8 +110,10 @@ node --check public/assets/js/app.js
 
 Las pruebas visuales y de flujo deben usar únicamente una base local y datos
 locales. No enviar correos, mensajes, reservaciones ni pedidos al restaurante.
-MariaDB no estuvo disponible durante la actualización, por lo que el esquema y
-el seed no se ejecutaron contra una base activa.
+La instalación local se verificó con MariaDB activo en XAMPP: se creó la base
+`petricor_restaurante`, se importó el esquema y se ejecutó el seed sin modificar
+la base `casona_fogon`. El resultado local contiene 15 categorías y 39 platillos
+disponibles; no se registraron reservaciones ni pedidos de prueba.
 
 ## Limitaciones de despliegue
 
