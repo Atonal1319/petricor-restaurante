@@ -17,21 +17,45 @@ $categoryDescriptions = [
     'Bebidas' => 'Consulta las bebidas disponibles.',
 ];
 $dishVisuals = [
-    'Entradas' => ['/assets/images/photography/salad.jpg', 'Referencia visual'],
-    'Tostas' => ['/assets/images/petricor-facebook-03.jpg', 'Publicación oficial'],
-    'Yakimeshi' => ['/assets/images/petricor-facebook-01.jpg', 'Publicación oficial'],
-    'Teppanyaki' => ['/assets/images/petricor-facebook-01.jpg', 'Publicación oficial'],
-    'Ensaladas' => ['/assets/images/photography/salad.jpg', 'Referencia visual'],
-    'Guarniciones' => ['/assets/images/photography/steak.jpg', 'Referencia visual'],
-    'Pastas' => ['/assets/images/photography/pasta.jpg', 'Referencia visual'],
-    'Platos fuertes' => ['/assets/images/petricor-facebook-01.jpg', 'Publicación oficial'],
-    'Rollos salados' => ['/assets/images/petricor-facebook-08.jpg', 'Publicación oficial'],
-    'Rollos dulces' => ['/assets/images/petricor-facebook-08.jpg', 'Publicación oficial'],
-    'Snacks' => ['/assets/images/photography/burger.jpg', 'Referencia visual'],
-    'Conos' => ['/assets/images/petricor-facebook-08.jpg', 'Publicación oficial'],
-    'Desayunos' => ['/assets/images/photography/breakfast.jpg', 'Referencia visual'],
-    'Paquetes' => ['/assets/images/petricor-facebook-05.jpg', 'Ambiente oficial'],
-    'Bebidas' => ['/assets/images/petricor-publicacion-bebida.jpg', 'Publicación oficial'],
+    'Kushiagues de plátano (4 pzas)' => ['/assets/images/dishes/kushiagues.jpg', 'Referencia visual'],
+    'Brochetas de queso Gouda (6 pzas)' => ['/assets/images/dishes/gouda-brochetas.jpg', 'Referencia visual'],
+    'Tosta de jamón serrano (3 pzas)' => ['/assets/images/dishes/tosta-serrano.jpg', 'Referencia visual'],
+    'Tosta de salmón' => ['/assets/images/dishes/tosta-salmon.jpg', 'Referencia visual'],
+    'Yakimeshi de arrachera' => ['/assets/images/dishes/yakimeshi-arrachera.jpg', 'Referencia visual'],
+    'Yakimeshi de pollo' => ['/assets/images/dishes/yakimeshi-pollo.jpg', 'Referencia visual'],
+    'Yakimeshi de camarón' => ['/assets/images/dishes/yakimeshi-camaron.jpg', 'Referencia visual'],
+    'Yakimeshi mixto' => ['/assets/images/dishes/yakimeshi-mixto.jpg', 'Referencia visual'],
+    'Teppanyaki de arrachera' => ['/assets/images/dishes/teppanyaki-arrachera.jpg', 'Referencia visual'],
+    'Teppanyaki de pollo' => ['/assets/images/dishes/teppanyaki-pollo.jpg', 'Referencia visual'],
+    'Teppanyaki de camarón' => ['/assets/images/dishes/teppanyaki-camaron.jpg', 'Referencia visual'],
+    'Teppanyaki mixto' => ['/assets/images/dishes/teppanyaki-mixto.jpg', 'Referencia visual'],
+    'Ensalada Fresa' => ['/assets/images/dishes/ensalada-fresa.jpg', 'Referencia visual'],
+    'Ensalada Mango' => ['/assets/images/dishes/ensalada-mango.jpg', 'Referencia visual'],
+    'Ensalada Petricor' => ['/assets/images/dishes/ensalada-petricor.jpg', 'Referencia visual'],
+    'Papa al horno gratinada (extra)' => ['/assets/images/dishes/papa-horno.jpg', 'Referencia visual'],
+    'Calabaza al horno gratinada (extra)' => ['/assets/images/dishes/calabaza-horno.jpg', 'Referencia visual'],
+    'Verduras salteadas a la mantequilla (extra)' => ['/assets/images/dishes/verduras.jpg', 'Referencia visual'],
+    'Salmón a la plancha' => ['/assets/images/dishes/salmon-plancha.jpg', 'Referencia visual'],
+    'Arrachera a la plancha' => ['/assets/images/dishes/arrachera-plancha.jpg', 'Referencia visual'],
+    'Camarones al mojo y mantequilla' => ['/assets/images/dishes/camarones-mantequilla.jpg', 'Referencia visual'],
+    'Hamburguesa clásica' => ['/assets/images/dishes/hamburguesa-clasica.jpg', 'Referencia visual'],
+    'Hamburguesa de arrachera' => ['/assets/images/dishes/hamburguesa-arrachera.jpg', 'Referencia visual'],
+    'Hamburguesa Petricor' => ['/assets/images/dishes/hamburguesa-petricor.jpg', 'Referencia visual'],
+    'Alitas' => ['/assets/images/dishes/alitas.jpg', 'Referencia visual'],
+    'Papas a la francesa' => ['/assets/images/dishes/papas-francesa.jpg', 'Referencia visual'],
+    'Udon' => ['/assets/images/dishes/udon.jpg', 'Referencia visual'],
+    'Spaguetti boloñegsa' => ['/assets/images/dishes/spaguetti.jpg', 'Referencia visual'],
+    'Fusilli' => ['/assets/images/dishes/fusilli.jpg', 'Referencia visual'],
+    'Philadelphia' => ['/assets/images/dishes/rollo-philadelphia.jpg', 'Referencia visual'],
+    'California' => ['/assets/images/dishes/rollo-california.jpg', 'Referencia visual'],
+    'Empanizado' => ['/assets/images/dishes/rollo-empanizado.jpg', 'Referencia visual'],
+    'Salmón' => ['/assets/images/dishes/rollo-salmon.jpg', 'Referencia visual'],
+    'Piña' => ['/assets/images/dishes/rollo-pina.jpg', 'Referencia visual'],
+    'Fresa' => ['/assets/images/dishes/rollo-fresa.jpg', 'Referencia visual'],
+    'Mango' => ['/assets/images/dishes/rollo-mango.jpg', 'Referencia visual'],
+    'Cono de cangrejo' => ['/assets/images/dishes/cono-cangrejo.jpg', 'Referencia visual'],
+    'Cono de camarón' => ['/assets/images/dishes/cono-camaron.jpg', 'Referencia visual'],
+    'Cono de surimi' => ['/assets/images/dishes/cono-surimi.jpg', 'Referencia visual'],
 ];
 $categoryOrder = array_keys($categoryDescriptions);
 $availableDishes = array_values(array_filter(
@@ -133,11 +157,11 @@ usort($menuCategories, static function (array $first, array $second) use ($categ
                         <div class="menu-catalog-grid">
                             <?php foreach ($categoryDishes as $dish): ?>
                                 <?php
-                                [$dishImage, $dishImageLabel] = $dishVisuals[$dish['categoria']] ?? ['/assets/images/petricor-plato.jpg', 'Petricor Restaurante'];
+                                [$dishImage, $dishImageLabel] = $dishVisuals[$dish['nombre']] ?? ['/assets/images/petricor-plato.jpg', 'Fotografía de Petricor'];
                                 ?>
                                 <article class="menu-item-card" data-menu-item data-category="<?= h($dish['categoria']) ?>" data-search="<?= h(strtolower($dish['nombre'] . ' ' . $dish['descripcion'] . ' ' . $dish['categoria'])) ?>">
                                     <figure class="menu-item-image">
-                                        <img src="<?= h($dishImage) ?>" alt="Presentación visual de <?= h($dish['categoria']) ?> en Petricor Restaurante" loading="lazy">
+                                        <img src="<?= h($dishImage) ?>" alt="Referencia visual de <?= h($dish['nombre']) ?>" loading="lazy">
                                         <span class="menu-item-number"><?= str_pad((string) (int) $dish['id'], 2, '0', STR_PAD_LEFT) ?></span>
                                         <span class="menu-image-caption"><?= h($dishImageLabel) ?></span>
                                     </figure>

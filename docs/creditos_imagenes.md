@@ -21,6 +21,7 @@ propios incluidos en el sitio.
 | `public/assets/images/petricor-facebook-07.jpg` | Publicación visible en el perfil público oficial de Petricor Restaurante. | Recurso oficial conservado para futura ampliación. |
 | `public/assets/images/petricor-facebook-08.jpg` | Publicación visible en el perfil público oficial de Petricor Restaurante. | Promoción de sushi y rollos. |
 | `public/assets/images/photography/*.jpg` | Fotografías de [Unsplash](https://unsplash.com/license), utilizadas como referencias visuales generales hasta que el negocio proporcione imágenes específicas. | Ambientes y categorías del menú; no representan afirmaciones sobre platillos concretos. |
+| `public/assets/images/dishes/*.jpg` | Referencias visuales obtenidas de [Unsplash](https://unsplash.com/license). | Una imagen asignada por nombre de platillo en el menú. Son ilustrativas y no reemplazan fotografías aprobadas por el negocio para cada preparación. |
 
 No se reutilizan fotografías de Google Maps atribuidas a otros perfiles. Las
 imágenes heredadas de Pexels permanecen en la carpeta de recursos del proyecto,
