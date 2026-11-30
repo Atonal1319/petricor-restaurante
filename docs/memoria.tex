@@ -188,6 +188,7 @@ src/database.php        Conexión PDO
 src/views/              Plantillas PHP por página
 sql/schema.sql          Esquema relacional InnoDB
 scripts/seed.php        Categorías y productos transcritos del menú
+scripts/seed_demo.php   Cuenta opcional de demostración local (rol cliente)
 scripts/create_staff.php Alta controlada de personal
 docs/                   Modelado, manuales, contrato y memoria
 \end{verbatim}
@@ -233,13 +234,16 @@ Desde la raíz, importar el esquema y cargar las categorías y productos:
 \begin{verbatim}
 /usr/local/mysql/bin/mysql -h 127.0.0.1 -u root < sql/schema.sql
 DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed.php
+DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed_demo.php
 \end{verbatim}
 
 El esquema crea \ruta{petricor\_restaurante} y doce tablas. El seed inserta las
 categorías y los productos transcritos de la carta, sin duplicar registros
 existentes ni sobrescribir cambios. No agrega recetas ni existencias. Para
 producción deben usarse credenciales de privilegio mínimo y secretos externos al
-código; el negocio debe validar la carta antes de habilitar pedidos reales.
+código; el negocio debe validar la carta antes de habilitar pedidos reales. El
+seed opcional de demostración crea una sola cuenta cliente local y no genera
+pedidos, reservaciones, pagos ni correos.
 
 La aplicación local puede servirse con:
 
@@ -250,7 +254,9 @@ DB_USER=root DB_PASS='' \
 
 El servidor integrado de PHP es para desarrollo local, no para producción. El
 personal se crea desde CLI mediante \ruta{scripts/create\_staff.php}; no existen
-cuentas predeterminadas.
+cuentas predeterminadas para personal. La cuenta opcional de cliente es
+\texttt{cliente.demo@example.test}, con contraseña
+\texttt{PetricorDemo26!}; solo debe usarse en una base local de revisión.
 
 \section{Manual de usuario}
 
@@ -305,13 +311,15 @@ Prestador / equipo:      __________________________  Fecha: __________
 
 La interfaz utiliza el logotipo y fotografías publicadas por Petricor
 Restaurante en Facebook, además de una fotografía atribuida al perfil de
-Restaurante Petricor en Google Maps. Los créditos y las referencias se documentan en
-\ruta{docs/creditos\_imagenes.md}. No se reutilizan fotos atribuidas a otros
-perfiles. Los archivos fotográficos heredados de Pexels no están enlazados en
-las páginas públicas actuales. Se incorporaron referencias de Unsplash asignadas
-por nombre de platillo, identificadas como ilustrativas. No representan
-fotografías oficiales ni sustituyen imágenes aprobadas por el negocio hasta
-confirmar que la correspondencia visual y el nombre sean correctos.
+Restaurante Petricor en Google Maps. Las imágenes del catálogo se reemplazaron
+por referencias visuales distintas encontradas por nombre o tipo de preparación
+en Unsplash y Flickr; sus autores y licencias se registran en
+\ruta{docs/creditos\_imagenes.md}. No representan fotografías oficiales ni
+garantizan la receta o presentación exacta de Petricor. La página del menú
+conserva la etiqueta \textit{Referencia visual} en cada tarjeta. Se deben
+sustituir por fotografías propias autorizadas cuando el restaurante las
+proporcione. No se reutilizan fotos atribuidas a otros perfiles. Los archivos
+heredados de Pexels no están enlazados en las páginas públicas actuales.
 
 \section{Entrega y verificación}
 
@@ -323,8 +331,9 @@ Markdown.
 La validación local consiste en revisar sintaxis PHP/JavaScript, páginas
 responsive y funciones usando datos locales. La instalación local comprobó
 MariaDB activo en XAMPP: se creó la base \ruta{petricor\_restaurante}, se
-importó el esquema y se cargaron 15 categorías y 39 platillos. No se modificó
-\ruta{casona\_fogon} ni se registraron reservaciones o pedidos de prueba. No se
-enviaron correos, mensajes, llamadas, reservaciones ni pedidos al restaurante.
+importó el esquema, se cargaron 15 categorías y 39 platillos, y se agregó una
+cuenta cliente de demostración. No se modificó \ruta{casona\_fogon} ni se
+registraron reservaciones o pedidos de prueba. No se enviaron correos, mensajes,
+llamadas, reservaciones ni pedidos al restaurante.
 
 \end{document}

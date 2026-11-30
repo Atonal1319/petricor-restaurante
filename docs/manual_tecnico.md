@@ -26,6 +26,17 @@ el restaurante antes de habilitar pedidos en producción. No reutilices la
 antigua base de Casona para Petricor sin una migración revisada que preserve
 pedidos, reservaciones, movimientos y relaciones históricas.
 
+Para revisión académica local, crea una cuenta de cliente de demostración:
+
+```bash
+DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed_demo.php
+```
+
+Credenciales: `cliente.demo@example.test` / `PetricorDemo26!`. El seed agrega
+solo esa cuenta con rol `cliente`; no genera actividad operativa ni envía
+correos. Si ya existe, no modifica la cuenta ni restablece su contraseña. No lo
+ejecutes en producción.
+
 Para una instalación productiva, crea un usuario MySQL dedicado con privilegios
 mínimos y configura `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASS` en el
 entorno del proceso PHP. La configuración de `root` sin contraseña es solamente
@@ -34,8 +45,8 @@ una comodidad de XAMPP local. El modelo de permisos se encuentra en
 
 ## Crear una cuenta administrativa
 
-No se incluye una cuenta ni contraseña por defecto. Crea la cuenta desde una
-terminal interactiva; el script oculta la contraseña:
+No se incluye una cuenta de personal ni contraseña por defecto. Crea la cuenta
+desde una terminal interactiva; el script oculta la contraseña:
 
 ```bash
 /Applications/XAMPP/xamppfiles/bin/php scripts/create_staff.php
@@ -71,6 +82,7 @@ src/config.php          Conexión por defecto a petricor_restaurante
 src/views/              Plantillas PHP por página
 sql/schema.sql          Esquema InnoDB
 scripts/seed.php        Categorías y catálogo transcrito de Petricor
+scripts/seed_demo.php   Cuenta local de demostración (opcional)
 scripts/create_staff.php Alta controlada de personal desde CLI
 docs/                   Modelado, manuales, contrato y memoria LaTeX
 ```
@@ -113,7 +125,8 @@ locales. No enviar correos, mensajes, reservaciones ni pedidos al restaurante.
 La instalación local se verificó con MariaDB activo en XAMPP: se creó la base
 `petricor_restaurante`, se importó el esquema y se ejecutó el seed sin modificar
 la base `casona_fogon`. El resultado local contiene 15 categorías y 39 platillos
-disponibles; no se registraron reservaciones ni pedidos de prueba.
+disponibles y una cuenta cliente de demostración; no se registraron
+reservaciones ni pedidos de prueba.
 
 ## Limitaciones de despliegue
 

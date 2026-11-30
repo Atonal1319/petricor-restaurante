@@ -32,6 +32,13 @@
    sido verificados y cargados por el equipo. No realices pedidos de prueba.
 4. Usa **Salir** al terminar, especialmente en un equipo compartido.
 
+### Acceso de demostración local
+
+Después de ejecutar `scripts/seed_demo.php`, puedes iniciar sesión con
+`cliente.demo@example.test` y la contraseña `PetricorDemo26!`. Es una cuenta
+académica de rol cliente, solo para la base local; no representa a una persona
+real. No crea pedidos ni reservaciones y no envía correos.
+
 ## Personal
 
 Las cuentas de personal las crea el administrador desde la terminal; no existe

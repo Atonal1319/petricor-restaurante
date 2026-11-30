@@ -28,6 +28,20 @@ recetas, existencias ni mesas. No apuntes esta versión a una base antigua sin
 preparar y revisar una migración que preserve pedidos, reservas y movimientos
 históricos.
 
+### Cuenta de demostración local
+
+Para revisar el inicio de sesión, ejecuta este seed opcional después del esquema
+y del catálogo:
+
+```bash
+DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed_demo.php
+```
+
+Acceso: `cliente.demo@example.test` / `PetricorDemo26!`. Crea únicamente una
+cuenta con rol `cliente`; no crea pedidos, reservaciones, pagos ni existencias,
+y no envía correos. Es idempotente y no cambia la contraseña de una cuenta
+existente. Úsala solo en la base local de revisión, nunca en producción.
+
 En instalaciones distintas a XAMPP ajusta `DB_HOST`, `DB_PORT`, `DB_NAME`,
 `DB_USER` y `DB_PASS`. La cuenta `root` sin contraseña se usa únicamente como
 comodidad local; nunca en producción. Como alternativa, prepara un usuario
@@ -113,7 +127,7 @@ tectonic memoria.tex
 public/       Páginas y recursos accesibles desde el navegador
 src/          Sesión, PDO, acciones y vistas PHP
 sql/          Esquema relacional InnoDB
-scripts/      Catálogo inicial y alta controlada de personal
+scripts/      Catálogo, cuenta demo opcional y alta de personal
 docs/         Modelado, manuales, contrato y memoria
 ```
 
