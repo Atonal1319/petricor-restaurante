@@ -41,10 +41,20 @@ $monthSales = 0;
 $lowStock = 0;
 $pendingReservations = 0;
 
+$recentPayments = [];
+$unpaidOrders = [];
+
 try {
     $pdo = requireDatabase();
     if ($requestMethod === 'POST') {
-        handlePost($pdo);
+        try {
+            handlePost($pdo);
+        } catch (InvalidArgumentException $error) {
+            $errorMessage = $error->getMessage();
+            if (http_response_code() === 200) {
+                http_response_code(400);
+            }
+        }
     }
 
     $user = currentUser();
@@ -82,14 +92,22 @@ try {
         $staffRoles = ['administrador', 'gerente', 'mesero', 'cocinero'];
         if (in_array($user['role'], $staffRoles, true)) {
             $orders = $pdo->query(
-                'SELECT p.*, u.nombre AS cliente
-                 FROM pedidos p LEFT JOIN usuarios u ON u.id = p.usuario_id
+                'SELECT p.*, u.nombre AS cliente,
+                        pg.metodo AS pago_metodo, pg.importe AS pago_importe,
+                        pg.referencia AS pago_referencia, pg.pagado_en
+                 FROM pedidos p
+                 LEFT JOIN usuarios u ON u.id = p.usuario_id
+                 LEFT JOIN pagos pg ON pg.pedido_id = p.id
                  ORDER BY p.creado_en DESC LIMIT 100'
             )->fetchAll();
         } else {
             $statement = $pdo->prepare(
-                'SELECT p.*, u.nombre AS cliente FROM pedidos p
+                'SELECT p.*, u.nombre AS cliente,
+                        pg.metodo AS pago_metodo, pg.importe AS pago_importe,
+                        pg.referencia AS pago_referencia, pg.pagado_en
+                 FROM pedidos p
                  LEFT JOIN usuarios u ON u.id = p.usuario_id
+                 LEFT JOIN pagos pg ON pg.pedido_id = p.id
                  WHERE p.usuario_id = ? ORDER BY p.creado_en DESC LIMIT 100'
             );
             $statement->execute([$user['id']]);
@@ -148,9 +166,23 @@ try {
         $pendingReservations = (int) $pdo->query(
             "SELECT COUNT(*) FROM reservaciones WHERE estado = 'solicitada'"
         )->fetchColumn();
+        $unpaidOrders = $pdo->query(
+            "SELECT p.id, p.tipo, p.estado, p.total, p.creado_en, u.nombre AS cliente
+             FROM pedidos p
+             LEFT JOIN pagos pg ON pg.pedido_id = p.id
+             LEFT JOIN usuarios u ON u.id = p.usuario_id
+             WHERE pg.id IS NULL AND p.estado <> 'cancelado'
+             ORDER BY p.id DESC LIMIT 25"
+        )->fetchAll();
+        $recentPayments = $pdo->query(
+            'SELECT pg.pedido_id, pg.metodo, pg.importe, pg.referencia, pg.pagado_en,
+                    u.nombre AS cliente
+             FROM pagos pg
+             JOIN pedidos p ON p.id = pg.pedido_id
+             LEFT JOIN usuarios u ON u.id = p.usuario_id
+             ORDER BY pg.id DESC LIMIT 25'
+        )->fetchAll();
     }
-} catch (InvalidArgumentException $error) {
-    $errorMessage = $error->getMessage();
 } catch (PDOException $error) {
     error_log($error->getMessage());
     http_response_code(500);

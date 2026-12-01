@@ -13,7 +13,7 @@
 Desde la raíz del proyecto:
 
 ```bash
-/usr/local/mysql/bin/mysql -h 127.0.0.1 -u root < sql/schema.sql
+/Applications/XAMPP/xamppfiles/bin/mysql --protocol=tcp -h127.0.0.1 -P3306 -u root < sql/schema.sql
 DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed.php
 ```
 
@@ -28,16 +28,21 @@ con el restaurante antes de habilitar pedidos en producción. No reutilices la
 antigua base de Casona para Petricor sin una migración revisada que preserve
 pedidos, reservaciones, movimientos y relaciones históricas.
 
-Para revisión académica local, crea una cuenta de cliente de demostración:
+Para preparar la base local de demostración después de cargar el catálogo:
 
 ```bash
 DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed_demo.php
 ```
 
-Credenciales: `cliente.demo@example.test` / `PetricorDemo26!`. El seed agrega
-solo esa cuenta con rol `cliente`; no genera actividad operativa ni envía
-correos. Si ya existe, no modifica la cuenta ni restablece su contraseña. No lo
-ejecutes en producción.
+El seed crea las cuentas de cliente y administrador demo, tres reservaciones,
+cuatro pedidos (dos con pagos al cargarse por primera vez), dos mesas, cuatro
+insumos con movimientos de entrada y cuatro recetas de muestra. Las cuentas son
+`cliente.demo@example.test` /
+`PetricorDemo26!` y `administrador.demo@example.test` / `PetricorAdmin26!`.
+Los datos están marcados como demo; las recetas e insumos no representan datos
+confirmados del restaurante. Es idempotente y no restablece contraseñas de
+cuentas existentes. No envía correos ni contacta servicios externos. Solo debe
+ejecutarse en una base local de revisión.
 
 Para una instalación productiva, crea un usuario MySQL dedicado con privilegios
 mínimos y configura `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASS` en el
@@ -45,10 +50,10 @@ entorno del proceso PHP. La configuración de `root` sin contraseña es solament
 una comodidad de XAMPP local. El modelo de permisos se encuentra en
 `sql/app_user.sql.example`; cambia la contraseña marcadora antes de usarlo.
 
-## Crear una cuenta administrativa
+## Crear otra cuenta de personal
 
-No se incluye una cuenta de personal ni contraseña por defecto. Crea la cuenta
-desde una terminal interactiva; el script oculta la contraseña:
+Para una cuenta distinta a la de demostración, créala desde una terminal
+interactiva; el script oculta la contraseña:
 
 ```bash
 /Applications/XAMPP/xamppfiles/bin/php scripts/create_staff.php
@@ -84,7 +89,8 @@ src/config.php          Conexión por defecto a petricor_restaurante
 src/views/              Plantillas PHP por página
 sql/schema.sql          Esquema InnoDB
 scripts/seed.php        Categorías y catálogo transcrito de Petricor
-scripts/seed_demo.php   Cuenta local de demostración (opcional)
+scripts/seed_demo.php   Cuentas y actividad local de demostración
+scripts/simular_pago.php Registro simulado de pago desde CLI
 scripts/create_staff.php Alta controlada de personal desde CLI
 docs/                   Modelado, manuales, contrato y memoria LaTeX
 ```
@@ -106,14 +112,42 @@ administrativas y acciones POST vuelven a verificar permisos por rol.
 - Cancelación previa a la entrega: transición, reintegro de ingredientes y
   movimientos se escriben en una transacción cuando existen recetas asociadas.
 - Ajuste de existencias: bloqueo `FOR UPDATE`, actualización y auditoría.
-- Pago: se bloquea el pedido; una restricción `UNIQUE` evita duplicarlo.
+- Pago: se bloquea el pedido; una restricción `UNIQUE` evita más de un registro
+  por pedido. El pago es una anotación interna; no se llama a un banco o
+  procesador.
 
-El seed carga platillos y precios, pero no recetas ni existencias. No habilites
-pedidos o inventario real hasta cotejar el catálogo y su operación con el
-negocio. El horario mostrado en la interfaz no restringe las solicitudes de
-reservación: el formulario solo valida que la fecha y hora sean futuras. Guarda
-en base, pero no notifica al restaurante. No se deben enviar solicitudes de
-prueba al negocio.
+El seed de catálogo carga platillos y precios. El seed demo agrega recetas e
+insumos ficticios con prefijo `[DEMO]`, solo para probar pedidos, consumo y
+alertas en local. No habilites pedidos o inventario real hasta cotejar el
+catálogo y sus recetas con el negocio. El horario mostrado en la interfaz no
+restringe las solicitudes de reservación: el formulario solo valida que la
+fecha y hora sean futuras. Guarda en base, pero no notifica al restaurante.
+Los registros demo usan emails `example.test` y teléfonos ficticios.
+
+## Pago simulado por CLI
+
+El simulador comparte la función transaccional que usa el formulario interno de
+pagos. Se ejecuta solo con PHP CLI; comprueba el pedido, el estado y el total
+exacto antes de insertar el pago. El ID de referencia permite reconocer una
+repetición idéntica y la restricción única de `pagos.pedido_id` evita duplicados:
+
+```bash
+/Applications/XAMPP/xamppfiles/bin/mysql --protocol=tcp -h127.0.0.1 -P3306 -u root petricor_restaurante -e \
+"SELECT p.id, p.estado, p.total, pg.referencia
+ FROM pedidos p LEFT JOIN pagos pg ON pg.pedido_id = p.id
+ JOIN pedido_detalles d ON d.pedido_id = p.id
+ WHERE d.observaciones LIKE 'DEMO-LOCAL:%' AND pg.id IS NULL
+ GROUP BY p.id, p.estado, p.total, pg.referencia;"
+
+DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php \
+  scripts/simular_pago.php ID_PEDIDO REF-DEMO-001 TOTAL_EXACTO efectivo
+```
+
+Sustituye los marcadores por el ID y el total consultados. Repite el comando con
+los mismos valores para verificar que no duplique el pago.
+El método `tarjeta` solo clasifica el registro; el script no recibe números de
+tarjeta, no necesita un token bancario ni simula autorización externa. El token
+CSRF se usa únicamente en los formularios web autenticados.
 
 ## Comprobaciones locales
 
@@ -122,13 +156,16 @@ find . -name '*.php' -print0 | xargs -0 -n1 /Applications/XAMPP/xamppfiles/bin/p
 node --check public/assets/js/app.js
 ```
 
-Las pruebas visuales y de flujo deben usar únicamente una base local y datos
-locales. No enviar correos, mensajes, reservaciones ni pedidos al restaurante.
+Las pruebas visuales y de flujo deben usar únicamente la base local y los
+registros con marcador `DEMO-LOCAL`. No enviar correos, mensajes, reservaciones
+ni pedidos al restaurante.
 La instalación local se verificó con MariaDB activo en XAMPP: se creó la base
 `petricor_restaurante`, se importó el esquema y se ejecutó el seed sin modificar
-la base `casona_fogon`. El resultado local contiene 14 categorías y 49 platillos
-disponibles y una cuenta cliente de demostración; no se registraron
-reservaciones ni pedidos de prueba.
+la base `casona_fogon`. El catálogo contiene 14 categorías y 49 platillos
+disponibles. `scripts/seed_demo.php` agrega de forma idempotente dos cuentas,
+tres reservaciones, cuatro pedidos, dos pagos iniciales, dos mesas, cuatro
+insumos y su historial de movimientos. Después de una simulación CLI, el pago
+de ese pedido queda registrado y no se revierte al volver a ejecutar el seed.
 
 ## Limitaciones de despliegue
 

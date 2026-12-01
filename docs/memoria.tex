@@ -14,7 +14,7 @@
 \newcommand{\ruta}[1]{\path{#1}}
 \title{Petricor Restaurante\\Proyecto Final de Desarrollo de Aplicaciones Web}
 \author{Omar Bañuelos Atonal\\Matrícula: 202319666}
-\date{29 de noviembre de 2026}
+\date{1 de diciembre de 2026}
 
 \begin{document}
 \maketitle
@@ -179,16 +179,20 @@ de pago es manual y no procesa una transacción bancaria.
 \begin{verbatim}
 public/                 Front controller y recursos públicos
 public/index.php        Rutas, controladores GET y vistas
+public/robots.txt       Directivas de rastreo para buscadores
+public/sitemap.xml      Mapa XML de páginas públicas
 public/assets/css/      Estilos mobile-first e identidad visual
-public/assets/js/       Navegación, búsqueda y filtros
+public/assets/js/       Navegación, filtros y validaciones de usuario
 public/assets/images/   Logotipo y fotografías publicadas por Petricor
 src/bootstrap.php       Sesión, CSRF, escapes, autorización y validadores
 src/actions.php         Acciones POST, validaciones y transacciones PDO
+src/payments.php        Registro transaccional de pagos compartido
 src/database.php        Conexión PDO
 src/views/              Plantillas PHP por página
 sql/schema.sql          Esquema relacional InnoDB
 scripts/seed.php        Categorías y productos transcritos del menú
-scripts/seed_demo.php   Cuenta opcional de demostración local (rol cliente)
+scripts/seed_demo.php   Cuentas y registros de demostración local
+scripts/simular_pago.php Pago simulado por CLI, sin pasarela bancaria
 scripts/create_staff.php Alta controlada de personal
 docs/                   Modelado, manuales, contrato y memoria
 \end{verbatim}
@@ -232,7 +236,8 @@ servidor. El consumo/reintegro de inventario depende de recetas cargadas.
 Desde la raíz, importar el esquema y cargar las categorías y productos:
 
 \begin{verbatim}
-/usr/local/mysql/bin/mysql -h 127.0.0.1 -u root < sql/schema.sql
+/Applications/XAMPP/xamppfiles/bin/mysql --protocol=tcp \
+  -h127.0.0.1 -P3306 -u root < sql/schema.sql
 DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed.php
 DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed_demo.php
 \end{verbatim}
@@ -242,8 +247,13 @@ categorías y los productos transcritos de la carta, sin duplicar registros
 existentes ni sobrescribir cambios. No agrega recetas ni existencias. Para
 producción deben usarse credenciales de privilegio mínimo y secretos externos al
 código; el negocio debe validar la carta antes de habilitar pedidos reales. El
-seed opcional de demostración crea una sola cuenta cliente local y no genera
-pedidos, reservaciones, pagos ni correos.
+seed de demostración es idempotente y crea dos cuentas locales, tres
+reservaciones, cuatro pedidos, dos pagos iniciales, dos mesas, cuatro insumos,
+cuatro recetas y sus movimientos de inventario. Los insumos y recetas tienen
+marcas \texttt{[DEMO]} y cantidades ficticias; no representan la operación real.
+Las cuentas son \texttt{cliente.demo@example.test} /
+\texttt{PetricorDemo26!} y \texttt{administrador.demo@example.test} /
+\texttt{PetricorAdmin26!}. El seed no restablece contraseñas ni envía correos.
 
 La aplicación local puede servirse con:
 
@@ -253,10 +263,9 @@ DB_USER=root DB_PASS='' \
 \end{verbatim}
 
 El servidor integrado de PHP es para desarrollo local, no para producción. El
-personal se crea desde CLI mediante \ruta{scripts/create\_staff.php}; no existen
-cuentas predeterminadas para personal. La cuenta opcional de cliente es
-\texttt{cliente.demo@example.test}, con contraseña
-\texttt{PetricorDemo26!}; solo debe usarse en una base local de revisión.
+personal adicional se crea desde CLI mediante
+\ruta{scripts/create\_staff.php}. Las cuentas demo solo deben usarse en una
+base local de revisión.
 
 \section{Manual de usuario}
 
@@ -276,10 +285,19 @@ sean cotejados con el restaurante.
 
 \subsection{Personal}
 
-Las cuentas las crea el administrador desde CLI. El personal autorizado puede
-gestionar las reservaciones y acceder a las vistas operativas. Antes de usar
-pedidos o inventario, debe verificar y cargar productos, recetas, existencias,
-unidades y costos. Registrar un pago es una anotación manual, no un cobro.
+La cuenta de administrador demo permite revisar las vistas operativas. El
+personal autorizado puede gestionar reservaciones y pedidos. Antes de usar
+pedidos o inventario reales, debe verificar y cargar productos, recetas,
+existencias, unidades y costos. Registrar un pago es una anotación manual, no
+un cobro.
+
+\subsection{Pago simulado desde terminal}
+
+\ruta{scripts/simular\_pago.php} acepta un identificador de pedido, una
+referencia local, el importe exacto y el método. Comprueba el total y registra
+el pago en una transacción; repetir los mismos datos no duplica el registro.
+No conecta con bancos, no procesa tarjetas ni solicita tokens financieros.
+El token CSRF pertenece a las sesiones de los formularios web.
 
 \section{Contrato académico de prestación de servicios}
 
@@ -328,12 +346,15 @@ documentación en PDF con fuente LaTeX. La memoria se compila desde
 \ruta{docs/memoria.tex}. Los manuales y modelado están también disponibles en
 Markdown.
 
-La validación local consiste en revisar sintaxis PHP/JavaScript, páginas
-responsive y funciones usando datos locales. La instalación local comprobó
-MariaDB activo en XAMPP: se creó la base \ruta{petricor\_restaurante}, se
-importó el esquema, se cargaron 14 categorías y 49 platillos, y se agregó una
-cuenta cliente de demostración. No se modificó \ruta{casona\_fogon} ni se
-registraron reservaciones o pedidos de prueba. No se enviaron correos, mensajes,
-llamadas, reservaciones ni pedidos al restaurante.
+La validación local revisó sintaxis PHP, páginas protegidas, acceso con la cuenta
+administrativa demo y persistencia en MariaDB. El catálogo contiene 14
+categorías y 49 platillos. El seed idempotente genera tres reservaciones, cuatro
+pedidos, dos pagos iniciales, dos mesas, cuatro insumos, cuatro recetas y ocho
+movimientos. La prueba CLI confirmó un pago local, rechazó un importe incorrecto
+y verificó que repetir el mismo evento no duplica el registro. Queda un pedido
+sin pago para repetir la demostración. No se modificó
+\ruta{casona\_fogon} ni se enviaron correos, mensajes o solicitudes al
+restaurante. Los pagos, recetas y cuentas demo son locales y no equivalen a
+transacciones bancarias ni datos comerciales reales.
 
 \end{document}

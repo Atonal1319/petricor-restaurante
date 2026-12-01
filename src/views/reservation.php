@@ -15,7 +15,7 @@
                 <figcaption>Fotografía publicada por Petricor Restaurante</figcaption>
             </figure>
         </div>
-        <form method="post" class="form-card form-grid">
+        <form method="post" class="form-card form-grid" data-validate="reservation">
             <div class="form-card-heading full">
                 <span>Tu visita</span>
                 <p>Completa tus datos y preferencias.</p>
@@ -29,6 +29,7 @@
             <label>Hora solicitada<input type="time" name="hora" required></label>
             <label>Número de personas<select name="personas" required><?php for ($i = 1; $i <= 20; $i++): ?><option value="<?= $i ?>"><?= $i ?> <?= $i === 1 ? 'persona' : 'personas' ?></option><?php endfor; ?></select></label>
             <label class="full">Notas para recibirte<textarea name="notas" maxlength="300" rows="3" placeholder="Alergias, celebración u otra preferencia"></textarea></label>
+            <p class="form-feedback full" data-form-feedback role="alert" hidden></p>
             <button class="button full" type="submit">Solicitar reservación <span aria-hidden="true">↗</span></button>
             <p class="form-hint full">Tus datos se guardan en la base de datos de este sitio para gestionar la solicitud. Para confirmar, contacta directamente al restaurante.</p>
         </form>

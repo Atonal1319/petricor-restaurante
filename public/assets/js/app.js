@@ -128,3 +128,105 @@ for (const filter of menuFilters) {
 }
 
 menuSearch?.addEventListener('input', filterMenu);
+
+for (const toggleButton of document.querySelectorAll('[data-toggle-password]')) {
+    toggleButton.addEventListener('click', () => {
+        const wrapper = toggleButton.closest('.password-field');
+        const input = wrapper?.querySelector('input');
+        if (!(input instanceof HTMLInputElement)) return;
+
+        const reveal = input.type === 'password';
+        input.type = reveal ? 'text' : 'password';
+        toggleButton.textContent = reveal ? 'Ocultar' : 'Mostrar';
+        toggleButton.setAttribute('aria-pressed', String(reveal));
+    });
+}
+
+const registerForm = document.querySelector('form[data-validate="register"]');
+const passwordMeter = document.querySelector('[data-password-meter]');
+const registerPassword = registerForm?.querySelector('input[name="password"]');
+
+if (registerPassword instanceof HTMLInputElement && passwordMeter) {
+    const updateMeter = () => {
+        const length = registerPassword.value.length;
+        const valid = length >= 12 && length <= 72;
+        passwordMeter.textContent = `${length} / 12–72 caracteres${valid ? ' · longitud válida' : ''}`;
+        passwordMeter.classList.toggle('is-valid', valid);
+    };
+    registerPassword.addEventListener('input', updateMeter);
+    updateMeter();
+}
+
+function showFormFeedback(form, message) {
+    const feedback = form.querySelector('[data-form-feedback]');
+    if (!(feedback instanceof HTMLElement)) return;
+    if (message === '') {
+        feedback.textContent = '';
+        feedback.hidden = true;
+    } else {
+        feedback.textContent = message;
+        feedback.hidden = false;
+    }
+}
+
+for (const form of document.querySelectorAll('form[data-validate]')) {
+    form.addEventListener('submit', (event) => {
+        const mode = form.getAttribute('data-validate');
+        const emailInput = form.querySelector('input[name="email"]');
+        const email = emailInput instanceof HTMLInputElement ? emailInput.value.trim() : '';
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (mode === 'login') {
+            const passwordInput = form.querySelector('input[name="password"]');
+            const password = passwordInput instanceof HTMLInputElement ? passwordInput.value : '';
+            if (!emailValid || password === '') {
+                event.preventDefault();
+                showFormFeedback(form, 'Ingresa un correo electrónico válido y tu contraseña.');
+                return;
+            }
+        } else if (mode === 'register') {
+            const nameInput = form.querySelector('input[name="nombre"]');
+            const passwordInput = form.querySelector('input[name="password"]');
+            const name = nameInput instanceof HTMLInputElement ? nameInput.value.trim() : '';
+            const password = passwordInput instanceof HTMLInputElement ? passwordInput.value : '';
+            if (name.length < 3 || !emailValid || password.length < 12 || password.length > 72) {
+                event.preventDefault();
+                showFormFeedback(form, 'Revisa tu nombre (mínimo 3 caracteres), correo válido y contraseña (12 a 72 caracteres).');
+                return;
+            }
+        } else if (mode === 'reservation') {
+            const nameInput = form.querySelector('input[name="nombre"]');
+            const phoneInput = form.querySelector('input[name="telefono"]');
+            const dateInput = form.querySelector('input[name="fecha"]');
+            const timeInput = form.querySelector('input[name="hora"]');
+            const name = nameInput instanceof HTMLInputElement ? nameInput.value.trim() : '';
+            const phone = phoneInput instanceof HTMLInputElement ? phoneInput.value.trim() : '';
+            const dateVal = dateInput instanceof HTMLInputElement ? dateInput.value : '';
+            const timeVal = timeInput instanceof HTMLInputElement ? timeInput.value : '';
+            const chosen = dateVal && timeVal ? new Date(`${dateVal}T${timeVal}`) : null;
+
+            if (name.length < 3 || !emailValid || phone === '' || !chosen || Number.isNaN(chosen.getTime()) || chosen <= new Date()) {
+                event.preventDefault();
+                showFormFeedback(form, 'Completa tus datos de contacto e indica una fecha y hora futuras.');
+                return;
+            }
+        }
+
+        showFormFeedback(form, '');
+    });
+}
+
+for (const orderForm of document.querySelectorAll('form.quick-order')) {
+    orderForm.addEventListener('submit', (event) => {
+        const qtyInput = orderForm.querySelector('input[type="number"]');
+        if (!(qtyInput instanceof HTMLInputElement)) return;
+        const qty = Number(qtyInput.value);
+        if (!Number.isInteger(qty) || qty < 1 || qty > 20) {
+            event.preventDefault();
+            qtyInput.setCustomValidity('Selecciona una cantidad entera entre 1 y 20.');
+            qtyInput.reportValidity();
+        } else {
+            qtyInput.setCustomValidity('');
+        }
+    });
+}

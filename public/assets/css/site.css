@@ -3327,3 +3327,70 @@ html {
         display: none;
     }
 }
+
+.page-home > .notice {
+    position: relative;
+    z-index: 25;
+    margin-top: 122px;
+}
+
+.password-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.password-toggle {
+    min-height: 44px;
+    border: 1px solid #cfc2b4;
+    border-radius: 4px;
+    padding: 0 12px;
+    color: var(--wine-dark);
+    background: var(--cream);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    border-color: var(--gold);
+    background: #fff;
+}
+
+.form-feedback {
+    margin: 0;
+    border-radius: 4px;
+    padding: 10px 14px;
+    background: #fae9e9;
+    color: #8d1d24;
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+.form-hint.is-valid {
+    color: #185b35;
+}
+
+.status-paid {
+    background: #e8f5ed;
+    color: #185b35;
+}
+
+.table-subnote {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.74rem;
+}
+
+.menu-order-note {
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.compact textarea {
+    min-height: 54px;
+}

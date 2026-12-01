@@ -15,7 +15,7 @@ por el propietario y con recursos gráficos publicados por el propio restaurante
 ## Preparar el esquema y catálogo inicial
 
 ```bash
-/usr/local/mysql/bin/mysql -h 127.0.0.1 -u root < sql/schema.sql
+/Applications/XAMPP/xamppfiles/bin/mysql --protocol=tcp -h127.0.0.1 -P3306 -u root < sql/schema.sql
 DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed.php
 ```
 
@@ -30,19 +30,27 @@ carga recetas, existencias ni mesas. No apuntes esta versión a una base antigua
 preparar y revisar una migración que preserve pedidos, reservas y movimientos
 históricos.
 
-### Cuenta de demostración local
+### Cuentas y datos de demostración local
 
-Para revisar el inicio de sesión, ejecuta este seed opcional después del esquema
-y del catálogo:
+Después del esquema y del catálogo, carga cuentas y registros locales:
 
 ```bash
 DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed_demo.php
 ```
 
-Acceso: `cliente.demo@example.test` / `PetricorDemo26!`. Crea únicamente una
-cuenta con rol `cliente`; no crea pedidos, reservaciones, pagos ni existencias,
-y no envía correos. Es idempotente y no cambia la contraseña de una cuenta
-existente. Úsala solo en la base local de revisión, nunca en producción.
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Cliente | `cliente.demo@example.test` | `PetricorDemo26!` |
+| Administrador | `administrador.demo@example.test` | `PetricorAdmin26!` |
+
+El seed es idempotente: agrega tres reservaciones, cuatro pedidos (dos con pago
+y dos pendientes en una base recién preparada), dos mesas y
+existencias/movimientos/recetas marcados `[DEMO]`.
+Los platillos y precios se toman del catálogo actual. Las recetas y cantidades
+son datos ficticios para probar el flujo de inventario, no recetas reales del
+restaurante. Si una cuenta ya existe, el seed no cambia su contraseña. No envía
+correos ni contacta servicios externos. Úsalo solo en una base local de revisión;
+no ejecutes estos datos en producción ni publiques las contraseñas demo.
 
 En instalaciones distintas a XAMPP ajusta `DB_HOST`, `DB_PORT`, `DB_NAME`,
 `DB_USER` y `DB_PASS`. La cuenta `root` sin contraseña se usa únicamente como
@@ -50,9 +58,9 @@ comodidad local; nunca en producción. Como alternativa, prepara un usuario
 limitado desde [`sql/app_user.sql.example`](sql/app_user.sql.example) y usa
 credenciales configuradas en variables de entorno.
 
-## Crear administrador o personal
+## Crear otra cuenta de personal
 
-No hay cuentas de personal ni contraseñas predeterminadas. Alta interactiva
+Para cuentas distintas a la cuenta administrativa demo, usa el alta interactiva
 desde CLI; la contraseña no se muestra al escribir:
 
 ```bash
@@ -102,13 +110,46 @@ la vigencia del menú, los precios, los horarios y el permiso para usar las
 fotografías. El formulario de reservación registra información en la base de la
 aplicación, pero no notifica al restaurante.
 
+### Ver registros y simular un pago desde la terminal
+
+Las siguientes consultas son de solo lectura y muestran los datos de
+demostración de MariaDB:
+
+```bash
+/Applications/XAMPP/xamppfiles/bin/mysql --protocol=tcp -h127.0.0.1 -P3306 -u root petricor_restaurante -e \
+"SELECT p.id, p.estado, p.total, pg.metodo, pg.importe, pg.referencia
+ FROM pedidos p
+ LEFT JOIN pagos pg ON pg.pedido_id = p.id
+ JOIN pedido_detalles d ON d.pedido_id = p.id
+ WHERE d.observaciones LIKE 'DEMO-LOCAL:%'
+ GROUP BY p.id, p.estado, p.total, pg.metodo, pg.importe, pg.referencia
+ ORDER BY p.id;"
+```
+
+Los pedidos pendientes aparecen sin método de pago. Usa el `id` y `total` exactos
+para simular un registro local:
+
+```bash
+DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php \
+  scripts/simular_pago.php ID_PEDIDO REF-DEMO-001 TOTAL_EXACTO efectivo
+```
+
+Métodos admitidos: `efectivo`, `tarjeta` y `transferencia`. Repetir el mismo
+pedido, referencia e importe no duplica el registro; cambiar el importe o usar
+un pedido ya pagado se rechaza. La referencia es un identificador local, no un
+token bancario. Este simulador solo escribe en MariaDB: no usa tarjetas, no
+autoriza transferencias y no se conecta a una pasarela.
+Reemplaza `ID_PEDIDO` y `TOTAL_EXACTO` con los valores que devuelve la consulta;
+el seed no revierte un pago ni un cambio de estado si ejecutas el seed de nuevo.
+
 ## Seguridad y alcance
 
 Se usan consultas preparadas PDO, hash de contraseñas, sesión regenerada, cookie
 `HttpOnly`/`SameSite`, token CSRF, autorización por rol, validación del servidor
-y transacciones. El pedido usa el precio guardado en la base; el consumo y
-reintegro de inventario depende de recetas que aún no se han cargado. No se
-procesan pagos bancarios ni se envían notificaciones por correo desde la app.
+y transacciones. El pedido usa el precio guardado en la base; el consumo y reintegro de
+inventario depende de las recetas cargadas. El seed demo incluye recetas
+ficticias claramente marcadas para ensayar el flujo local. No se procesan pagos
+bancarios ni se envían notificaciones por correo desde la app.
 
 ## Documentación y estructura
 
@@ -127,10 +168,10 @@ tectonic memoria.tex
 ```
 
 ```text
-public/       Páginas y recursos accesibles desde el navegador
+public/       Páginas, robots.txt, sitemap.xml y recursos públicos
 src/          Sesión, PDO, acciones y vistas PHP
 sql/          Esquema relacional InnoDB
-scripts/      Catálogo, cuenta demo opcional y alta de personal
+scripts/      Catálogo, seed demo, simulador de pago local y alta de personal
 docs/         Modelado, manuales, contrato y memoria
 ```
 

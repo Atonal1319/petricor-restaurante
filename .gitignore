@@ -3,3 +3,4 @@
 !.env.example
 cookies.txt
 *.log
+.DS_Store

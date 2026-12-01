@@ -186,7 +186,7 @@ usort($menuCategories, static function (array $first, array $second) use ($categ
                                         <?php if ($dish['descripcion'] !== ''): ?><p><?= h($dish['descripcion']) ?></p><?php endif; ?>
                                         <div class="menu-item-bottom">
                                             <strong>$<?= number_format((float) $dish['precio'], 2) ?> <small>MXN</small></strong>
-                                            <?php if ($user !== null && $user['role'] === 'cliente'): ?>
+                                            <?php if ($user !== null && in_array($user['role'], ['cliente', 'administrador', 'gerente', 'mesero'], true)): ?>
                                                 <form method="post" action="/?page=orders" class="quick-order">
                                                     <input type="hidden" name="csrf" value="<?= h(csrfToken()) ?>">
                                                     <input type="hidden" name="action" value="place_order">
@@ -195,8 +195,10 @@ usort($menuCategories, static function (array $first, array $second) use ($categ
                                                     <input id="menu-qty-<?= (int) $dish['id'] ?>" type="number" name="items[<?= (int) $dish['id'] ?>]" value="1" min="1" max="20">
                                                     <button class="text-link" type="submit">Pedir <span aria-hidden="true">↗</span></button>
                                                 </form>
+                                            <?php elseif ($user !== null): ?>
+                                                <span class="menu-order-note">Consulta operativa</span>
                                             <?php else: ?>
-                                                <a class="text-link menu-order-link" href="/?page=register">Inicia sesión para pedir <span aria-hidden="true">↗</span></a>
+                                                <a class="text-link menu-order-link" href="/?page=login">Inicia sesión para pedir <span aria-hidden="true">↗</span></a>
                                             <?php endif; ?>
                                         </div>
                                     </div>

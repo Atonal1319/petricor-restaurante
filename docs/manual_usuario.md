@@ -34,10 +34,16 @@
 
 ### Acceso de demostración local
 
-Después de ejecutar `scripts/seed_demo.php`, puedes iniciar sesión con
-`cliente.demo@example.test` y la contraseña `PetricorDemo26!`. Es una cuenta
-académica de rol cliente, solo para la base local; no representa a una persona
-real. No crea pedidos ni reservaciones y no envía correos.
+Después de ejecutar `scripts/seed_demo.php`, puedes usar estas cuentas solo en
+la base local:
+
+- Cliente: `cliente.demo@example.test` / `PetricorDemo26!`
+- Administrador: `administrador.demo@example.test` / `PetricorAdmin26!`
+
+El seed carga pedidos, pagos, reservaciones e inventario ficticios con marcas
+`DEMO-LOCAL` o `[DEMO]` para que las pantallas tengan datos. Los emails usan el
+dominio reservado `example.test`; no representan personas reales y no generan
+correos. No reutilices estas credenciales en producción.
 
 ## Personal
 
@@ -66,6 +72,7 @@ un registro público que permita elevar privilegios.
 ## Nota sobre el uso real
 
 La aplicación conserva funciones académicas de usuarios, reservaciones, pedidos,
-inventario y reportes. La base nueva carga el menú transcrito, pero no incluye
-recetas ni existencias. El equipo debe validar la carta y revisar el flujo de
-operación antes de usar pedidos o inventario en un servicio real.
+inventario y reportes. Los insumos y recetas con prefijo `[DEMO]` son ejemplos
+técnicos, no representan existencias ni recetas reales del restaurante. El
+equipo debe validar la carta y revisar el flujo de operación antes de usar
+pedidos o inventario en un servicio real.

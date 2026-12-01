@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/payments.php';
+
 function handlePost(PDO $pdo): void
 {
     verifyCsrf();
@@ -150,7 +152,7 @@ function handlePost(PDO $pdo): void
                     'INSERT INTO pedido_detalles (pedido_id, platillo_id, cantidad, precio_unitario)
                      VALUES (?, ?, ?, ?)'
                 );
-                $subtotal = 0.0;
+                $subtotalCents = 0;
                 foreach ($quantities as $dishId => $quantity) {
                     $findDish->execute([$dishId]);
                     $dish = $findDish->fetch();
@@ -176,12 +178,15 @@ function handlePost(PDO $pdo): void
                             'Consumo del pedido #' . $orderId,
                         ]);
                     }
-                    $subtotal += (float) $dish['precio'] * $quantity;
+                    [$whole, $fraction] = array_pad(explode('.', (string) $dish['precio'], 2), 2, '0');
+                    $priceCents = ((int) $whole * 100) + (int) str_pad(substr($fraction, 0, 2), 2, '0');
+                    $subtotalCents += $priceCents * $quantity;
                     $insertItem->execute([$orderId, $dishId, $quantity, $dish['precio']]);
                 }
 
+                $formattedTotal = sprintf('%d.%02d', intdiv($subtotalCents, 100), $subtotalCents % 100);
                 $updateTotal = $pdo->prepare('UPDATE pedidos SET subtotal = ?, total = ? WHERE id = ?');
-                $updateTotal->execute([number_format($subtotal, 2, '.', ''), number_format($subtotal, 2, '.', ''), $orderId]);
+                $updateTotal->execute([$formattedTotal, $formattedTotal, $orderId]);
                 $pdo->commit();
             } catch (Throwable $error) {
                 if ($pdo->inTransaction()) {
@@ -296,9 +301,9 @@ function handlePost(PDO $pdo): void
             $categoryId = positiveInt($_POST['categoria_id'] ?? null);
             $price = filter_var($_POST['precio'] ?? null, FILTER_VALIDATE_FLOAT);
             $cost = filter_var($_POST['costo'] ?? null, FILTER_VALIDATE_FLOAT);
-            if ($name === '' || $description === '' || $categoryId === null
-                || $price === false || $price < 0 || $price > 99999999.99
-                || $cost === false || $cost < 0 || $cost > 99999999.99
+            if ($name === '' || $categoryId === null
+                || $price === false || !is_finite($price) || $price < 0 || $price > 99999999.99
+                || $cost === false || !is_finite($cost) || $cost < 0 || $cost > 99999999.99
             ) {
                 throw new InvalidArgumentException('Completa los datos del platillo correctamente.');
             }
@@ -315,6 +320,11 @@ function handlePost(PDO $pdo): void
                 );
                 $statement->execute([$categoryId, $name, $description, $price, $cost]);
             } else {
+                $dishCheck = $pdo->prepare('SELECT id FROM platillos WHERE id = ?');
+                $dishCheck->execute([$id]);
+                if ($dishCheck->fetch() === false) {
+                    throw new InvalidArgumentException('Platillo no encontrado.');
+                }
                 $statement = $pdo->prepare(
                     'UPDATE platillos SET categoria_id = ?, nombre = ?, descripcion = ?, precio = ?, costo_estimado = ?
                      WHERE id = ?'
@@ -332,6 +342,9 @@ function handlePost(PDO $pdo): void
             }
             $statement = $pdo->prepare('UPDATE platillos SET disponible = NOT disponible WHERE id = ?');
             $statement->execute([$id]);
+            if ($statement->rowCount() !== 1) {
+                throw new InvalidArgumentException('Platillo no encontrado.');
+            }
             flash('Disponibilidad actualizada.');
             redirect('/?page=menu_admin');
 
@@ -341,7 +354,8 @@ function handlePost(PDO $pdo): void
             $quantity = filter_var($_POST['cantidad'] ?? null, FILTER_VALIDATE_FLOAT);
             $type = $_POST['tipo'] ?? '';
             $note = postString('nota', 255);
-            if ($id === null || $quantity === false || $quantity <= 0
+            if ($id === null || $quantity === false || !is_finite($quantity) || $quantity <= 0
+                || $quantity > 999999999.999
                 || !is_string($type) || !in_array($type, ['entrada', 'ajuste'], true)
             ) {
                 throw new InvalidArgumentException('Movimiento de inventario no válido.');
@@ -358,6 +372,9 @@ function handlePost(PDO $pdo): void
                 $newStock = $type === 'entrada'
                     ? (float) $ingredient['stock'] + $quantity
                     : $quantity;
+                if ($newStock > 999999999.999) {
+                    throw new InvalidArgumentException('La existencia resultante supera el límite permitido.');
+                }
                 $update = $pdo->prepare('UPDATE ingredientes SET stock = ? WHERE id = ?');
                 $update->execute([number_format($newStock, 3, '.', ''), $id]);
                 $movement = $pdo->prepare(
@@ -384,30 +401,7 @@ function handlePost(PDO $pdo): void
             ) {
                 throw new InvalidArgumentException('Pago no válido.');
             }
-            $pdo->beginTransaction();
-            try {
-                $statement = $pdo->prepare('SELECT total FROM pedidos WHERE id = ? FOR UPDATE');
-                $statement->execute([$orderId]);
-                $order = $statement->fetch();
-                if ($order === false || $order['estado'] === 'cancelado') {
-                    throw new InvalidArgumentException('Pedido no encontrado.');
-                }
-                $existingPayment = $pdo->prepare('SELECT id FROM pagos WHERE pedido_id = ?');
-                $existingPayment->execute([$orderId]);
-                if ($existingPayment->fetch() !== false) {
-                    throw new InvalidArgumentException('Este pedido ya tiene un pago registrado.');
-                }
-                $payment = $pdo->prepare(
-                    'INSERT INTO pagos (pedido_id, metodo, importe) VALUES (?, ?, ?)'
-                );
-                $payment->execute([$orderId, $method, $order['total']]);
-                $pdo->commit();
-            } catch (Throwable $error) {
-                if ($pdo->inTransaction()) {
-                    $pdo->rollBack();
-                }
-                throw $error;
-            }
+            recordPayment($pdo, $orderId, $method);
             flash('Pago registrado.');
             redirect('/?page=reports');
 
