@@ -2795,7 +2795,7 @@ html {
 
 .petricor-offer-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--offer-grid-columns, 2), minmax(0, 1fr));
     gap: 12px;
 }
 
@@ -3187,6 +3187,15 @@ html {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
+    .home-metric {
+        min-width: 0;
+        padding: 20px 12px;
+    }
+
+    .home-metric strong {
+        font-size: clamp(1.2rem, 3vw, 2.35rem);
+    }
+
     .home-metric,
     .home-metric:nth-child(odd) {
         border-right: 1px solid rgba(255, 255, 255, 0.1);
@@ -3198,7 +3207,7 @@ html {
     }
 
     .petricor-offer-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(var(--offer-grid-columns-wide, 4), minmax(0, 1fr));
     }
 
     .petricor-menu-category-list {

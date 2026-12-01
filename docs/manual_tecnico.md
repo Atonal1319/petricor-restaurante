@@ -18,11 +18,13 @@ DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed.php
 ```
 
 El esquema crea `petricor_restaurante` y sus doce tablas; no elimina ni modifica
-`casona_fogon`. El seed agrega categorías y 39 platillos con los precios
+`casona_fogon`. El seed agrega categorías y 49 productos, entre ellos diez
+bebidas, con los precios
 transcritos del menú compartido por el equipo. Se puede ejecutar de nuevo sin
-duplicar platillos ni sobrescribir registros existentes. No carga recetas,
-ingredientes, existencias ni mesas. La información comercial debe cotejarse con
-el restaurante antes de habilitar pedidos en producción. No reutilices la
+duplicar productos; sincroniza nombre, descripción y precio de las bebidas y
+conserva los registros existentes de las demás categorías. No carga recetas,
+ingredientes, existencias ni mesas. La información comercial debe cotejarse
+con el restaurante antes de habilitar pedidos en producción. No reutilices la
 antigua base de Casona para Petricor sin una migración revisada que preserve
 pedidos, reservaciones, movimientos y relaciones históricas.
 
@@ -124,7 +126,7 @@ Las pruebas visuales y de flujo deben usar únicamente una base local y datos
 locales. No enviar correos, mensajes, reservaciones ni pedidos al restaurante.
 La instalación local se verificó con MariaDB activo en XAMPP: se creó la base
 `petricor_restaurante`, se importó el esquema y se ejecutó el seed sin modificar
-la base `casona_fogon`. El resultado local contiene 15 categorías y 39 platillos
+la base `casona_fogon`. El resultado local contiene 14 categorías y 49 platillos
 disponibles y una cuenta cliente de demostración; no se registraron
 reservaciones ni pedidos de prueba.
 

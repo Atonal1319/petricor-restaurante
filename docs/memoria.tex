@@ -42,10 +42,10 @@ contacto compartidos son el teléfono 245 452 2325 y el correo
 La aplicación presenta la propuesta del restaurante y modela funciones de
 consulta, cuentas, reservaciones, pedidos, menú e inventario. La interfaz utiliza
 HTML, CSS mobile-first y JavaScript; el servidor utiliza PHP con PDO y la
-persistencia se modela en MariaDB/MySQL con InnoDB. Los platillos y precios se
-transcribieron de la información compartida por el equipo; desayunos, paquetes y
-bebidas no tienen productos detallados. El horario también proviene de la
-información compartida y debe cotejarse antes de una publicación comercial.
+persistencia se modela en MariaDB/MySQL con InnoDB. Los platillos y precios se transcribieron de la información compartida; el
+catálogo incluye diez bebidas y desayunos y paquetes se consultan directamente.
+El horario también proviene de la información compartida y debe cotejarse antes
+de una publicación comercial.
 
 \section{Modelado del proyecto}
 
@@ -65,11 +65,10 @@ académico para apoyar la gestión de solicitudes y operaciones. Sus objetivos s
 \subsection{Información confirmada y límites de contenido}
 
 La propuesta incluye desayunos, comidas, paquetes y opciones para visitar en
-pareja, en familia o con amistades. El catálogo contiene 39 platillos con sus
-precios e ingredientes transcritos de la carta compartida: entradas, tostas,
-yakimeshi, teppanyaki, ensaladas, guarniciones, pastas, platos fuertes, rollos
-salados y dulces, snacks y conos. Desayunos, bebidas y paquetes se consultan
-directamente porque no se recibieron sus productos ni precios. El horario
+pareja, en familia o con amistades. El catálogo contiene 49 productos: 39
+platillos y diez bebidas, con precios y descripciones transcritos de la carta
+compartida. Desayunos y paquetes se consultan directamente porque no se
+recibieron sus productos ni precios. El horario
 compartido es lunes de 11:00 a. m. a 6:00 p. m. y martes a domingo de 9:00 a. m.
 a 9:00 p. m.; el formulario de reservación no limita automáticamente por ese
 horario.
@@ -81,7 +80,7 @@ horario.
 \hline
 \textbf{ID} & \textbf{Requisito} & \textbf{Prioridad}\\ \hline
 RF-01 & Presentar identidad, propuesta, ubicación y contacto de Petricor. & Alta\\ \hline
-RF-02 & Mostrar el catálogo transcrito con categorías, ingredientes y precios; indicar que desayunos, paquetes y bebidas se consultan directamente. & Alta\\ \hline
+RF-02 & Mostrar el catálogo transcrito con categorías, ingredientes y precios, incluidas diez bebidas; indicar que desayunos y paquetes se consultan directamente. & Alta\\ \hline
 RF-03 & Registrar una solicitud de reservación con contacto, fecha futura, hora y personas; guardar en la base sin enviar correo ni confirmar disponibilidad. & Alta\\ \hline
 RF-04 & Registrar cuentas de cliente, iniciar sesión y cerrar sesión. & Alta\\ \hline
 RF-05 & Permitir pedidos de clientes autenticados una vez cargados los platillos verificados. & Alta\\ \hline
@@ -129,7 +128,8 @@ Inicio /
 |   |-- Entradas, tostas, yakimeshi y teppanyaki
 |   |-- Ensaladas, guarniciones, pastas y platos fuertes
 |   |-- Rollos, snacks y conos
-|   `-- Desayunos y paquetes
+|   |-- Bebidas
+|   `-- Paquetes
 |-- Sobre Petricor /?page=story
 |-- Desayunos y reuniones /?page=experiences
 |-- Contacto y ubicación /?page=contact
@@ -143,7 +143,7 @@ Inicio /
 \begin{verbatim}
 Inicio
  |-- Menú --> Revisar productos y precios transcritos
- |             `--> Consultar desayunos, paquetes y bebidas
+ |             `--> Consultar desayunos y paquetes
  |-- Sobre Petricor
  |-- Desayunos y reuniones
  |-- Contacto: dirección, teléfono, correo, Maps y Facebook
@@ -155,8 +155,8 @@ Inicio
 \subsection{Guiones de interacción}
 
 \textbf{Consulta de menú.} La persona abre el menú y revisa los platillos,
-ingredientes y precios transcritos de la carta compartida por el equipo. Para
-desayunos, paquetes y bebidas consulta directamente al restaurante. Antes de
+ingredientes y precios transcritos de la carta compartida por el equipo,
+incluidas diez bebidas. Para desayunos y paquetes consulta directamente al restaurante. Antes de
 habilitar pedidos en producción, el negocio debe cotejar catálogo y disponibilidad.
 
 \textbf{Solicitud de reservación.} La persona captura nombre, correo, teléfono,
@@ -263,8 +263,8 @@ cuentas predeterminadas para personal. La cuenta opcional de cliente es
 \subsection{Visitantes y clientes}
 
 La navegación contiene Menú, Sobre Petricor, Desayunos y reuniones, Contacto y
-Reservación. La página de menú muestra platillos y precios transcritos, además
-de la consulta directa para desayunos, paquetes y bebidas. Para reservar se
+Reservación. La página de menú muestra platillos, diez bebidas y precios
+transcritos, además de la consulta directa para desayunos y paquetes. Para reservar se
 completa el formulario; el registro queda pendiente en la base y debe
 confirmarse llamando al 245 452 2325 o escribiendo a
 \texttt{restaurantepetricor55@gmail.com}. El sitio no manda notificaciones
@@ -331,7 +331,7 @@ Markdown.
 La validación local consiste en revisar sintaxis PHP/JavaScript, páginas
 responsive y funciones usando datos locales. La instalación local comprobó
 MariaDB activo en XAMPP: se creó la base \ruta{petricor\_restaurante}, se
-importó el esquema, se cargaron 15 categorías y 39 platillos, y se agregó una
+importó el esquema, se cargaron 14 categorías y 49 platillos, y se agregó una
 cuenta cliente de demostración. No se modificó \ruta{casona\_fogon} ni se
 registraron reservaciones o pedidos de prueba. No se enviaron correos, mensajes,
 llamadas, reservaciones ni pedidos al restaurante.

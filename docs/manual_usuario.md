@@ -13,8 +13,8 @@
 1. Explora **Menú**, **Sobre Petricor**, **Desayunos y reuniones** y **Contacto**
    desde la navegación principal.
 2. El menú muestra platillos, ingredientes y precios transcritos de la carta
-   compartida por el equipo. Desayunos, paquetes y bebidas se consultan
-   directamente; confirma la vigencia antes de ordenar.
+   compartida por el equipo, incluidas diez bebidas. Desayunos y paquetes se
+   consultan directamente; confirma la vigencia antes de ordenar.
 3. En **Solicitar reservación**, indica nombre, correo, teléfono, fecha futura,
    hora y número de personas.
 4. El sitio registra la solicitud en su base de datos. No envía un correo ni

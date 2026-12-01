@@ -13,12 +13,13 @@ limita a la propuesta compartida: desayunos, comidas, paquetes y opciones para
 visitar en pareja, con familia o amistades. No se inventan una biografía,
 antigüedad, horarios, métricas ni políticas del negocio.
 
-La carta compartida por el equipo incluye 39 platillos con nombres, ingredientes
-y precios para entradas, tostas, yakimeshi, teppanyaki, ensaladas, guarniciones,
-pastas, platos fuertes, rollos salados y dulces, snacks y conos. El seed carga
-esa transcripción sin recetas ni existencias; debe cotejarse con el restaurante
-antes de habilitar pedidos en producción. Se sabe que también hay desayunos,
-paquetes y bebidas, pero no se recibieron sus productos ni precios. El horario
+La carta compartida por el equipo incluye 49 productos: 39 platillos y diez
+bebidas con nombres, descripciones y precios para entradas, tostas, yakimeshi,
+teppanyaki, ensaladas, guarniciones, pastas, platos fuertes, rollos salados y
+dulces, snacks, conos y bebidas. El seed carga esa transcripción sin recetas ni
+existencias; debe cotejarse con el restaurante antes de habilitar pedidos en
+producción. Desayunos y paquetes no tienen productos ni precios en el catálogo.
+El horario
 compartido es lunes de 11:00 a. m. a 6:00 p. m. y martes a domingo de 9:00 a. m.
 a 9:00 p. m.; las solicitudes de reservación no se limitan automáticamente por
 ese horario.
@@ -28,7 +29,7 @@ ese horario.
 | ID | Requisito | Prioridad |
 |---|---|---|
 | RF-01 | Presentar la información de Petricor, contacto y ubicación, y navegar desde la portada al menú y las páginas informativas. | Alta |
-| RF-02 | Mostrar el catálogo transcrito con categorías, ingredientes y precios; indicar que desayunos, paquetes y bebidas se consultan directamente. | Alta |
+| RF-02 | Mostrar el catálogo transcrito con categorías, ingredientes y precios, incluidas diez bebidas; indicar que desayunos y paquetes se consultan directamente. | Alta |
 | RF-03 | Registrar una solicitud de reservación con datos de contacto, fecha futura, hora y personas; guardar en la base sin enviar correo ni confirmar disponibilidad. | Alta |
 | RF-04 | Crear cuenta de cliente e iniciar/cerrar sesión. | Alta |
 | RF-05 | Permitir que clientes autenticados creen y consulten pedidos cuando haya platillos verificados disponibles en el catálogo. | Alta |
@@ -73,7 +74,8 @@ Inicio /
 │   ├── Entradas, tostas, yakimeshi y teppanyaki
 │   ├── Ensaladas, guarniciones, pastas y platos fuertes
 │   ├── Rollos, snacks y conos
-│   └── Desayunos y paquetes
+│   ├── Bebidas
+│   └── Paquetes
 ├── Sobre Petricor /?page=story
 ├── Desayunos y reuniones /?page=experiences
 ├── Contacto y ubicación /?page=contact
@@ -98,7 +100,7 @@ flowchart TD
     Home --> Experiences[Desayunos y reuniones]
     Home --> Contact[Contacto y ubicación]
     Home --> Reserve[Solicitud de reservación]
-    Menu --> Call[Consultar desayunos, paquetes y bebidas]
+    Menu --> Call[Consultar desayunos y paquetes]
     Menu --> Register[Crear cuenta]
     Register --> Account[Mi cuenta]
     Account --> Order[Pedidos si el catálogo está habilitado]
@@ -115,7 +117,7 @@ flowchart TD
 ```text
 Portada: header adaptativo, foto oficial, propuesta, categorías y conversión
 Sobre Petricor: narrativa de marca sin biografía no confirmada
-Menú: catálogo transcrito de platillos y precios; contacto para oferta no detallada
+Menú: catálogo transcrito de platillos, bebidas y precios; contacto para oferta no detallada
 Desayunos y reuniones: información confirmada sin prometer paquetes específicos
 Contacto: dirección, teléfono, email, Maps y Facebook
 Reservación: formulario local con aviso de confirmación manual
@@ -134,7 +136,7 @@ breves de interfaz.
 1. La persona abre el menú desde la portada.
 2. Revisa los platillos, ingredientes y precios transcritos del menú compartido
    por el equipo.
-3. Para desayunos, paquetes y bebidas, consulta las opciones directamente con el
+3. Para desayunos y paquetes, consulta las opciones directamente con el
    restaurante.
 4. Antes de habilitar pedidos en producción, el equipo debe cotejar la carta y
    disponibilidad con el negocio.

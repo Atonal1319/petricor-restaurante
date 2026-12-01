@@ -12,9 +12,8 @@ $categoryDescriptions = [
     'Rollos dulces' => 'Piña, Fresa y Mango.',
     'Snacks' => 'Hamburguesas, alitas y papas.',
     'Conos' => 'Conos de cangrejo, camarón o surimi.',
-    'Desayunos' => 'Consulta las opciones y paquetes vigentes.',
     'Paquetes' => 'Pregunta por los paquetes disponibles.',
-    'Bebidas' => 'Consulta las bebidas disponibles.',
+    'Bebidas' => 'Opciones frías, calientes y de mixología.',
 ];
 $dishVisuals = [
     'Kushiagues de plátano (4 pzas)' => ['/assets/images/dishes/kushiagues.jpg', 'Referencia visual'],
@@ -56,6 +55,16 @@ $dishVisuals = [
     'Cono de cangrejo' => ['/assets/images/dishes/cono-cangrejo.jpg', 'Referencia visual'],
     'Cono de camarón' => ['/assets/images/dishes/cono-camaron.jpg', 'Referencia visual'],
     'Cono de surimi' => ['/assets/images/dishes/cono-surimi.jpg', 'Referencia visual'],
+    'Limonada / Naranja (Vaso)' => ['https://images.pexels.com/photos/27551844/pexels-photo-27551844.jpeg?auto=compress&cs=tinysrgb&w=1200', 'Referencia visual'],
+    'Cóctel de Frutos Rojos (Jarra)' => ['https://images.pexels.com/photos/32857354/pexels-photo-32857354.jpeg?auto=compress&cs=tinysrgb&w=1200', 'Referencia visual'],
+    'Agua de Sabor (Jarra)' => ['https://images.pexels.com/photos/34567207/pexels-photo-34567207.jpeg?auto=compress&cs=tinysrgb&w=1200', 'Referencia visual'],
+    'Capuchino' => ['https://images.pexels.com/photos/6747870/pexels-photo-6747870.jpeg?auto=compress&cs=tinysrgb&w=1200', 'Referencia visual'],
+    'Oreo Frappé' => ['https://images.pexels.com/photos/13425800/pexels-photo-13425800.jpeg?auto=compress&cs=tinysrgb&w=1200', 'Referencia visual'],
+    'Tarro Michelada' => ['https://images.pexels.com/photos/39948723/pexels-photo-39948723.jpeg?auto=compress&cs=tinysrgb&w=1200', 'Referencia visual'],
+    'Piña Colada' => ['https://images.pexels.com/photos/10986589/pexels-photo-10986589.jpeg?auto=compress&cs=tinysrgb&w=1200', 'Referencia visual'],
+    'Clericot (Jarra)' => ['https://images.pexels.com/photos/17146247/pexels-photo-17146247.jpeg?auto=compress&cs=tinysrgb&w=1200', 'Referencia visual'],
+    'Carajillo Petricor' => ['https://images.pexels.com/photos/31042724/pexels-photo-31042724.jpeg?auto=compress&cs=tinysrgb&w=1200', 'Referencia visual'],
+    'Vino Tinto (Copa)' => ['https://images.pexels.com/photos/14465764/pexels-photo-14465764.jpeg?auto=compress&cs=tinysrgb&w=1200', 'Referencia visual'],
 ];
 $categoryOrder = array_keys($categoryDescriptions);
 $availableDishes = array_values(array_filter(
@@ -79,7 +88,7 @@ usort($menuCategories, static function (array $first, array $second) use ($categ
     <div class="container page-hero-content">
         <p class="eyebrow"><span class="eyebrow-line"></span> Petricor Restaurante · Ciudad Serdán</p>
         <h1>Encuentra tu<br><em>próximo antojo.</em></h1>
-        <p>Desayunos, comidas, rollos y opciones para compartir.</p>
+        <p>Comidas, bebidas, rollos y opciones para compartir.</p>
         <div class="menu-hero-bottom">
             <a class="button" href="#menu-catalog">Conoce la oferta <span aria-hidden="true">↓</span></a>
             <span class="page-hero-footnote">Consulta directamente la carta y los precios vigentes</span>
@@ -91,7 +100,7 @@ usort($menuCategories, static function (array $first, array $second) use ($categ
     <div class="container menu-intro-inner">
         <p>Variedad para<br><em>distintos momentos.</em></p>
         <div>
-            <p>Esta carta muestra los platillos y precios transcritos de la información compartida por el equipo. Desayunos, paquetes y bebidas se consultan directamente; confirma vigencia, ingredientes y disponibilidad con el restaurante.</p>
+            <p>Esta carta muestra los platillos y precios transcritos de la información compartida por el equipo. Confirma la vigencia, ingredientes y disponibilidad con el restaurante.</p>
             <a href="tel:+522454522325" class="text-link">Llamar al 245 452 2325 <span aria-hidden="true">⟶</span></a>
         </div>
     </div>
@@ -144,8 +153,11 @@ usort($menuCategories, static function (array $first, array $second) use ($categ
                         $availableDishes,
                         static fn (array $dish): bool => $dish['categoria'] === $category['nombre']
                     ));
+                    $categoryId = $category['nombre'] === 'Bebidas'
+                        ? 'bebidas'
+                        : 'menu-category-' . strtolower(str_replace(' ', '-', $category['nombre']));
                     ?>
-                    <section class="menu-category-section" id="menu-category-<?= h(strtolower(str_replace(' ', '-', $category['nombre']))) ?>" data-menu-section data-category="<?= h($category['nombre']) ?>">
+                    <section class="menu-category-section" id="<?= h($categoryId) ?>" data-menu-section data-category="<?= h($category['nombre']) ?>">
                         <header class="menu-category-heading">
                             <span class="menu-category-index"><?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></span>
                             <div>

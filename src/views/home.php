@@ -12,9 +12,19 @@ $offerCategories = [
     ['name' => 'Rollos dulces', 'description' => 'Piña, Fresa y Mango.'],
     ['name' => 'Snacks', 'description' => 'Hamburguesas, alitas y papas.'],
     ['name' => 'Conos', 'description' => 'Cangrejo, camarón o surimi.'],
-    ['name' => 'Desayunos y paquetes', 'description' => 'Consulta opciones y precios.'],
-    ['name' => 'Bebidas', 'description' => 'Pregunta por las bebidas disponibles.'],
+    ['name' => 'Paquetes', 'description' => 'Pregunta por los paquetes disponibles.'],
+    ['name' => 'Bebidas', 'description' => 'Bebidas frías, calientes y de mixología.'],
 ];
+$offerCategories = array_values(array_filter(
+    $offerCategories,
+    static fn (array $category): bool => array_filter(
+        $dishes,
+        static fn (array $dish): bool => $dish['categoria'] === $category['name']
+            && (int) $dish['disponible'] === 1
+    ) !== []
+));
+$offerGridColumns = max(1, min(count($offerCategories), 2));
+$offerGridColumnsWide = max(1, min(count($offerCategories), 4));
 ?>
 <section class="home-hero">
     <img class="hero-art" src="/assets/images/petricor-plato.jpg" alt="Platillo fotografiado por Restaurante Petricor y publicado en su perfil de Google Maps" fetchpriority="high">
@@ -66,17 +76,12 @@ $offerCategories = [
                 <a class="text-link" href="/?page=menu">Ver información del menú <span aria-hidden="true">⟶</span></a>
             </div>
         </div>
-        <div class="petricor-offer-grid">
+        <div class="petricor-offer-grid" style="--offer-grid-columns: <?= $offerGridColumns ?>; --offer-grid-columns-wide: <?= $offerGridColumnsWide ?>;">
             <?php foreach ($offerCategories as $index => $category): ?>
                 <?php
-                $hasCategoryDishes = array_filter(
-                    $dishes,
-                    static fn (array $dish): bool => $dish['categoria'] === $category['name']
-                        && (int) $dish['disponible'] === 1
-                ) !== [];
-                $categoryTarget = $hasCategoryDishes
-                    ? 'menu-category-' . strtolower(str_replace(' ', '-', $category['name']))
-                    : 'menu-catalog';
+                $categoryTarget = $category['name'] === 'Bebidas'
+                    ? 'bebidas'
+                    : 'menu-category-' . strtolower(str_replace(' ', '-', $category['name']));
                 ?>
                 <a class="petricor-offer-card" href="/?page=menu#<?= h($categoryTarget) ?>">
                     <span class="petricor-offer-number"><?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></span>

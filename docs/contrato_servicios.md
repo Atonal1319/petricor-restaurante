@@ -48,8 +48,8 @@ MariaDB/MySQL.
 - El horario semanal y los precios se muestran conforme a la información
   compartida por el equipo; el negocio debe confirmar su vigencia antes de una
   publicación comercial.
-- Desayunos, bebidas y paquetes no tienen productos ni precios detallados en el
-  catálogo.
+- El catálogo incluye diez bebidas transcritas de la información compartida;
+  desayunos y paquetes no tienen productos ni precios detallados.
 - El uso real de pedidos e inventario requiere validar la carta y cargar
   recetas y existencias.
 - No incluye aplicación móvil nativa, reparto geolocalizado, contabilidad,

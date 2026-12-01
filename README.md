@@ -20,11 +20,13 @@ DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed.php
 ```
 
 El esquema crea la base `petricor_restaurante`; no modifica ni elimina la base
-anterior `casona_fogon`. El seed agrega categorías y los 39 platillos y precios
-transcritos del menú compartido por el equipo; se puede ejecutar otra vez sin
-duplicar los productos ni sobrescribir cambios existentes. La transcripción debe
-cotejarse con el restaurante antes de habilitar pedidos en producción. No carga
-recetas, existencias ni mesas. No apuntes esta versión a una base antigua sin
+anterior `casona_fogon`. El seed agrega categorías y 49 productos (39 platillos
+y 10 bebidas) con sus precios
+transcritos del menú compartido por el equipo. Se puede ejecutar otra vez sin
+duplicar productos; sincroniza nombre, descripción y precio de las bebidas y
+conserva los registros existentes de las demás categorías. La transcripción
+debe cotejarse con el restaurante antes de habilitar pedidos en producción. No
+carga recetas, existencias ni mesas. No apuntes esta versión a una base antigua sin
 preparar y revisar una migración que preserve pedidos, reservas y movimientos
 históricos.
 
@@ -78,7 +80,7 @@ Abre <http://127.0.0.1:8080>. El servidor incorporado es solo para desarrollo.
 | Página | Función |
 |---|---|
 | `/` | Portada editorial de Petricor, su propuesta, categorías y datos de contacto. |
-| `/?page=menu` | Catálogo de platillos y precios transcritos; desayunos, paquetes y bebidas se consultan directamente. |
+| `/?page=menu` | Catálogo de platillos y precios transcritos, incluida una categoría con 10 bebidas; desayunos y paquetes se consultan directamente. |
 | `/?page=story` | Presentación de la propuesta del restaurante, sin inventar biografía o fecha de fundación. |
 | `/?page=experiences` | Información sobre desayunos, comidas, paquetes y reuniones; los detalles se consultan directamente. |
 | `/?page=contact` | Dirección, teléfono, correo de reservaciones, Facebook y Google Maps. |
@@ -93,7 +95,8 @@ Abre <http://127.0.0.1:8080>. El servidor incorporado es solo para desarrollo.
 El horario mostrado corresponde a la información semanal compartida: lunes de
 11:00 a. m. a 6:00 p. m. y martes a domingo de 9:00 a. m. a 9:00 p. m. Los
 precios e ingredientes se transcribieron del menú compartido por el equipo;
-desayunos, paquetes y bebidas no tienen detalle de productos en el catálogo.
+la categoría de bebidas contiene diez productos. Desayunos y paquetes no tienen
+detalle de productos en el catálogo.
 Antes de publicar o habilitar pedidos en producción, el negocio debe confirmar
 la vigencia del menú, los precios, los horarios y el permiso para usar las
 fotografías. El formulario de reservación registra información en la base de la

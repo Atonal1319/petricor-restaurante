@@ -18,7 +18,6 @@ $categories = [
     'Rollos dulces',
     'Snacks',
     'Conos',
-    'Desayunos',
     'Paquetes',
     'Bebidas',
 ];
@@ -62,6 +61,16 @@ $dishes = [
     ['Conos', 'Cono de cangrejo', 'Arroz, queso crema y pepino.', 60],
     ['Conos', 'Cono de camarón', 'Arroz, queso crema y pepino.', 60],
     ['Conos', 'Cono de surimi', 'Arroz, queso crema y pepino.', 60],
+    ['Bebidas', 'Agua de Sabor (Jarra)', 'Jamaica, Horchata, Tamarindo o Piñada.', 53],
+    ['Bebidas', 'Limonada / Naranja (Vaso)', 'Bebida cítrica refrescante en presentación individual.', 32],
+    ['Bebidas', 'Cóctel de Frutos Rojos (Jarra)', 'Mezcla refrescante de frutos rojos en presentación de jarra.', 300],
+    ['Bebidas', 'Capuchino', 'Café espresso caliente con leche espumada.', 40],
+    ['Bebidas', 'Oreo Frappé', 'Café frío mezclado con galleta Oreo y crema.', 80],
+    ['Bebidas', 'Tarro Michelada', 'Cerveza servida en tarro escarchado con limón y sal.', 50],
+    ['Bebidas', 'Piña Colada', 'Mixología clásica preparada con ron, crema de coco y piña.', 55],
+    ['Bebidas', 'Clericot (Jarra)', 'Vino tinto mezclado con fruta fresca picada en jarra.', 350],
+    ['Bebidas', 'Carajillo Petricor', 'Café espresso agitado con licor, especialidad de la casa.', 80],
+    ['Bebidas', 'Vino Tinto (Copa)', 'Copa de vino tinto de la casa.', 250],
 ];
 
 $pdo->beginTransaction();
@@ -72,13 +81,17 @@ foreach ($categories as $category) {
 }
 
 $categoryLookup = $pdo->prepare('SELECT id FROM categorias_menu WHERE nombre = ?');
-$dishExists = $pdo->prepare(
-    'SELECT 1 FROM platillos WHERE categoria_id = ? AND nombre = ? LIMIT 1'
+$dishLookup = $pdo->prepare(
+    'SELECT id FROM platillos WHERE categoria_id = ? AND nombre = ? LIMIT 1'
+);
+$dishUpdate = $pdo->prepare(
+    'UPDATE platillos SET nombre = ?, descripcion = ?, precio = ? WHERE id = ?'
 );
 $dishInsert = $pdo->prepare(
     'INSERT INTO platillos (categoria_id, nombre, descripcion, precio) VALUES (?, ?, ?, ?)'
 );
 $insertedDishes = 0;
+$updatedBeverages = 0;
 
 foreach ($dishes as [$category, $name, $description, $price]) {
     $categoryLookup->execute([$category]);
@@ -87,8 +100,18 @@ foreach ($dishes as [$category, $name, $description, $price]) {
         throw new RuntimeException(sprintf('No se encontró la categoría "%s".', $category));
     }
 
-    $dishExists->execute([$categoryId, $name]);
-    if ($dishExists->fetchColumn() !== false) {
+    $dishLookup->execute([$categoryId, $name]);
+    $dishId = $dishLookup->fetchColumn();
+    if ($dishId === false && $category === 'Bebidas' && $name === 'Oreo Frappé') {
+        $dishLookup->execute([$categoryId, 'Frappé Oreo']);
+        $dishId = $dishLookup->fetchColumn();
+    }
+
+    if ($dishId !== false) {
+        if ($category === 'Bebidas') {
+            $dishUpdate->execute([$name, $description, $price, $dishId]);
+            $updatedBeverages += $dishUpdate->rowCount();
+        }
         continue;
     }
 
@@ -99,6 +122,7 @@ foreach ($dishes as [$category, $name, $description, $price]) {
 $pdo->commit();
 
 fwrite(STDOUT, sprintf(
-    "Categorías de Petricor listas. Platillos nuevos agregados: %d. Los registros existentes no se sobrescribieron.\n",
-    $insertedDishes
+    "Categorías de Petricor listas. Platillos nuevos agregados: %d. Bebidas actualizadas: %d.\n",
+    $insertedDishes,
+    $updatedBeverages
 ));
