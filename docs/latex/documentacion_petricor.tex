@@ -582,8 +582,8 @@ Windows: C:\xampp\php\php -S localhost:8080 -t public
 
 La aplicación usa rutas absolutas (\texttt{/assets/\ldots}), por lo que debe servirse desde la raíz de un servidor; por eso se usa el servidor incorporado en el puerto 8080 en lugar de una subcarpeta de \texttt{htdocs}. Ambos scripts de carga pueden ejecutarse varias veces sin duplicar información.
 
-\captura{panel de XAMPP con MySQL iniciado.}
-\captura{phpMyAdmin con las 13 tablas de la base \texttt{petricor\_restaurante}.}
+\figura{capturas/01-xampp.jpg}{Panel de XAMPP con MySQL y Apache en ejecución.}{0.9}
+\figura{capturas/02-phpmyadmin-tablas.jpg}{Base \texttt{petricor\_restaurante} en phpMyAdmin: tablas y procedimientos en el panel izquierdo.}{0.9}
 
 \subsection{Configuración}
 
@@ -671,8 +671,8 @@ La carpeta \ruta{petricor-restaurante-python-preview/} contiene un servidor en P
 
 En computadora, el menú está en la parte superior. En celular se abre con el botón de tres líneas, a la izquierda del logotipo. El logotipo siempre regresa a Inicio, y el botón \textbf{Reservar mesa} está visible en todas las páginas.
 
-\captura{página de Inicio en computadora.}
-\captura{página de Inicio en celular con el menú abierto.}
+\figura{capturas/04-inicio-escritorio.jpg}{Página de Inicio en computadora.}{0.9}
+\figura{capturas/05-inicio-celular.jpg}{Página de Inicio en celular con el menú abierto.}{0.9}
 
 \subsection{Visitantes}
 
@@ -682,7 +682,7 @@ En computadora, el menú está en la parte superior. En celular se abre con el b
   \item Elegir una categoría (por ejemplo, \textit{Yakimeshi}) o escribir en \textbf{Buscar en la carta}.
   \item Cada tarjeta muestra el nombre, la descripción y el precio en pesos mexicanos.
 \end{enumerate}
-\captura{carta filtrada por una categoría.}
+\figura{capturas/06-carta-filtro.jpg}{Carta filtrada por la categoría Yakimeshi.}{0.9}
 
 \subsubsection{Solicitar una reservación}
 \begin{enumerate}
@@ -692,8 +692,8 @@ En computadora, el menú está en la parte superior. En celular se abre con el b
   \item Aparece el mensaje ``La solicitud quedó registrada''. La reservación queda pendiente hasta que el restaurante la confirme; para confirmarla, llamar al 245 452 2325.
 \end{enumerate}
 Si falta un dato o la fecha ya pasó, el formulario muestra un aviso y no se envía.
-\captura{formulario de reservación lleno.}
-\captura{mensaje de solicitud registrada.}
+\figura{capturas/07-reservacion-form.jpg}{Formulario de reservación.}{0.9}
+\figura{capturas/08-reservacion-ok.jpg}{Mensaje de solicitud registrada.}{0.9}
 
 \subsubsection{Ubicación y contacto}
 En \textbf{Visítanos} se encuentran la dirección, el horario, el teléfono, el correo y los botones para abrir Google Maps y Facebook.
@@ -706,15 +706,15 @@ En \textbf{Visítanos} se encuentran la dirección, el horario, el teléfono, el
   \item Escribir nombre, correo, teléfono (opcional) y una contraseña de 12 a 72 caracteres. El contador indica cuándo la longitud es válida.
   \item Pulsar \textbf{Crear cuenta}. La sesión se inicia automáticamente.
 \end{enumerate}
-\captura{formulario de registro.}
+\figura{capturas/09-registro.jpg}{Formulario para crear una cuenta.}{0.9}
 
 \subsubsection{Iniciar y cerrar sesión}
 En \textbf{Ingresar}, escribir el correo y la contraseña. El botón \textbf{Mostrar} permite revisar lo escrito. Para salir, pulsar \textbf{Salir} en el menú, sobre todo en equipos compartidos.
-\captura{página Mi cuenta después de iniciar sesión.}
+\figura{capturas/10-mi-cuenta.jpg}{Página Mi cuenta después de crear la cuenta.}{0.9}
 
 \subsubsection{Hacer y consultar pedidos}
 Con sesión de cliente, cada producto de la carta muestra un campo de cantidad y el botón \textbf{Pedir}. El pedido se registra para recoger y aparece en \textbf{Pedidos} con su estado: nuevo, preparación, listo, entregado o cancelado.
-\captura{lista de pedidos del cliente.}
+\figura{capturas/11-pedidos-cliente.jpg}{Pedidos vistos por el cliente.}{0.9}
 
 \subsection{Personal del restaurante}
 
@@ -738,24 +738,25 @@ Reportes & Administrador y gerente \\ \hline
   \item En \textbf{Agenda por día}, elegir una fecha y pulsar \textbf{Consultar} para ver las reservaciones de ese día.
   \item El \textbf{Historial de cambios} muestra cada cambio de estado con su fecha.
 \end{enumerate}
-\captura{tabla de solicitudes de reservación.}
+\figura{capturas/12-reservaciones.jpg}{Solicitudes de reservación vistas por el personal.}{0.9}
 \captura{agenda por día e historial de cambios.}
 
 \subsubsection{Atender pedidos}
 En \textbf{Pedidos}, elegir el siguiente estado del pedido y pulsar \textbf{Actualizar}. Si se cancela, los insumos se devuelven automáticamente al inventario.
-\captura{pedidos vistos por el personal.}
+\figura{capturas/14-pedidos-personal.jpg}{Pedidos vistos por el personal, con el cambio de estado.}{0.9}
 
 \subsubsection{Administrar el menú}
 En \textbf{Gestión}, el formulario superior agrega un platillo nuevo. Cada tarjeta permite editar nombre, descripción, precio y costo, y el botón \textbf{Pausar venta} lo oculta de la carta sin borrarlo.
-\captura{administración del menú.}
+\figura{capturas/15-gestion-menu.jpg}{Administración del menú.}{0.9}
 
 \subsubsection{Inventario}
 En \textbf{Inventario}, elegir \textit{Entrada +} para sumar existencias o \textit{Fijar existencia} para corregir el valor, escribir la cantidad y una nota, y pulsar \textbf{Registrar}. Los insumos por debajo del mínimo aparecen como \textit{Reponer}.
-\captura{inventario y movimientos recientes.}
+\figura{capturas/16-inventario.jpg}{Inventario de cocina.}{0.9}
 
 \subsubsection{Reportes y pagos}
 \textbf{Reportes} muestra lo cobrado en el día y en el mes, los insumos por reponer, las reservaciones por confirmar, los platillos más vendidos y los pedidos sin pago. Para registrar un pago, escribir el número de pedido, elegir el método y pulsar \textbf{Registrar pago}. Es un registro interno; el sistema no cobra con tarjeta.
-\captura{página de reportes.}
+\figura{capturas/17-reportes.jpg}{Resumen de operación en la página de Reportes.}{0.9}
+\figura{capturas/18-registro-pagos.jpg}{Registro de pagos y últimos pagos registrados.}{0.9}
 
 \subsection{Mensajes frecuentes}
 
