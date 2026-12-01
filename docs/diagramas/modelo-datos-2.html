@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelo de datos: menú, recetas e inventario</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #ffffff;
+      --color-ink:     #111111;
+      --color-muted:   #444444;
+      --color-accent:  #000000;
+      --font-sans:     Arial, Helvetica, sans-serif;
+      --font-mono:     Menlo, Consolas, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.4rem, 2vw + 0.75rem, 1.8rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Modelo de datos (2 de 2) · Petricor Restaurante</p>
+    <h1>Modelo de datos: menú, recetas e inventario</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="modelo-datos-2-title modelo-datos-2-desc">
+        <title id="modelo-datos-2-title">Modelo de datos: menú, recetas e inventario</title>
+        <desc id="modelo-datos-2-desc">Modelo entidad-relación de las tablas categorias_menu, platillos, recetas, ingredientes y movimientos_inventario, con sus claves, cardinalidades y vínculos hacia pedido_detalles y usuarios.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#444444"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#000000"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#333333"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#ffffff"/>
+        <rect x="40" y="40" width="416" height="166" rx="8" fill="rgba(0,0,0,0.02)" stroke="rgba(0,0,0,0.14)" stroke-width="0.8"/><rect x="52" y="44" width="31" height="12" rx="2" fill="#ffffff"/><text x="67.5" y="53" fill="#5a5a5a" font-size="7" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" letter-spacing="0.14em">MENÚ</text>
+        <rect x="480" y="40" width="440" height="364" rx="8" fill="rgba(0,0,0,0.02)" stroke="rgba(0,0,0,0.14)" stroke-width="0.8"/><rect x="492" y="44" width="101" height="12" rx="2" fill="#ffffff"/><text x="542.5" y="53" fill="#5a5a5a" font-size="7" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" letter-spacing="0.14em">RECETAS E INVENTARIO</text>
+        <path d="M 216,110 H 272" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <path d="M 440,110 H 496" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <path d="M 648,110 H 704" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <path d="M 356,190 V 260" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <path d="M 804,190 V 260" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <path d="M 804,392 V 448" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <rect x="220" y="92" width="12" height="12" rx="2" fill="#ffffff"/><text x="226.0" y="101" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="256" y="116" width="12" height="12" rx="2" fill="#ffffff"/><text x="262.0" y="125" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="444" y="92" width="12" height="12" rx="2" fill="#ffffff"/><text x="450.0" y="101" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="480" y="116" width="12" height="12" rx="2" fill="#ffffff"/><text x="486.0" y="125" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="652" y="92" width="12" height="12" rx="2" fill="#ffffff"/><text x="658.0" y="101" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="688" y="116" width="12" height="12" rx="2" fill="#ffffff"/><text x="694.0" y="125" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="362" y="194" width="12" height="12" rx="2" fill="#ffffff"/><text x="368.0" y="203" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="362" y="242" width="12" height="12" rx="2" fill="#ffffff"/><text x="368.0" y="251" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="810" y="194" width="12" height="12" rx="2" fill="#ffffff"/><text x="816.0" y="203" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="810" y="242" width="12" height="12" rx="2" fill="#ffffff"/><text x="816.0" y="251" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="810" y="396" width="12" height="12" rx="2" fill="#ffffff"/><text x="816.0" y="405" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="810" y="430" width="28" height="12" rx="2" fill="#ffffff"/><text x="824.0" y="439" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">0..1</text>
+        <rect x="56" y="72" width="160" height="90" rx="6" fill="#ffffff"/>
+        <rect x="56" y="72" width="160" height="90" rx="6" fill="#ffffff"/>
+        <path d="M 56,108 V 78 Q 56,72 62,72 H 210 Q 216,72 216,78 V 108 Z" fill="rgba(0,0,0,0.05)"/>
+        <line x1="56" y1="108" x2="216" y2="108" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="56" y="72" width="160" height="90" rx="6" fill="none" stroke="#111111" stroke-width="1"/>
+        <text x="66" y="86" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">TABLA</text>
+        <text x="66" y="101" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">categorias_menu</text>
+        <text x="66" y="124" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="66" y="138" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  nombre</text>
+        <text x="66" y="152" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  activa</text>
+        <rect x="272" y="72" width="168" height="118" rx="6" fill="#ffffff"/>
+        <rect x="272" y="72" width="168" height="118" rx="6" fill="rgba(0,0,0,0.07)"/>
+        <path d="M 272,108 V 78 Q 272,72 278,72 H 434 Q 440,72 440,78 V 108 Z" fill="rgba(0,0,0,0.10)"/>
+        <line x1="272" y1="108" x2="440" y2="108" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="272" y="72" width="168" height="118" rx="6" fill="none" stroke="#000000" stroke-width="2"/>
+        <text x="282" y="86" fill="#000000" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">TABLA</text>
+        <text x="282" y="101" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">platillos</text>
+        <text x="282" y="124" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="282" y="138" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace">→ categoria_id</text>
+        <text x="282" y="152" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  nombre</text>
+        <text x="282" y="166" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  precio</text>
+        <text x="282" y="180" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  disponible</text>
+        <rect x="496" y="72" width="152" height="90" rx="6" fill="#ffffff"/>
+        <rect x="496" y="72" width="152" height="90" rx="6" fill="#ffffff"/>
+        <path d="M 496,108 V 78 Q 496,72 502,72 H 642 Q 648,72 648,78 V 108 Z" fill="rgba(0,0,0,0.05)"/>
+        <line x1="496" y1="108" x2="648" y2="108" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="496" y="72" width="152" height="90" rx="6" fill="none" stroke="#111111" stroke-width="1"/>
+        <text x="506" y="86" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">TABLA · N:M</text>
+        <text x="506" y="101" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">recetas</text>
+        <text x="506" y="124" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600">#→ platillo_id</text>
+        <text x="506" y="138" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600">#→ ingrediente_id</text>
+        <text x="506" y="152" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  cantidad</text>
+        <rect x="704" y="72" width="200" height="118" rx="6" fill="#ffffff"/>
+        <rect x="704" y="72" width="200" height="118" rx="6" fill="#ffffff"/>
+        <path d="M 704,108 V 78 Q 704,72 710,72 H 898 Q 904,72 904,78 V 108 Z" fill="rgba(0,0,0,0.05)"/>
+        <line x1="704" y1="108" x2="904" y2="108" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="704" y="72" width="200" height="118" rx="6" fill="none" stroke="#111111" stroke-width="1"/>
+        <text x="714" y="86" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">TABLA</text>
+        <text x="714" y="101" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">ingredientes</text>
+        <text x="714" y="124" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="714" y="138" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  nombre</text>
+        <text x="714" y="152" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  unidad</text>
+        <text x="714" y="166" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  stock</text>
+        <text x="714" y="180" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  stock_minimo</text>
+        <rect x="272" y="260" width="168" height="90" rx="6" fill="#ffffff"/>
+        <rect x="272" y="260" width="168" height="90" rx="6" fill="#f3f3f3"/>
+        <path d="M 272,296 V 266 Q 272,260 278,260 H 434 Q 440,260 440,266 V 296 Z" fill="rgba(0,0,0,0.04)"/>
+        <line x1="272" y1="296" x2="440" y2="296" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="272" y="260" width="168" height="90" rx="6" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="282" y="274" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">VER DIAGRAMA 1</text>
+        <text x="282" y="289" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">pedido_detalles</text>
+        <text x="282" y="312" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="282" y="326" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace">→ platillo_id</text>
+        <text x="282" y="340" fill="#5a5a5a" font-size="9" font-family="Arial, Helvetica, sans-serif">detalle en diagrama 1</text>
+        <rect x="704" y="260" width="200" height="132" rx="6" fill="#ffffff"/>
+        <rect x="704" y="260" width="200" height="132" rx="6" fill="#ffffff"/>
+        <path d="M 704,296 V 266 Q 704,260 710,260 H 898 Q 904,260 904,266 V 296 Z" fill="rgba(0,0,0,0.05)"/>
+        <line x1="704" y1="296" x2="904" y2="296" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="704" y="260" width="200" height="132" rx="6" fill="none" stroke="#111111" stroke-width="1"/>
+        <text x="714" y="274" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">TABLA</text>
+        <text x="714" y="289" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">movimientos_inventario</text>
+        <text x="714" y="312" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="714" y="326" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace">→ ingrediente_id</text>
+        <text x="714" y="340" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace">→ usuario_id</text>
+        <text x="714" y="354" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  tipo</text>
+        <text x="714" y="368" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  cantidad</text>
+        <text x="714" y="382" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  creado_en</text>
+        <rect x="704" y="448" width="200" height="76" rx="6" fill="#ffffff"/>
+        <rect x="704" y="448" width="200" height="76" rx="6" fill="#f3f3f3"/>
+        <path d="M 704,484 V 454 Q 704,448 710,448 H 898 Q 904,448 904,454 V 484 Z" fill="rgba(0,0,0,0.04)"/>
+        <line x1="704" y1="484" x2="904" y2="484" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="704" y="448" width="200" height="76" rx="6" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="714" y="462" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">VER DIAGRAMA 1</text>
+        <text x="714" y="477" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">usuarios</text>
+        <text x="714" y="500" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="714" y="514" fill="#5a5a5a" font-size="9" font-family="Arial, Helvetica, sans-serif">detalle en diagrama 1</text>
+        <line x1="40" y1="548" x2="920" y2="548" stroke="rgba(0,0,0,0.14)" stroke-width="0.8"/><text x="40" y="564" fill="#444444" font-size="8" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.18em">LEYENDA</text>
+        <rect x="40" y="574" width="14" height="10" rx="2" fill="rgba(0,0,0,0.07)" stroke="#000000" stroke-width="2"/>
+        <text x="60" y="583" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif">Foco: entidad central del menú</text>
+        <rect x="219" y="574" width="14" height="10" rx="2" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <text x="239" y="583" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif">Tabla</text>
+        <rect x="295" y="574" width="14" height="10" rx="2" fill="#f3f3f3" stroke="#444444" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="315" y="583" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif">En el otro diagrama</text>
+        <text x="429" y="583" fill="#111111" font-size="10" font-family="Menlo, Consolas, monospace" font-weight="600">#</text>
+        <text x="443" y="583" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif">Clave primaria</text>
+        <text x="529" y="583" fill="#111111" font-size="10" font-family="Menlo, Consolas, monospace" font-weight="600">→</text>
+        <text x="543" y="583" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif">Clave foránea</text>
+        <text x="625" y="583" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600">1 · N · 0..1</text>
+        <text x="701" y="583" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif">Cardinalidad</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

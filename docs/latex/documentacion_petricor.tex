@@ -1,0 +1,864 @@
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage{fontspec}
+\IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{TeX Gyre Heros}}
+\IfFontExistsTF{Menlo}{\setmonofont[Scale=0.88]{Menlo}}{}
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-noquoting,es-noshorthands]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{float}
+\usepackage{rotating}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.25}
+\setlist{itemsep=2pt,topsep=4pt}
+\pagestyle{plain}
+\graphicspath{{figuras/}}
+
+\titleformat{\section}{\fontsize{16}{20}\selectfont\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\fontsize{14}{18}\selectfont\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\fontsize{12}{15}\selectfont\bfseries}{\thesubsubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+\fvset{fontsize=\small,baselinestretch=1,frame=single,framesep=6pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\ruta}[1]{\texttt{#1}}
+
+\newcommand{\captura}[1]{%
+  \begin{center}
+  \fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}
+  \centering\small Espacio para captura de pantalla:\\[4pt] \textit{#1}
+  \end{minipage}}
+  \end{center}}
+
+\newcommand{\figura}[3]{%
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=#3\textwidth]{#1}
+  \caption{#2}
+  \end{figure}}
+
+\newcommand{\figuraancha}[2]{%
+  \begin{sidewaysfigure}
+  \centering
+  \includegraphics[width=0.95\textheight]{#1}
+  \caption{#2}
+  \end{sidewaysfigure}}
+
+\newcommand{\guion}[8]{%
+  \subsubsection{#1}
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.2cm}|L|}
+  \hline
+  \textbf{Nombre de la página} & #2 \\ \hline
+  \textbf{Objetivo} & #3 \\ \hline
+  \textbf{Contenido principal} & #4 \\ \hline
+  \textbf{Elementos multimedia} & #5 \\ \hline
+  \textbf{Enlaces de entrada y salida} & #6 \\ \hline
+  \textbf{Acciones del usuario} & #7 \\ \hline
+  \textbf{Resultado esperado} & #8 \\ \hline
+  \end{tabularx}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\fontsize{16}{20}\selectfont\bfseries Benemérita Universidad Autónoma de Puebla\par}
+\vspace{6pt}
+{\fontsize{14}{18}\selectfont Facultad de Ciencias de la Computación\par}
+\vspace{2.5cm}
+{\fontsize{14}{18}\selectfont Desarrollo de Aplicaciones Web\par}
+\vspace{1.5cm}
+{\fontsize{16}{20}\selectfont\bfseries Proyecto final\par}
+\vspace{6pt}
+{\fontsize{16}{20}\selectfont\bfseries Petricor Restaurante: sitio web y sistema de reservaciones\par}
+\vspace{1cm}
+{\fontsize{12}{15}\selectfont Modelación, desarrollo, manual técnico, manual de usuario\\ y contrato de prestación de servicios\par}
+\vfill
+\begin{tabular}{ll}
+\textbf{Integrantes:} & Edgar Vázquez Mora (202379434) \\
+ & Omar Bañuelos Atonal (202319666) \\[6pt]
+\textbf{Profesor:} & Miguel Ángel Vargas Lomelí \\[6pt]
+\textbf{Periodo:} & Otoño 2026 \\
+\end{tabular}
+\vfill
+Puebla, Pue., diciembre de 2026
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introducción}
+
+Petricor Restaurante es un negocio familiar ubicado en C. 5 Pte. 105, Centro de Serdán, 75520, Ciudad Serdán, Puebla. Su propietario es el Sr. Miguel Perez Mora. El restaurante ofrece desayunos, comidas, rollos, yakimeshi, teppanyaki, pastas, bebidas y paquetes para visitar en pareja, en familia o con amigos. Atiende los lunes de 11:00 a.\,m. a 6:00 p.\,m. y de martes a domingo de 9:00 a.\,m. a 9:00 p.\,m. Su teléfono es 245 452 2325 y su correo de reservaciones es \texttt{restaurantepetricor55@gmail.com}.
+
+\subsection{Problema}
+
+El restaurante da a conocer su oferta principalmente por redes sociales y recibe las reservaciones por teléfono. No cuenta con un sitio propio donde se consulte la carta con precios, ni con un registro ordenado de las solicitudes de reservación. Por ello, el personal no tiene una agenda del día ni un historial de lo que ocurrió con cada solicitud.
+
+\subsection{Objetivo general}
+
+Desarrollar una aplicación web responsiva para Petricor Restaurante que presente su información y su carta, y que permita registrar y administrar solicitudes de reservación, con acceso por usuarios y roles.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}
+  \item Presentar la propuesta, la carta con precios, la ubicación y los datos de contacto del restaurante.
+  \item Permitir que cualquier visitante registre una solicitud de reservación.
+  \item Permitir que los clientes creen una cuenta, inicien sesión y consulten sus pedidos.
+  \item Ofrecer al personal un panel para administrar reservaciones, pedidos, menú, inventario y reportes según su rol.
+  \item Almacenar la información en una base de datos relacional con integridad referencial.
+  \item Diseñar la interfaz con el enfoque \textit{mobile first}.
+\end{itemize}
+
+\subsection{Alcance}
+
+El proyecto incluye el sitio público, el registro e inicio de sesión de usuarios, el formulario de reservación, el panel del personal y la base de datos. Se ejecuta en un entorno local (XAMPP). No incluye publicación en internet, envío de correos automáticos ni cobro en línea; estos puntos se detallan en el contrato (sección~\ref{sec:contrato}).
+
+\section{Modelación del proyecto}
+
+\subsection{Requisitos funcionales}
+
+\begin{longtable}{|p{1.4cm}|p{11.2cm}|p{1.9cm}|}
+\hline
+\textbf{ID} & \textbf{Requisito} & \textbf{Prioridad} \\ \hline
+\endhead
+RF-01 & Mostrar la información del restaurante, su propuesta, ubicación, horario y contacto. & Alta \\ \hline
+RF-02 & Mostrar la carta con 14 categorías y 49 productos, con descripción y precio, y permitir filtrar por categoría y buscar por nombre. & Alta \\ \hline
+RF-03 & Registrar una solicitud de reservación con nombre, correo, teléfono, fecha y hora futuras, número de personas y notas. & Alta \\ \hline
+RF-04 & Crear una cuenta de cliente, iniciar sesión y cerrar sesión. & Alta \\ \hline
+RF-05 & Restringir cada página privada según el rol del usuario. & Alta \\ \hline
+RF-06 & Permitir al personal confirmar, completar o cancelar reservaciones respetando las transiciones válidas. & Alta \\ \hline
+RF-07 & Registrar automáticamente cada cambio de estado de una reservación en una bitácora. & Alta \\ \hline
+RF-08 & Consultar la agenda de reservaciones de un día específico. & Media \\ \hline
+RF-09 & Permitir a los clientes autenticados hacer pedidos para recoger y consultar su estado. & Media \\ \hline
+RF-10 & Permitir al personal cambiar el estado de los pedidos. & Media \\ \hline
+RF-11 & Agregar y editar platillos, y pausar o publicar su disponibilidad. & Media \\ \hline
+RF-12 & Registrar entradas y ajustes de inventario con su historial. & Baja \\ \hline
+RF-13 & Registrar pagos de pedidos de forma manual y consultar ventas del día y del mes. & Baja \\ \hline
+\end{longtable}
+
+\subsection{Requisitos no funcionales}
+
+\begin{itemize}
+  \item \textbf{Usabilidad:} diseño \textit{mobile first} que se adapta a celular, tableta y computadora.
+  \item \textbf{Seguridad:} contraseñas cifradas con \texttt{password\_hash}, consultas preparadas con PDO, token CSRF en todos los formularios, sesión con cookie \texttt{HttpOnly} y \texttt{SameSite=Lax}, y escape de la salida HTML.
+  \item \textbf{Integridad:} tablas InnoDB con llaves foráneas, restricciones \texttt{CHECK} y transacciones en las operaciones de varios pasos.
+  \item \textbf{Validación doble:} los formularios se validan en el navegador con JavaScript y otra vez en el servidor con PHP.
+  \item \textbf{Compatibilidad:} PHP 8.1 o superior y MariaDB 10.4 o superior (versiones incluidas en XAMPP 8.2).
+  \item \textbf{Zona horaria:} \texttt{America/Mexico\_City}.
+\end{itemize}
+
+\subsection{Perfiles de usuario}
+
+\begin{tabularx}{\textwidth}{|p{3cm}|L|}
+\hline
+\textbf{Perfil} & \textbf{Permisos} \\ \hline
+Visitante & Consultar las páginas públicas y la carta; enviar una solicitud de reservación. \\ \hline
+Cliente & Lo anterior, más crear cuenta, iniciar sesión, hacer pedidos y consultar los propios. \\ \hline
+Mesero & Gestionar reservaciones y pedidos; registrar pagos. \\ \hline
+Cocinero & Consultar pedidos, actualizar su preparación y gestionar inventario. \\ \hline
+Gerente & Todas las funciones del personal: reservaciones, pedidos, menú, inventario y reportes. \\ \hline
+Administrador & Igual que gerente. Las cuentas de personal se crean desde la terminal. \\ \hline
+\end{tabularx}
+
+\subsection{Mapa de sitio}
+
+El mapa de sitio muestra la organización jerárquica de las páginas. Las páginas públicas no requieren sesión. Las del área privada exigen iniciar sesión y, en su caso, un rol permitido.
+
+\figuraancha{mapa-sitio.pdf}{Mapa de sitio de Petricor Restaurante.}
+
+\subsection{Guiones de página}
+
+Para cada página se elaboró un guion con los siete campos vistos en clase.
+
+\guion{Inicio}{Inicio (\ruta{/})}
+{Presentar el restaurante y dirigir al visitante hacia la carta y las reservaciones.}
+{Portada con el nombre del restaurante, sección ``Sobre Petricor'', categorías de la carta, galería de fotografías, invitación a reservar y datos de contacto.}
+{Fotografías del restaurante y de sus platillos; logotipo.}
+{Entrada: logotipo o enlace directo. Salida: La carta, Reservar mesa, Visítanos, Google Maps y teléfono.}
+{Desplazarse por la portada, abrir la carta o iniciar una reservación.}
+{El visitante conoce la propuesta y llega a la carta o al formulario de reservación.}
+
+\guion{La carta}{La carta (\ruta{/?page=menu})}
+{Mostrar todos los productos con descripción y precio.}
+{Botones de categoría, buscador, contador de resultados y tarjetas de producto agrupadas por categoría.}
+{Fotografía de referencia de cada platillo.}
+{Entrada: menú principal, Inicio y pie de página. Salida: teléfono del restaurante; para clientes con sesión, Pedidos.}
+{Filtrar por categoría, buscar por nombre y, con sesión de cliente, pedir un platillo.}
+{El usuario encuentra el producto que busca y su precio en pocos pasos.}
+
+\guion{Sobre Petricor}{Sobre Petricor (\ruta{/?page=story})}
+{Explicar la propuesta del restaurante.}
+{Texto de presentación, fotografía y tres tarjetas con los tipos de visita: desayuno, comida y algo para compartir.}
+{Fotografía de un platillo del restaurante.}
+{Entrada: menú principal y pie de página. Salida: Visítanos.}
+{Leer la información y pasar a contacto.}
+{El visitante entiende qué ofrece el restaurante.}
+
+\guion{Desayunos y reuniones}{Desayunos y reuniones (\ruta{/?page=experiences})}
+{Presentar las opciones de desayuno, comida y paquetes.}
+{Tres bloques (desayunos, comidas, paquetes y reuniones) y una invitación a llamar.}
+{Fotografía principal.}
+{Entrada: menú principal y pie de página. Salida: La carta, teléfono y correo.}
+{Consultar opciones y contactar al restaurante.}
+{El visitante sabe cómo preguntar por paquetes o reuniones.}
+
+\guion{Visítanos}{Visítanos (\ruta{/?page=contact})}
+{Dar la ubicación, horario y medios de contacto.}
+{Dirección, teléfono, correo, horario y preguntas frecuentes.}
+{Fotografía y logotipo.}
+{Entrada: menú principal y pie de página. Salida: Google Maps, Facebook, teléfono y correo.}
+{Abrir el mapa, llamar o escribir.}
+{El visitante sabe cómo llegar y cómo comunicarse.}
+
+\guion{Reservar mesa}{Reservar mesa (\ruta{/?page=reservation})}
+{Registrar una solicitud de reservación.}
+{Formulario con nombre, correo, teléfono, fecha, hora, personas y notas; datos de contacto para confirmar.}
+{Fotografía de un platillo.}
+{Entrada: botón ``Reservar mesa'' del encabezado, Inicio y Mi cuenta. Salida: la misma página con un mensaje de confirmación.}
+{Llenar y enviar el formulario.}
+{La solicitud queda guardada con estado \textit{solicitada} y se indica llamar al restaurante para confirmarla.}
+
+\guion{Ingresar}{Ingresar (\ruta{/?page=login})}
+{Autenticar a clientes y personal.}
+{Formulario de correo y contraseña, con botón para mostrar u ocultar la contraseña.}
+{Ninguno.}
+{Entrada: enlace ``Ingresar'' o redirección desde una página privada. Salida: Mi cuenta o Crear cuenta.}
+{Escribir sus datos y entrar.}
+{Con datos correctos se abre Mi cuenta; con datos incorrectos se muestra un mensaje de error.}
+
+\guion{Crear cuenta}{Crear cuenta (\ruta{/?page=register})}
+{Registrar a un cliente nuevo.}
+{Formulario de nombre, correo, teléfono y contraseña (12 a 72 caracteres) con contador de longitud.}
+{Ninguno.}
+{Entrada: Ingresar. Salida: Mi cuenta.}
+{Llenar el formulario.}
+{Se crea la cuenta con rol \textit{cliente} y se inicia sesión automáticamente.}
+
+\guion{Mi cuenta}{Mi cuenta (\ruta{/?page=account})}
+{Dar la bienvenida al usuario autenticado.}
+{Nombre, rol y correo del usuario; accesos a pedidos y reservación.}
+{Ninguno.}
+{Entrada: inicio de sesión o enlace ``Hola, nombre''. Salida: Pedidos y Reservar mesa.}
+{Elegir qué hacer.}
+{El usuario confirma con qué cuenta y rol trabaja.}
+
+\guion{Pedidos}{Pedidos (\ruta{/?page=orders})}
+{Consultar pedidos y, para el personal, cambiar su estado.}
+{Tabla con número, cliente, tipo, fecha, detalle, total, estado, pago y acción.}
+{Ninguno.}
+{Entrada: Mi cuenta, La carta o encabezado del personal. Salida: la misma página.}
+{El cliente revisa sus pedidos; el personal los pasa a preparación, listo, entregado o cancelado.}
+{Cada usuario ve solo lo que le corresponde y los cambios quedan guardados.}
+
+\guion{Reservaciones}{Reservaciones (\ruta{/?page=reservations})}
+{Administrar las solicitudes de reservación.}
+{Tabla de solicitudes, agenda por día (procedimiento almacenado) e historial de cambios (bitácora).}
+{Ninguno.}
+{Entrada: encabezado del personal (administrador, gerente, mesero). Salida: la misma página.}
+{Confirmar, completar o cancelar reservaciones y consultar un día.}
+{El estado cambia y el trigger registra el cambio en la bitácora.}
+
+\guion{Administrar menú}{Administrar menú (\ruta{/?page=menu\_admin})}
+{Mantener actualizada la carta.}
+{Formulario para agregar platillos y tarjetas editables de cada producto.}
+{Ninguno.}
+{Entrada: enlace ``Gestión'' (administrador, gerente). Salida: la misma página.}
+{Agregar, editar, pausar o volver a publicar platillos.}
+{La carta pública refleja los cambios.}
+
+\guion{Inventario}{Inventario (\ruta{/?page=inventory})}
+{Controlar las existencias de insumos.}
+{Tabla de ingredientes con existencia, mínimo y costo; formulario de movimiento; historial.}
+{Ninguno.}
+{Entrada: encabezado del personal (administrador, gerente, cocinero). Salida: la misma página.}
+{Registrar entradas o fijar existencias.}
+{La existencia se actualiza y el movimiento queda en el historial.}
+
+\guion{Reportes}{Reportes (\ruta{/?page=reports})}
+{Resumir la operación del restaurante.}
+{Ventas del día y del mes, insumos por reponer, reservaciones pendientes, platillos más vendidos, pedidos sin pago y registro de pagos.}
+{Ninguno.}
+{Entrada: encabezado del personal (administrador, gerente). Salida: la misma página.}
+{Consultar indicadores y registrar un pago.}
+{El gerente conoce el estado del negocio.}
+
+\subsection{Diagrama de navegación}
+
+El encabezado y el pie de página están presentes en todas las páginas, por lo que desde cualquier punto se regresa a Inicio, a la carta, a contacto o a reservar. Los enlaces del personal aparecen en el encabezado solo para los roles que pueden usarlos.
+
+\figuraancha{navegacion.pdf}{Diagrama de navegación.}
+
+\subsection{Estructura de archivos}
+
+\begin{Verbatim}
+petricor-restaurante/
+|-- public/                      Carpeta pública del servidor web
+|   |-- index.php                Controlador frontal y enrutador (?page=)
+|   |-- robots.txt               Reglas para buscadores
+|   |-- sitemap.xml              Mapa del sitio en XML
+|   |-- data/
+|   |   |-- menu.xml             Carta en XML
+|   |   |-- menu.xsd             Esquema XSD de la carta
+|   |-- assets/
+|       |-- css/styles.css       Estilos base
+|       |-- css/site.css         Estilos de la identidad visual
+|       |-- js/app.js            Validaciones e interacción
+|       |-- images/              Fotografías y logotipo
+|-- src/
+|   |-- bootstrap.php            Sesión, CSRF, roles y validadores
+|   |-- config.php               Datos de conexión (variables de entorno)
+|   |-- database.php             Conexión PDO
+|   |-- actions.php              Acciones de los formularios (POST)
+|   |-- payments.php             Registro de pagos
+|   |-- views/                   Plantillas PHP (layout y 14 vistas)
+|-- sql/
+|   |-- schema.sql               Base de datos, tablas, trigger y procedimiento
+|   |-- app_user.sql.example     Usuario MySQL con permisos mínimos
+|-- scripts/
+|   |-- seed.php                 Carga de la carta
+|   |-- seed_demo.php            Cuentas y datos de demostración
+|   |-- create_staff.php         Alta de personal
+|   |-- simular_pago.php         Pago de prueba desde terminal
+|   |-- validar_xml.py           Validación de menu.xml contra menu.xsd
+|-- docs/                        Documentación y fuente LaTeX
+|-- petricor-restaurante-python-preview/  Vista previa sin XAMPP (respaldo)
+\end{Verbatim}
+
+\section{Diseño del sistema}
+
+\subsection{Arquitectura}
+
+La aplicación sigue una arquitectura cliente-servidor de tres capas. El navegador muestra la interfaz (HTML, CSS y JavaScript). El servidor ejecuta PHP: todas las peticiones entran por \ruta{public/index.php}, que revisa la página solicitada contra una lista de páginas permitidas, aplica los controles de sesión y rol, ejecuta la acción del formulario y genera la vista. La capa de datos es MariaDB, a la que PHP accede únicamente mediante PDO con consultas preparadas.
+
+\figuraancha{arquitectura.pdf}{Arquitectura de la aplicación.}
+
+\subsection{Tecnologías}
+
+\begin{tabularx}{\textwidth}{|p{4cm}|L|}
+\hline
+\textbf{Capa} & \textbf{Tecnología} \\ \hline
+Estructura & HTML5 semántico generado por plantillas PHP. \\ \hline
+Presentación & CSS3 externo, \textit{mobile first}, con variables, Flexbox y Grid. \\ \hline
+Comportamiento & JavaScript sin bibliotecas externas (\ruta{app.js}). \\ \hline
+Servidor & PHP 8.2 con tipos estrictos (\texttt{declare(strict\_types=1)}). \\ \hline
+Base de datos & MariaDB 10.4 (incluida en XAMPP 8.2), motor InnoDB, \texttt{utf8mb4}. \\ \hline
+Intercambio de datos & XML con esquema XSD, \ruta{sitemap.xml} y \ruta{robots.txt}. \\ \hline
+Entorno & XAMPP 8.2 en macOS o Windows; servidor web incorporado de PHP. \\ \hline
+\end{tabularx}
+
+\subsection{Diseño de la base de datos}
+
+La base \texttt{petricor\_restaurante} tiene 13 tablas InnoDB. Los precios usan \texttt{DECIMAL(10,2)} y las contraseñas se guardan como \textit{hash} en \texttt{VARCHAR(255)}. Cada detalle de pedido conserva el precio unitario del momento de la compra, por lo que un cambio posterior en la carta no altera los pedidos anteriores.
+
+\figuraancha{modelo-datos-1.pdf}{Modelo entidad-relación, diagrama 1: usuarios, reservaciones, pedidos y pagos.}
+
+\figuraancha{modelo-datos-2.pdf}{Modelo entidad-relación, diagrama 2: menú, recetas e inventario.}
+
+\begin{longtable}{|p{4.6cm}|p{10.1cm}|}
+\hline
+\textbf{Tabla} & \textbf{Descripción} \\ \hline
+\endhead
+roles & Catálogo de roles: administrador, gerente, mesero, cocinero y cliente. \\ \hline
+usuarios & Cuentas con nombre, correo único, teléfono, \textit{hash} de contraseña, rol y estado activo. \\ \hline
+categorias\_menu & Categorías de la carta (14). \\ \hline
+platillos & Productos con categoría, descripción, precio, costo estimado y disponibilidad. \\ \hline
+ingredientes & Insumos con unidad, existencia, mínimo y costo unitario. \\ \hline
+recetas & Relación muchos a muchos entre platillos e ingredientes, con cantidad. \\ \hline
+mesas & Mesas con número, capacidad y ubicación. \\ \hline
+reservaciones & Solicitudes con datos del cliente, fecha y hora, personas, notas y estado. \\ \hline
+bitacora\_reservaciones & Historial de cambios de estado de las reservaciones; la llena el trigger. \\ \hline
+pedidos & Pedidos con tipo, estado, subtotal y total. \\ \hline
+pedido\_detalles & Productos de cada pedido con cantidad y precio unitario. \\ \hline
+pagos & Un pago por pedido (restricción \texttt{UNIQUE}) con método, importe y referencia. \\ \hline
+movimientos\_inventario & Entradas, ajustes y consumos de insumos con usuario y nota. \\ \hline
+\end{longtable}
+
+\subsubsection{Trigger}
+
+Cada vez que el personal cambia el estado de una reservación, el trigger guarda el estado anterior, el nuevo y la fecha del cambio. Como lo ejecuta la base de datos, el historial se registra aunque la actualización venga de otra herramienta, como phpMyAdmin.
+
+\begin{Verbatim}
+CREATE TRIGGER trg_reservaciones_bitacora
+    AFTER UPDATE ON reservaciones
+    FOR EACH ROW
+    INSERT INTO bitacora_reservaciones
+        (reservacion_id, estado_anterior, estado_nuevo)
+    SELECT NEW.id, OLD.estado, NEW.estado FROM DUAL
+    WHERE OLD.estado <> NEW.estado;
+\end{Verbatim}
+
+\subsubsection{Procedimiento almacenado}
+
+El procedimiento devuelve las reservaciones de un día en orden de hora. La página de Reservaciones lo usa en la sección ``Agenda por día''.
+
+\begin{Verbatim}
+CREATE PROCEDURE sp_reservaciones_por_fecha(IN p_fecha DATE)
+    SQL SECURITY INVOKER
+    SELECT id, nombre_cliente, telefono, personas, fecha_hora, estado
+    FROM reservaciones
+    WHERE DATE(fecha_hora) = p_fecha
+    ORDER BY fecha_hora;
+\end{Verbatim}
+
+Desde PHP se invoca con una consulta preparada:
+
+\begin{Verbatim}
+$statement = $pdo->prepare('CALL sp_reservaciones_por_fecha(?)');
+$statement->execute([$reservationDate]);
+$dayReservations = $statement->fetchAll();
+$statement->closeCursor();
+\end{Verbatim}
+
+\subsection{Flujos principales}
+
+\subsubsection{Inicio de sesión y control de acceso}
+
+El inicio de sesión se valida primero en el navegador y después en el servidor. Al autenticarse, el identificador de sesión se regenera para evitar la fijación de sesión. Cada página privada vuelve a revisar la sesión y el rol: sin sesión redirige a Ingresar y con un rol no permitido responde con el código 403.
+
+\figura{flujo-login.pdf}{Inicio de sesión (autenticación).}{1}
+
+\figura{flujo-acceso.pdf}{Control de acceso a páginas privadas (autorización por rol).}{1}
+
+\subsubsection{Solicitud de reservación}
+
+La reservación se valida en el navegador y otra vez en el servidor. Al guardarse toma el estado \textit{solicitada}, que es el valor por defecto de la columna \texttt{estado}.
+
+\figura{flujo-reservacion.pdf}{Flujo de una solicitud de reservación.}{1}
+
+\subsubsection{Estados de una reservación}
+
+Una reservación nace como \textit{solicitada}. El servidor solo permite las transiciones de la figura; cualquier otra se rechaza. Las reservaciones canceladas y completadas ya no cambian.
+
+\figura{estados-reservacion.pdf}{Estados de una reservación.}{1}
+
+\section{Desarrollo}
+
+\subsection{HTML y CSS (\textit{mobile first})}
+
+Todas las páginas comparten la plantilla \ruta{src/views/layout.php}, que define el documento HTML5 (\texttt{lang="es"}, \texttt{meta viewport} y descripción por página), el encabezado con la navegación, el área \texttt{<main>} y el pie de página. Las páginas privadas agregan \texttt{<meta name="robots" content="noindex, nofollow">}.
+
+Los estilos están en dos hojas externas. Las reglas base están pensadas para celular, y las consultas \texttt{@media (min-width: \ldots)} reorganizan el contenido en columnas a partir de 541, 700 y 861 píxeles. En celular, la navegación se convierte en un menú desplegable que se abre con un botón.
+
+\subsection{JavaScript}
+
+El archivo \ruta{public/assets/js/app.js} se carga con \texttt{defer} y realiza:
+
+\begin{itemize}
+  \item Apertura y cierre del menú móvil, con soporte de teclado (\texttt{Escape} y \texttt{Tab}).
+  \item Filtro de la carta por categoría y búsqueda por texto sin recargar la página.
+  \item Botón para mostrar u ocultar la contraseña y contador de longitud en el registro.
+  \item Validación de los formularios de ingreso, registro y reservación antes de enviarlos: formato de correo, longitud del nombre y de la contraseña, y fecha y hora futuras.
+  \item Validación de la cantidad (1 a 20) en los pedidos rápidos.
+\end{itemize}
+
+La validación en JavaScript mejora la experiencia, pero no sustituye a la del servidor: PHP repite todas las validaciones.
+
+\subsection{PHP: usuarios, sesiones y restricciones}
+
+\begin{sloppypar}
+\begin{itemize}
+  \item \textbf{Enrutamiento:} \ruta{index.php} solo acepta las 14 páginas de una lista blanca; cualquier otra responde con el código 404.
+  \item \textbf{Contraseñas:} se guardan con \texttt{password\_hash} y se comprueban con \texttt{password\_verify}.
+  \item \textbf{Sesión:} cookie \texttt{HttpOnly}, \texttt{SameSite=Lax} y modo estricto; \texttt{session\_regenerate\_id(true)} al iniciar sesión y destrucción completa al salir.
+  \item \textbf{Roles:} las funciones \texttt{requireLogin()} y \texttt{requireRoles()} protegen tanto las páginas como cada acción POST.
+  \item \textbf{CSRF:} cada formulario lleva un token aleatorio que se compara con \texttt{hash\_equals}; sin token válido se responde con 403.
+  \item \textbf{XSS:} todo dato que se imprime pasa por la función \texttt{h()}, basada en \texttt{htmlspecialchars}.
+  \item \textbf{Transacciones:} pedidos, cambios de estado, inventario y pagos usan \texttt{beginTransaction}, \texttt{commit} y \texttt{rollBack}, con bloqueo \texttt{FOR UPDATE}.
+\end{itemize}
+\end{sloppypar}
+
+\subsection{XML y XML Schema}
+
+La carta también se publica como \ruta{public/data/menu.xml}, validada por \ruta{menu.xsd}. El esquema define una categoría enumerada con las 14 categorías, un precio decimal mayor que cero con dos decimales, la fecha de registro como \texttt{xs:date} y un atributo \texttt{id} obligatorio y único.
+
+\begin{Verbatim}
+<menu xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="menu.xsd">
+  <platillo id="1" disponible="true">
+    <nombre>Kushiagues de plátano (4 pzas)</nombre>
+    <categoria>Entradas</categoria>
+    <descripcion>Rellenos de queso crema y empanizados.</descripcion>
+    <precio>99.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  ...
+</menu>
+\end{Verbatim}
+
+La validación se hace con Python y la biblioteca \texttt{lxml} (\ruta{scripts/validar\_xml.py}). Para comprobar el esquema se introdujeron tres errores a propósito:
+
+\begin{tabularx}{\textwidth}{|p{4.2cm}|L|}
+\hline
+\textbf{Error introducido} & \textbf{Resultado de la validación} \\ \hline
+Precio \texttt{-99.00} & \texttt{[facet 'minExclusive'] The value '-99.00' must be greater than '0'.} El precio debe ser positivo. \\ \hline
+Categoría \texttt{Postres} & \texttt{[facet 'enumeration'] The value 'Postres' is not an element of the set \{\ldots\}.} La categoría no existe en la carta. \\ \hline
+Fecha \texttt{29/11/2026} & \texttt{'29/11/2026' is not a valid value of the atomic type 'xs:date'.} El formato debe ser AAAA-MM-DD. \\ \hline
+\end{tabularx}
+
+El archivo original es válido: \texttt{menu.xml es válido: 49 platillos.}
+
+\subsection{\texttt{sitemap.xml} y \texttt{robots.txt}}
+
+Ambos archivos están en la raíz pública del sitio. El mapa XML usa direcciones absolutas y la fecha de última modificación. El archivo \texttt{robots.txt} permite indexar el sitio, excluye las páginas privadas e indica la ubicación del mapa.
+
+\begin{Verbatim}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>http://localhost:8080/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:8080/?page=menu</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  ...  (story, experiences, contact, reservation)
+</urlset>
+\end{Verbatim}
+
+\begin{Verbatim}
+User-agent: *
+Allow: /
+Disallow: /?page=account
+Disallow: /?page=orders
+Disallow: /?page=reservations
+Disallow: /?page=menu_admin
+Disallow: /?page=inventory
+Disallow: /?page=reports
+
+Sitemap: http://localhost:8080/sitemap.xml
+\end{Verbatim}
+
+\section{Manual técnico}
+
+\subsection{Requisitos}
+
+\begin{itemize}
+  \item XAMPP 8.2 (incluye PHP 8.2 con \texttt{pdo\_mysql} y MariaDB 10.4) en macOS o Windows.
+  \item Navegador actualizado (Chrome, Firefox, Safari o Edge).
+  \item Opcional: Python 3 con \texttt{lxml} para validar el XML.
+\end{itemize}
+
+\subsection{Instalación}
+
+\begin{enumerate}
+  \item Descomprimir \ruta{petricor-restaurante.zip} en cualquier carpeta.
+  \item Abrir el panel de XAMPP e iniciar el servicio \textbf{MySQL}.
+  \item Crear la base de datos importando \ruta{sql/schema.sql}. Puede hacerse desde phpMyAdmin (pestaña \textit{Importar}) o desde una terminal ubicada en la carpeta del proyecto:
+\begin{Verbatim}
+macOS:   /Applications/XAMPP/xamppfiles/bin/mysql -h 127.0.0.1 -u root < sql/schema.sql
+Windows: C:\xampp\mysql\bin\mysql -h 127.0.0.1 -u root < sql\schema.sql
+\end{Verbatim}
+  \item Cargar la carta y los datos de demostración:
+\begin{Verbatim}
+macOS:   /Applications/XAMPP/xamppfiles/bin/php scripts/seed.php
+         /Applications/XAMPP/xamppfiles/bin/php scripts/seed_demo.php
+Windows: C:\xampp\php\php scripts\seed.php
+         C:\xampp\php\php scripts\seed_demo.php
+\end{Verbatim}
+  \item Iniciar la aplicación con el servidor incorporado de PHP:
+\begin{Verbatim}
+macOS:   /Applications/XAMPP/xamppfiles/bin/php -S localhost:8080 -t public
+Windows: C:\xampp\php\php -S localhost:8080 -t public
+\end{Verbatim}
+  \item Abrir \texttt{http://localhost:8080} en el navegador.
+\end{enumerate}
+
+La aplicación usa rutas absolutas (\texttt{/assets/\ldots}), por lo que debe servirse desde la raíz de un servidor; por eso se usa el servidor incorporado en el puerto 8080 en lugar de una subcarpeta de \texttt{htdocs}. Ambos scripts de carga pueden ejecutarse varias veces sin duplicar información.
+
+\captura{panel de XAMPP con MySQL iniciado.}
+\captura{phpMyAdmin con las 13 tablas de la base \texttt{petricor\_restaurante}.}
+
+\subsection{Configuración}
+
+Los datos de conexión se leen de variables de entorno en \ruta{src/config.php}. Si no existen, se usan los valores de XAMPP: \texttt{127.0.0.1}, puerto \texttt{3306}, base \texttt{petricor\_restaurante}, usuario \texttt{root} sin contraseña.
+
+\begin{tabularx}{\textwidth}{|p{3cm}|L|}
+\hline
+\textbf{Variable} & \textbf{Uso} \\ \hline
+\texttt{DB\_HOST} & Servidor de la base de datos. \\ \hline
+\texttt{DB\_PORT} & Puerto (3306 por defecto). \\ \hline
+\texttt{DB\_NAME} & Nombre de la base. \\ \hline
+\texttt{DB\_USER} & Usuario de MySQL. \\ \hline
+\texttt{DB\_PASS} & Contraseña de MySQL. \\ \hline
+\end{tabularx}
+
+El usuario \texttt{root} sin contraseña es solo para el entorno local. Para un servidor real, \ruta{sql/app\_user.sql.example} crea un usuario con los permisos mínimos necesarios.
+
+\subsection{Cuentas de demostración y alta de personal}
+
+\begin{tabularx}{\textwidth}{|p{3cm}|L|p{3.6cm}|}
+\hline
+\textbf{Rol} & \textbf{Correo} & \textbf{Contraseña} \\ \hline
+Cliente & \texttt{cliente.demo@example.test} & \texttt{PetricorDemo26!} \\ \hline
+Administrador & \texttt{administrador.demo@example.test} & \texttt{PetricorAdmin26!} \\ \hline
+\end{tabularx}
+
+El registro público solo crea clientes. Las cuentas de personal se crean desde la terminal con \texttt{php scripts/create\_staff.php}, que solicita nombre, correo, rol (administrador, gerente, mesero o cocinero) y contraseña sin mostrarla.
+
+\subsection{Verificación del trigger y del procedimiento}
+
+En phpMyAdmin (pestaña SQL) o en la terminal de MySQL:
+
+\begin{Verbatim}
+UPDATE reservaciones SET estado = 'confirmada' WHERE id = 1;
+SELECT * FROM bitacora_reservaciones;
+CALL sp_reservaciones_por_fecha('2026-12-03');
+\end{Verbatim}
+
+La consulta a la bitácora muestra el registro \textit{solicitada} $\rightarrow$ \textit{confirmada} y el procedimiento devuelve las reservaciones de ese día.
+
+\captura{resultado de \texttt{SELECT * FROM bitacora\_reservaciones} en phpMyAdmin.}
+
+\subsection{Pruebas realizadas}
+
+Las pruebas se ejecutaron en local con PHP 8.2 y MariaDB 10.4, usando los datos de demostración.
+
+\begin{longtable}{|p{6.4cm}|p{4.6cm}|p{3.6cm}|}
+\hline
+\textbf{Prueba} & \textbf{Esperado} & \textbf{Resultado} \\ \hline
+\endhead
+Importar \ruta{schema.sql} dos veces & Sin errores ni duplicados & Correcto \\ \hline
+Revisión de sintaxis de todos los archivos PHP (\texttt{php -l}) & Sin errores & Correcto \\ \hline
+Abrir las 8 páginas públicas, \ruta{sitemap.xml} y \ruta{robots.txt} & Código 200 & 200 \\ \hline
+Abrir una página inexistente & Código 404 & 404 \\ \hline
+Abrir Reservaciones sin sesión & Redirección a Ingresar & 302 \\ \hline
+Cliente abre Reportes, Inventario, Administrar menú o Reservaciones & Acceso denegado & 403 \\ \hline
+Enviar un formulario sin token CSRF & Rechazo & 403 \\ \hline
+Reservación con fecha pasada & Mensaje de error & 400 \\ \hline
+Reservación válida & Se guarda como \textit{solicitada} & Correcto \\ \hline
+Cliente pide 2 platillos de \$120.00 & Pedido con total \$240.00 & Correcto \\ \hline
+Administrador confirma una reservación & Trigger registra el cambio & Correcto \\ \hline
+Agenda por día (procedimiento) & Lista las reservaciones de esa fecha & Correcto \\ \hline
+Validar \ruta{menu.xml} contra \ruta{menu.xsd} & Válido; los 3 errores son detectados & Correcto \\ \hline
+Vista en pantalla de 390 px de ancho & Sin desbordamiento horizontal & Correcto \\ \hline
+\end{longtable}
+
+\subsection{Solución de problemas}
+
+\begin{tabularx}{\textwidth}{|p{5.2cm}|L|}
+\hline
+\textbf{Problema} & \textbf{Solución} \\ \hline
+``No se pudo completar la operación'' & MySQL no está iniciado o no se importó \ruta{schema.sql}. \\ \hline
+Las imágenes o estilos no cargan & Iniciar el servidor con \texttt{-t public} y abrir \texttt{localhost:8080}, no una subcarpeta de \texttt{htdocs}. \\ \hline
+``Address already in use'' & El puerto 8080 está ocupado; usar otro, por ejemplo \texttt{localhost:8081}. \\ \hline
+``Solicitud no válida'' & La sesión expiró; recargar la página y volver a enviar. \\ \hline
+\end{tabularx}
+
+\subsection{Vista previa sin XAMPP}
+
+La carpeta \ruta{petricor-restaurante-python-preview/} contiene un servidor en Python 3 que muestra la interfaz con datos en memoria, sin PHP ni MySQL. Se ejecuta con \texttt{python3 preview\_server.py} y se abre en \texttt{http://127.0.0.1:8080}. Es solo un respaldo para mostrar el diseño; no guarda información.
+
+\section{Manual de usuario}
+
+\subsection{Navegación general}
+
+En computadora, el menú está en la parte superior. En celular se abre con el botón de tres líneas, a la izquierda del logotipo. El logotipo siempre regresa a Inicio, y el botón \textbf{Reservar mesa} está visible en todas las páginas.
+
+\captura{página de Inicio en computadora.}
+\captura{página de Inicio en celular con el menú abierto.}
+
+\subsection{Visitantes}
+
+\subsubsection{Consultar la carta}
+\begin{enumerate}
+  \item Entrar a \textbf{La carta}.
+  \item Elegir una categoría (por ejemplo, \textit{Yakimeshi}) o escribir en \textbf{Buscar en la carta}.
+  \item Cada tarjeta muestra el nombre, la descripción y el precio en pesos mexicanos.
+\end{enumerate}
+\captura{carta filtrada por una categoría.}
+
+\subsubsection{Solicitar una reservación}
+\begin{enumerate}
+  \item Pulsar \textbf{Reservar mesa}.
+  \item Escribir nombre completo, correo, teléfono, fecha, hora y número de personas. Las notas son opcionales (alergias, celebración, etc.).
+  \item Pulsar \textbf{Solicitar reservación}.
+  \item Aparece el mensaje ``La solicitud quedó registrada''. La reservación queda pendiente hasta que el restaurante la confirme; para confirmarla, llamar al 245 452 2325.
+\end{enumerate}
+Si falta un dato o la fecha ya pasó, el formulario muestra un aviso y no se envía.
+\captura{formulario de reservación lleno.}
+\captura{mensaje de solicitud registrada.}
+
+\subsubsection{Ubicación y contacto}
+En \textbf{Visítanos} se encuentran la dirección, el horario, el teléfono, el correo y los botones para abrir Google Maps y Facebook.
+
+\subsection{Clientes}
+
+\subsubsection{Crear cuenta}
+\begin{enumerate}
+  \item Pulsar \textbf{Ingresar} y después \textbf{Crea una cuenta}.
+  \item Escribir nombre, correo, teléfono (opcional) y una contraseña de 12 a 72 caracteres. El contador indica cuándo la longitud es válida.
+  \item Pulsar \textbf{Crear cuenta}. La sesión se inicia automáticamente.
+\end{enumerate}
+\captura{formulario de registro.}
+
+\subsubsection{Iniciar y cerrar sesión}
+En \textbf{Ingresar}, escribir el correo y la contraseña. El botón \textbf{Mostrar} permite revisar lo escrito. Para salir, pulsar \textbf{Salir} en el menú, sobre todo en equipos compartidos.
+\captura{página Mi cuenta después de iniciar sesión.}
+
+\subsubsection{Hacer y consultar pedidos}
+Con sesión de cliente, cada producto de la carta muestra un campo de cantidad y el botón \textbf{Pedir}. El pedido se registra para recoger y aparece en \textbf{Pedidos} con su estado: nuevo, preparación, listo, entregado o cancelado.
+\captura{lista de pedidos del cliente.}
+
+\subsection{Personal del restaurante}
+
+Al iniciar sesión, el encabezado muestra solo las secciones que corresponden al rol.
+
+\begin{tabularx}{\textwidth}{|p{3.6cm}|L|}
+\hline
+\textbf{Sección} & \textbf{Roles con acceso} \\ \hline
+Pedidos & Administrador, gerente, mesero y cocinero \\ \hline
+Reservas & Administrador, gerente y mesero \\ \hline
+Gestión (menú) & Administrador y gerente \\ \hline
+Inventario & Administrador, gerente y cocinero \\ \hline
+Reportes & Administrador y gerente \\ \hline
+\end{tabularx}
+
+\subsubsection{Atender reservaciones}
+\begin{enumerate}
+  \item Entrar a \textbf{Reservas}.
+  \item Llamar o escribir al cliente para confirmar la disponibilidad.
+  \item En la columna \textbf{Actualizar}, elegir \textit{Confirmar} o \textit{Cancelar} y pulsar \textbf{Guardar}. Una reservación confirmada puede marcarse después como \textit{Completada}.
+  \item En \textbf{Agenda por día}, elegir una fecha y pulsar \textbf{Consultar} para ver las reservaciones de ese día.
+  \item El \textbf{Historial de cambios} muestra cada cambio de estado con su fecha.
+\end{enumerate}
+\captura{tabla de solicitudes de reservación.}
+\captura{agenda por día e historial de cambios.}
+
+\subsubsection{Atender pedidos}
+En \textbf{Pedidos}, elegir el siguiente estado del pedido y pulsar \textbf{Actualizar}. Si se cancela, los insumos se devuelven automáticamente al inventario.
+\captura{pedidos vistos por el personal.}
+
+\subsubsection{Administrar el menú}
+En \textbf{Gestión}, el formulario superior agrega un platillo nuevo. Cada tarjeta permite editar nombre, descripción, precio y costo, y el botón \textbf{Pausar venta} lo oculta de la carta sin borrarlo.
+\captura{administración del menú.}
+
+\subsubsection{Inventario}
+En \textbf{Inventario}, elegir \textit{Entrada +} para sumar existencias o \textit{Fijar existencia} para corregir el valor, escribir la cantidad y una nota, y pulsar \textbf{Registrar}. Los insumos por debajo del mínimo aparecen como \textit{Reponer}.
+\captura{inventario y movimientos recientes.}
+
+\subsubsection{Reportes y pagos}
+\textbf{Reportes} muestra lo cobrado en el día y en el mes, los insumos por reponer, las reservaciones por confirmar, los platillos más vendidos y los pedidos sin pago. Para registrar un pago, escribir el número de pedido, elegir el método y pulsar \textbf{Registrar pago}. Es un registro interno; el sistema no cobra con tarjeta.
+\captura{página de reportes.}
+
+\subsection{Mensajes frecuentes}
+
+\begin{tabularx}{\textwidth}{|p{5.6cm}|L|}
+\hline
+\textbf{Mensaje} & \textbf{Qué hacer} \\ \hline
+Correo o contraseña incorrectos & Revisar los datos; las mayúsculas cuentan en la contraseña. \\ \hline
+Ya existe una cuenta con ese correo & Iniciar sesión con ese correo. \\ \hline
+No tienes permiso para acceder a esta sección & La cuenta no tiene el rol necesario. \\ \hline
+Solicitud no válida. Recarga la página & La página llevaba mucho tiempo abierta; recargar y repetir. \\ \hline
+Indica una fecha y hora futuras válidas & Elegir una fecha y hora posteriores al momento actual. \\ \hline
+\end{tabularx}
+
+\section{Contrato de prestación de servicios}
+\label{sec:contrato}
+
+\subsection{Cotización}
+
+\begin{tabularx}{\textwidth}{|L|p{3.2cm}|}
+\hline
+\textbf{Concepto} & \textbf{Importe (MXN)} \\ \hline
+Diseño web responsivo: identidad visual, páginas informativas, carta con fotografías, adaptación a celular y computadora. & \$3,500.00 \\ \hline
+Sistema de reservaciones y panel de administración: formulario, agenda por día, historial de cambios, usuarios y roles, menú, pedidos, inventario y reportes. & \$3,500.00 \\ \hline
+Instalación, capacitación al personal y documentación (manual de usuario y manual técnico). & \$1,000.00 \\ \hline
+\textbf{Total} & \textbf{\$8,000.00} \\ \hline
+\end{tabularx}
+
+El precio considera, sobre todo, el diseño y la facilidad que la herramienta da al restaurante para recibir y organizar sus reservaciones. Hoy en día las herramientas de desarrollo asistido por inteligencia artificial reducen el tiempo de programación del \textit{frontend} y del \textit{backend}, lo que permite ofrecer un precio accesible para un negocio local. No incluye hospedaje, dominio ni impuestos.
+
+\subsection{Contrato}
+
+\textbf{Contrato de prestación de servicios de desarrollo web} que celebran, por una parte, \textbf{Edgar Vázquez Mora} y \textbf{Omar Bañuelos Atonal}, a quienes en lo sucesivo se les denominará ``EL PRESTADOR'', y por la otra, el \textbf{Sr. Miguel Perez Mora}, propietario de Petricor Restaurante, con domicilio en C. 5 Pte. 105, Centro de Serdán, 75520, Ciudad Serdán, Puebla, a quien en lo sucesivo se le denominará ``EL CLIENTE'', al tenor de las siguientes declaraciones y cláusulas.
+
+\subsubsection*{Declaraciones}
+
+\begin{enumerate}[label=\Roman*.]
+  \item EL PRESTADOR declara ser estudiante de la Facultad de Ciencias de la Computación de la Benemérita Universidad Autónoma de Puebla y contar con los conocimientos para desarrollar el sistema objeto de este contrato.
+  \item EL CLIENTE declara ser propietario de Petricor Restaurante y tener la facultad para contratar los servicios descritos.
+  \item Ambas partes declaran que conocen la cotización anterior y que celebran este contrato de manera libre.
+\end{enumerate}
+
+\subsubsection*{Cláusulas}
+
+\textbf{Primera. Objeto.} EL PRESTADOR se obliga a diseñar y desarrollar una aplicación web para Petricor Restaurante que presente la información del negocio y su carta, y que permita registrar y administrar solicitudes de reservación, conforme a los requisitos de este documento.
+
+\textbf{Segunda. Alcance.} El servicio incluye:
+\begin{enumerate}[label=\alph*)]
+  \item Sitio público con Inicio, Carta, Sobre Petricor, Desayunos y reuniones, Visítanos y Reservar mesa, adaptado a celular y computadora.
+  \item Registro de clientes, inicio de sesión y control de acceso por roles (cliente, mesero, cocinero, gerente y administrador).
+  \item Formulario de reservación, panel para confirmar, completar o cancelar reservaciones, agenda por día e historial de cambios.
+  \item Administración de menú, pedidos para recoger, inventario de insumos y reportes de ventas.
+  \item Base de datos MariaDB/MySQL, carga inicial de la carta (49 productos) y archivos \texttt{sitemap.xml}, \texttt{robots.txt} y \texttt{menu.xml}.
+  \item Código fuente, manual de usuario, manual técnico y una sesión de capacitación.
+\end{enumerate}
+
+\textbf{Tercera. Limitaciones.} El servicio no incluye:
+\begin{enumerate}[label=\alph*)]
+  \item Hospedaje, dominio ni certificado de seguridad; su contratación y costo corren por cuenta de EL CLIENTE.
+  \item Envío automático de correos, mensajes SMS o WhatsApp; la confirmación de reservaciones se hace por teléfono.
+  \item Cobro en línea, conexión con bancos o facturación electrónica; los pagos se registran de forma manual.
+  \item Aplicación móvil nativa, servicio a domicilio con rastreo ni manejo de varias sucursales.
+  \item Captura de recetas, existencias reales o fotografías nuevas; EL CLIENTE proporciona esa información.
+  \item Funciones no descritas en la cláusula segunda, que se cotizarán por separado.
+\end{enumerate}
+
+\textbf{Cuarta. Precio y forma de pago.} EL CLIENTE pagará a EL PRESTADOR la cantidad de \textbf{\$8,000.00 (ocho mil pesos 00/100 M.N.)}: 50\,\% al firmar este contrato y 50\,\% a la entrega del sistema funcionando. El pago puede hacerse en efectivo o por transferencia.
+
+\textbf{Quinta. Plazo de entrega.} EL PRESTADOR entregará el sistema a más tardar el 4 de diciembre de 2026, siempre que EL CLIENTE haya proporcionado la información necesaria.
+
+\textbf{Sexta. Obligaciones de EL CLIENTE.} Proporcionar y revisar la información del negocio (carta, precios, horarios, fotografías y datos de contacto), confirmar que tiene derecho a publicar las fotografías, y resguardar las contraseñas de las cuentas del sistema.
+
+\textbf{Séptima. Obligaciones de EL PRESTADOR.} Desarrollar el sistema según el alcance acordado, entregar el código fuente y la documentación, capacitar al personal y no divulgar la información del negocio.
+
+\textbf{Octava. Garantía.} EL PRESTADOR corregirá sin costo los errores del sistema que se reporten dentro de los 30 días naturales posteriores a la entrega. No se consideran errores los cambios de diseño o las funciones nuevas.
+
+\textbf{Novena. Propiedad del código.} Una vez cubierto el pago total, el código fuente y la base de datos pertenecen a EL CLIENTE. EL PRESTADOR podrá mostrar el proyecto con fines académicos y de portafolio, sin publicar datos de clientes ni contraseñas.
+
+\textbf{Décima. Confidencialidad.} Ambas partes guardarán reserva sobre la información de la otra parte a la que tengan acceso con motivo de este contrato.
+
+\textbf{Décima primera. Modificaciones.} Cualquier cambio al alcance deberá acordarse por escrito y, en su caso, cotizarse por separado.
+
+\textbf{Décima segunda. Jurisdicción.} Para la interpretación y cumplimiento de este contrato, las partes se someten a las leyes y tribunales de la ciudad de Puebla, Puebla.
+
+Leído el presente contrato y enteradas las partes de su contenido y alcance, lo firman en Ciudad Serdán, Puebla, el \rule{0.6cm}{0.4pt} de diciembre de 2026.
+
+\vspace{2cm}
+
+\begin{tabularx}{\textwidth}{XX}
+\centering\rule{6cm}{0.4pt} & \centering\rule{6cm}{0.4pt} \tabularnewline
+\centering Sr. Miguel Perez Mora\\EL CLIENTE & \centering Edgar Vázquez Mora\\EL PRESTADOR \tabularnewline
+\end{tabularx}
+
+\vspace{2cm}
+
+\begin{center}
+\rule{6cm}{0.4pt}\\
+Omar Bañuelos Atonal\\
+EL PRESTADOR
+\end{center}
+
+\clearpage
+\section{Conclusiones}
+
+El proyecto integró los temas del curso en una aplicación funcional para un negocio real. La modelación previa (requisitos, mapa de sitio, guiones y diagrama de navegación) facilitó el desarrollo, porque cada página tenía definidos su objetivo y sus enlaces antes de programarse. En el servidor se aplicaron PHP con PDO, sesiones, roles y transacciones; en la base de datos, llaves foráneas, un trigger y un procedimiento almacenado; y en el intercambio de datos, XML con su esquema XSD, \texttt{sitemap.xml} y \texttt{robots.txt}. El resultado le da a Petricor Restaurante un sitio propio para mostrar su carta y una herramienta sencilla para organizar sus reservaciones.
+
+\end{document}

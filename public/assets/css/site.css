@@ -3394,3 +3394,13 @@ html {
 .compact textarea {
     min-height: 54px;
 }
+
+.agenda-form {
+    margin-bottom: 18px;
+}
+
+.agenda-form label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

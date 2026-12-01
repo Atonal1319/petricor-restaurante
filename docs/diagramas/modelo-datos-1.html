@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelo de datos: usuarios, reservaciones, pedidos y pagos</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #ffffff;
+      --color-ink:     #111111;
+      --color-muted:   #444444;
+      --color-accent:  #000000;
+      --font-sans:     Arial, Helvetica, sans-serif;
+      --font-mono:     Menlo, Consolas, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.4rem, 2vw + 0.75rem, 1.8rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Modelo de datos (1 de 2) · Petricor Restaurante</p>
+    <h1>Modelo de datos: usuarios, reservaciones, pedidos y pagos</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="modelo-datos-1-title modelo-datos-1-desc">
+        <title id="modelo-datos-1-title">Modelo de datos: usuarios, reservaciones y pedidos</title>
+        <desc id="modelo-datos-1-desc">Modelo entidad-relación de las tablas roles, usuarios, mesas, reservaciones, bitacora_reservaciones, pedidos, pedido_detalles y pagos, con sus claves y cardinalidades; bitacora_reservaciones se llena mediante el trigger trg_reservaciones_bitacora.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#444444"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#000000"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#333333"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#ffffff"/>
+        <rect x="40" y="40" width="528" height="356" rx="8" fill="rgba(0,0,0,0.02)" stroke="rgba(0,0,0,0.14)" stroke-width="0.8"/><rect x="52" y="44" width="118" height="12" rx="2" fill="#ffffff"/><text x="111.0" y="53" fill="#5a5a5a" font-size="7" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" letter-spacing="0.14em">USUARIOS Y RESERVACIONES</text>
+        <rect x="592" y="40" width="328" height="356" rx="8" fill="rgba(0,0,0,0.02)" stroke="rgba(0,0,0,0.14)" stroke-width="0.8"/><rect x="604" y="44" width="79" height="12" rx="2" fill="#ffffff"/><text x="643.5" y="53" fill="#5a5a5a" font-size="7" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" letter-spacing="0.14em">PEDIDOS Y PAGOS</text>
+        <path d="M 224,110 H 264" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <path d="M 328,190 V 248" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <path d="M 392,116 H 608" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <path d="M 492,248 V 168 Q 492,160 500,160 H 608" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <path d="M 392,300 H 432" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <path d="M 224,300 H 264" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <path d="M 744,130 H 784" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <path d="M 676,204 V 248" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <path d="M 676,366 V 436" fill="none" stroke="#444444" stroke-width="1.2"/>
+        <rect x="228" y="92" width="12" height="12" rx="2" fill="#ffffff"/><text x="234.0" y="101" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="248" y="116" width="12" height="12" rx="2" fill="#ffffff"/><text x="254.0" y="125" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="334" y="194" width="28" height="12" rx="2" fill="#ffffff"/><text x="348.0" y="203" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">0..1</text>
+        <rect x="334" y="230" width="12" height="12" rx="2" fill="#ffffff"/><text x="340.0" y="239" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="396" y="98" width="28" height="12" rx="2" fill="#ffffff"/><text x="410.0" y="107" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">0..1</text>
+        <rect x="590" y="122" width="12" height="12" rx="2" fill="#ffffff"/><text x="596.0" y="131" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="498" y="226" width="28" height="12" rx="2" fill="#ffffff"/><text x="512.0" y="235" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">0..1</text>
+        <rect x="590" y="166" width="12" height="12" rx="2" fill="#ffffff"/><text x="596.0" y="175" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="396" y="282" width="12" height="12" rx="2" fill="#ffffff"/><text x="402.0" y="291" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="400" y="306" width="28" height="12" rx="2" fill="#ffffff"/><text x="414.0" y="315" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">0..1</text>
+        <rect x="228" y="282" width="12" height="12" rx="2" fill="#ffffff"/><text x="234.0" y="291" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="248" y="306" width="12" height="12" rx="2" fill="#ffffff"/><text x="254.0" y="315" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="748" y="112" width="12" height="12" rx="2" fill="#ffffff"/><text x="754.0" y="121" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="752" y="136" width="28" height="12" rx="2" fill="#ffffff"/><text x="766.0" y="145" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">0..1</text>
+        <rect x="682" y="208" width="12" height="12" rx="2" fill="#ffffff"/><text x="688.0" y="217" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="682" y="230" width="12" height="12" rx="2" fill="#ffffff"/><text x="688.0" y="239" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="682" y="370" width="12" height="12" rx="2" fill="#ffffff"/><text x="688.0" y="379" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="682" y="418" width="12" height="12" rx="2" fill="#ffffff"/><text x="688.0" y="427" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="56" y="72" width="168" height="76" rx="6" fill="#ffffff"/>
+        <rect x="56" y="72" width="168" height="76" rx="6" fill="#ffffff"/>
+        <path d="M 56,108 V 78 Q 56,72 62,72 H 218 Q 224,72 224,78 V 108 Z" fill="rgba(0,0,0,0.05)"/>
+        <line x1="56" y1="108" x2="224" y2="108" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="56" y="72" width="168" height="76" rx="6" fill="none" stroke="#111111" stroke-width="1"/>
+        <text x="66" y="86" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">TABLA</text>
+        <text x="66" y="101" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">roles</text>
+        <text x="66" y="124" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="66" y="138" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  nombre</text>
+        <rect x="264" y="72" width="128" height="118" rx="6" fill="#ffffff"/>
+        <rect x="264" y="72" width="128" height="118" rx="6" fill="#ffffff"/>
+        <path d="M 264,108 V 78 Q 264,72 270,72 H 386 Q 392,72 392,78 V 108 Z" fill="rgba(0,0,0,0.05)"/>
+        <line x1="264" y1="108" x2="392" y2="108" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="264" y="72" width="128" height="118" rx="6" fill="none" stroke="#111111" stroke-width="1"/>
+        <text x="274" y="86" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">TABLA</text>
+        <text x="274" y="101" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">usuarios</text>
+        <text x="274" y="124" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="274" y="138" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace">→ rol_id</text>
+        <text x="274" y="152" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  nombre</text>
+        <text x="274" y="166" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  email</text>
+        <text x="274" y="180" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  password_hash</text>
+        <rect x="608" y="72" width="136" height="132" rx="6" fill="#ffffff"/>
+        <rect x="608" y="72" width="136" height="132" rx="6" fill="#ffffff"/>
+        <path d="M 608,108 V 78 Q 608,72 614,72 H 738 Q 744,72 744,78 V 108 Z" fill="rgba(0,0,0,0.05)"/>
+        <line x1="608" y1="108" x2="744" y2="108" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="608" y="72" width="136" height="132" rx="6" fill="none" stroke="#111111" stroke-width="1"/>
+        <text x="618" y="86" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">TABLA</text>
+        <text x="618" y="101" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">pedidos</text>
+        <text x="618" y="124" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="618" y="138" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace">→ usuario_id</text>
+        <text x="618" y="152" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace">→ mesa_id</text>
+        <text x="618" y="166" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  tipo</text>
+        <text x="618" y="180" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  estado</text>
+        <text x="618" y="194" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  total</text>
+        <rect x="784" y="72" width="120" height="118" rx="6" fill="#ffffff"/>
+        <rect x="784" y="72" width="120" height="118" rx="6" fill="#ffffff"/>
+        <path d="M 784,108 V 78 Q 784,72 790,72 H 898 Q 904,72 904,78 V 108 Z" fill="rgba(0,0,0,0.05)"/>
+        <line x1="784" y1="108" x2="904" y2="108" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="784" y="72" width="120" height="118" rx="6" fill="none" stroke="#111111" stroke-width="1"/>
+        <text x="794" y="86" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">TABLA</text>
+        <text x="794" y="101" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">pagos</text>
+        <text x="794" y="124" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="794" y="138" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace">→ pedido_id</text>
+        <text x="794" y="152" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  metodo</text>
+        <text x="794" y="166" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  importe</text>
+        <text x="794" y="180" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  pagado_en</text>
+        <rect x="56" y="248" width="168" height="132" rx="6" fill="#ffffff"/>
+        <rect x="56" y="248" width="168" height="132" rx="6" fill="rgba(0,0,0,0.07)"/>
+        <path d="M 56,284 V 254 Q 56,248 62,248 H 218 Q 224,248 224,254 V 284 Z" fill="rgba(0,0,0,0.10)"/>
+        <line x1="56" y1="284" x2="224" y2="284" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="56" y="248" width="168" height="132" rx="6" fill="none" stroke="#000000" stroke-width="2"/>
+        <text x="66" y="262" fill="#000000" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">TABLA · TRIGGER</text>
+        <text x="66" y="277" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">bitacora_reservaciones</text>
+        <text x="66" y="300" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="66" y="314" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace">→ reservacion_id</text>
+        <text x="66" y="328" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  estado_anterior</text>
+        <text x="66" y="342" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  estado_nuevo</text>
+        <text x="66" y="356" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  cambiado_en</text>
+        <text x="66" y="370" fill="#5a5a5a" font-size="9" font-family="Arial, Helvetica, sans-serif">trg_reservaciones_bitacora</text>
+        <rect x="264" y="248" width="128" height="132" rx="6" fill="#ffffff"/>
+        <rect x="264" y="248" width="128" height="132" rx="6" fill="#ffffff"/>
+        <path d="M 264,284 V 254 Q 264,248 270,248 H 386 Q 392,248 392,254 V 284 Z" fill="rgba(0,0,0,0.05)"/>
+        <line x1="264" y1="284" x2="392" y2="284" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="264" y="248" width="128" height="132" rx="6" fill="none" stroke="#111111" stroke-width="1"/>
+        <text x="274" y="262" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">TABLA</text>
+        <text x="274" y="277" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">reservaciones</text>
+        <text x="274" y="300" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="274" y="314" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace">→ usuario_id</text>
+        <text x="274" y="328" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace">→ mesa_id</text>
+        <text x="274" y="342" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  nombre_cliente</text>
+        <text x="274" y="356" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  fecha_hora</text>
+        <text x="274" y="370" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  estado</text>
+        <rect x="432" y="248" width="120" height="104" rx="6" fill="#ffffff"/>
+        <rect x="432" y="248" width="120" height="104" rx="6" fill="#ffffff"/>
+        <path d="M 432,284 V 254 Q 432,248 438,248 H 546 Q 552,248 552,254 V 284 Z" fill="rgba(0,0,0,0.05)"/>
+        <line x1="432" y1="284" x2="552" y2="284" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="432" y="248" width="120" height="104" rx="6" fill="none" stroke="#111111" stroke-width="1"/>
+        <text x="442" y="262" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">TABLA</text>
+        <text x="442" y="277" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">mesas</text>
+        <text x="442" y="300" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="442" y="314" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  numero</text>
+        <text x="442" y="328" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  capacidad</text>
+        <text x="442" y="342" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  ubicacion</text>
+        <rect x="608" y="248" width="136" height="118" rx="6" fill="#ffffff"/>
+        <rect x="608" y="248" width="136" height="118" rx="6" fill="#ffffff"/>
+        <path d="M 608,284 V 254 Q 608,248 614,248 H 738 Q 744,248 744,254 V 284 Z" fill="rgba(0,0,0,0.05)"/>
+        <line x1="608" y1="284" x2="744" y2="284" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="608" y="248" width="136" height="118" rx="6" fill="none" stroke="#111111" stroke-width="1"/>
+        <text x="618" y="262" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">TABLA</text>
+        <text x="618" y="277" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">pedido_detalles</text>
+        <text x="618" y="300" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="618" y="314" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace">→ pedido_id</text>
+        <text x="618" y="328" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace">→ platillo_id</text>
+        <text x="618" y="342" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  cantidad</text>
+        <text x="618" y="356" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace">  precio_unitario</text>
+        <rect x="608" y="436" width="136" height="76" rx="6" fill="#ffffff"/>
+        <rect x="608" y="436" width="136" height="76" rx="6" fill="#f3f3f3"/>
+        <path d="M 608,472 V 442 Q 608,436 614,436 H 738 Q 744,436 744,442 V 472 Z" fill="rgba(0,0,0,0.04)"/>
+        <line x1="608" y1="472" x2="744" y2="472" stroke="#bdbdbd" stroke-width="1"/>
+        <rect x="608" y="436" width="136" height="76" rx="6" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="618" y="450" fill="#444444" font-size="7" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.14em">VER DIAGRAMA 2</text>
+        <text x="618" y="465" fill="#111111" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">platillos</text>
+        <text x="618" y="488" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600"># id</text>
+        <text x="618" y="502" fill="#5a5a5a" font-size="9" font-family="Arial, Helvetica, sans-serif">detalle en diagrama 2</text>
+        <line x1="40" y1="548" x2="920" y2="548" stroke="rgba(0,0,0,0.14)" stroke-width="0.8"/><text x="40" y="564" fill="#444444" font-size="8" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.18em">LEYENDA</text>
+        <rect x="40" y="574" width="14" height="10" rx="2" fill="rgba(0,0,0,0.07)" stroke="#000000" stroke-width="2"/>
+        <text x="60" y="583" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif">Foco: tabla alimentada por trigger</text>
+        <rect x="237" y="574" width="14" height="10" rx="2" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <text x="257" y="583" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif">Tabla</text>
+        <rect x="313" y="574" width="14" height="10" rx="2" fill="#f3f3f3" stroke="#444444" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="333" y="583" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif">En el otro diagrama</text>
+        <text x="447" y="583" fill="#111111" font-size="10" font-family="Menlo, Consolas, monospace" font-weight="600">#</text>
+        <text x="461" y="583" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif">Clave primaria</text>
+        <text x="547" y="583" fill="#111111" font-size="10" font-family="Menlo, Consolas, monospace" font-weight="600">→</text>
+        <text x="561" y="583" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif">Clave foránea</text>
+        <text x="643" y="583" fill="#111111" font-size="9" font-family="Menlo, Consolas, monospace" font-weight="600">1 · N · 0..1</text>
+        <text x="719" y="583" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif">Cardinalidad</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

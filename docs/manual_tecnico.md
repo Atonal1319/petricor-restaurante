@@ -17,7 +17,7 @@ Desde la raíz del proyecto:
 DB_USER=root DB_PASS='' /Applications/XAMPP/xamppfiles/bin/php scripts/seed.php
 ```
 
-El esquema crea `petricor_restaurante` y sus doce tablas; no elimina ni modifica
+El esquema crea `petricor_restaurante` y sus trece tablas, el trigger de bitácora de reservaciones y el procedimiento `sp_reservaciones_por_fecha`; no elimina ni modifica
 `casona_fogon`. El seed agrega categorías y 49 productos, entre ellos diez
 bebidas, con los precios
 transcritos del menú compartido por el equipo. Se puede ejecutar de nuevo sin

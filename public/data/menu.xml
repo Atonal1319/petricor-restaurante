@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<menu xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="menu.xsd">
+  <platillo id="1" disponible="true">
+    <nombre>Kushiagues de plátano (4 pzas)</nombre>
+    <categoria>Entradas</categoria>
+    <descripcion>Rellenos de queso crema y empanizados.</descripcion>
+    <precio>99.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="2" disponible="true">
+    <nombre>Brochetas de queso Gouda (6 pzas)</nombre>
+    <categoria>Entradas</categoria>
+    <descripcion>Brochetas empanizadas.</descripcion>
+    <precio>99.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="3" disponible="true">
+    <nombre>Tosta de jamón serrano (3 pzas)</nombre>
+    <categoria>Tostas</categoria>
+    <descripcion>Pan, aderezo y aguacate.</descripcion>
+    <precio>110.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="4" disponible="true">
+    <nombre>Tosta de salmón</nombre>
+    <categoria>Tostas</categoria>
+    <descripcion>Pan, aderezo y aguacate.</descripcion>
+    <precio>120.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="5" disponible="true">
+    <nombre>Yakimeshi de arrachera</nombre>
+    <categoria>Yakimeshi</categoria>
+    <descripcion>Calabaza, cebolla y zanahoria.</descripcion>
+    <precio>120.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="6" disponible="true">
+    <nombre>Yakimeshi de pollo</nombre>
+    <categoria>Yakimeshi</categoria>
+    <descripcion>Calabaza, cebolla y zanahoria.</descripcion>
+    <precio>120.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="7" disponible="true">
+    <nombre>Yakimeshi de camarón</nombre>
+    <categoria>Yakimeshi</categoria>
+    <descripcion>Calabaza, cebolla y zanahoria.</descripcion>
+    <precio>120.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="8" disponible="true">
+    <nombre>Yakimeshi mixto</nombre>
+    <categoria>Yakimeshi</categoria>
+    <descripcion>Calabaza, cebolla y zanahoria.</descripcion>
+    <precio>150.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="9" disponible="true">
+    <nombre>Teppanyaki de arrachera</nombre>
+    <categoria>Teppanyaki</categoria>
+    <descripcion>Zanahoria, calabaza, champiñones, cebolla, brócoli y soya.</descripcion>
+    <precio>120.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="10" disponible="true">
+    <nombre>Teppanyaki de pollo</nombre>
+    <categoria>Teppanyaki</categoria>
+    <descripcion>Zanahoria, calabaza, champiñones, cebolla, brócoli y soya.</descripcion>
+    <precio>120.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="11" disponible="true">
+    <nombre>Teppanyaki de camarón</nombre>
+    <categoria>Teppanyaki</categoria>
+    <descripcion>Zanahoria, calabaza, champiñones, cebolla, brócoli y soya.</descripcion>
+    <precio>120.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="12" disponible="true">
+    <nombre>Teppanyaki mixto</nombre>
+    <categoria>Teppanyaki</categoria>
+    <descripcion>Zanahoria, calabaza, champiñones, cebolla, brócoli y soya.</descripcion>
+    <precio>150.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="13" disponible="true">
+    <nombre>Ensalada Fresa</nombre>
+    <categoria>Ensaladas</categoria>
+    <descripcion>Manzana verde, arándanos, queso de cabra, jamón serrano, lechugas y aceite de oliva.</descripcion>
+    <precio>99.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="14" disponible="true">
+    <nombre>Ensalada Mango</nombre>
+    <categoria>Ensaladas</categoria>
+    <descripcion>Almendra fileteada tostada, nuez tostada, lechugas, jícama y espinacas.</descripcion>
+    <precio>99.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="15" disponible="true">
+    <nombre>Ensalada Petricor</nombre>
+    <categoria>Ensaladas</categoria>
+    <descripcion>Lechugas, jitomate, aguacate, queso panela y atún.</descripcion>
+    <precio>99.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="16" disponible="true">
+    <nombre>Papa al horno gratinada (extra)</nombre>
+    <categoria>Guarniciones</categoria>
+    <descripcion>Guarnición extra.</descripcion>
+    <precio>45.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="17" disponible="true">
+    <nombre>Calabaza al horno gratinada (extra)</nombre>
+    <categoria>Guarniciones</categoria>
+    <descripcion>Guarnición extra.</descripcion>
+    <precio>45.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="18" disponible="true">
+    <nombre>Verduras salteadas a la mantequilla (extra)</nombre>
+    <categoria>Guarniciones</categoria>
+    <descripcion>Guarnición extra.</descripcion>
+    <precio>45.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="19" disponible="true">
+    <nombre>Salmón a la plancha</nombre>
+    <categoria>Platos fuertes</categoria>
+    <precio>180.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="20" disponible="true">
+    <nombre>Arrachera a la plancha</nombre>
+    <categoria>Platos fuertes</categoria>
+    <precio>160.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="21" disponible="true">
+    <nombre>Camarones al mojo y mantequilla</nombre>
+    <categoria>Platos fuertes</categoria>
+    <precio>155.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="22" disponible="true">
+    <nombre>Hamburguesa clásica</nombre>
+    <categoria>Snacks</categoria>
+    <precio>70.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="23" disponible="true">
+    <nombre>Hamburguesa de arrachera</nombre>
+    <categoria>Snacks</categoria>
+    <precio>110.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="24" disponible="true">
+    <nombre>Hamburguesa Petricor</nombre>
+    <categoria>Snacks</categoria>
+    <descripcion>Incluye papas.</descripcion>
+    <precio>155.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="25" disponible="true">
+    <nombre>Alitas</nombre>
+    <categoria>Snacks</categoria>
+    <precio>70.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="26" disponible="true">
+    <nombre>Papas a la francesa</nombre>
+    <categoria>Snacks</categoria>
+    <descripcion>Queso amarillo, catsup y salsa Valentina.</descripcion>
+    <precio>70.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="27" disponible="true">
+    <nombre>Udon</nombre>
+    <categoria>Pastas</categoria>
+    <descripcion>Aderezo, zanahoria y cebollín. Aderezo dulce o salado.</descripcion>
+    <precio>120.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="28" disponible="true">
+    <nombre>Spaguetti boloñegsa</nombre>
+    <categoria>Pastas</categoria>
+    <precio>99.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="29" disponible="true">
+    <nombre>Fusilli</nombre>
+    <categoria>Pastas</categoria>
+    <descripcion>Salami, pepperoni y salsa de tomate.</descripcion>
+    <precio>99.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="30" disponible="true">
+    <nombre>Philadelphia</nombre>
+    <categoria>Rollos salados</categoria>
+    <descripcion>Cangrejo, pepino, queso crema y aguacate.</descripcion>
+    <precio>120.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="31" disponible="true">
+    <nombre>California</nombre>
+    <categoria>Rollos salados</categoria>
+    <descripcion>Surimi, pepino, aguacate, queso crema y ajonjolí.</descripcion>
+    <precio>115.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="32" disponible="true">
+    <nombre>Empanizado</nombre>
+    <categoria>Rollos salados</categoria>
+    <descripcion>Arrachera, queso crema, pepino y aguacate.</descripcion>
+    <precio>120.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="33" disponible="true">
+    <nombre>Salmón</nombre>
+    <categoria>Rollos salados</categoria>
+    <descripcion>Aguacate, cebollín, queso crema y surimi.</descripcion>
+    <precio>135.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="34" disponible="true">
+    <nombre>Piña</nombre>
+    <categoria>Rollos dulces</categoria>
+    <descripcion>Queso crema y piña caramelizada.</descripcion>
+    <precio>120.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="35" disponible="true">
+    <nombre>Fresa</nombre>
+    <categoria>Rollos dulces</categoria>
+    <descripcion>Surimi, queso crema y mermelada de fresa.</descripcion>
+    <precio>120.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="36" disponible="true">
+    <nombre>Mango</nombre>
+    <categoria>Rollos dulces</categoria>
+    <descripcion>Surimi, queso crema y mango.</descripcion>
+    <precio>120.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="37" disponible="true">
+    <nombre>Cono de cangrejo</nombre>
+    <categoria>Conos</categoria>
+    <descripcion>Arroz, queso crema y pepino.</descripcion>
+    <precio>60.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="38" disponible="true">
+    <nombre>Cono de camarón</nombre>
+    <categoria>Conos</categoria>
+    <descripcion>Arroz, queso crema y pepino.</descripcion>
+    <precio>60.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="39" disponible="true">
+    <nombre>Cono de surimi</nombre>
+    <categoria>Conos</categoria>
+    <descripcion>Arroz, queso crema y pepino.</descripcion>
+    <precio>60.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="40" disponible="true">
+    <nombre>Agua de Sabor (Jarra)</nombre>
+    <categoria>Bebidas</categoria>
+    <descripcion>Jamaica, Horchata, Tamarindo o Piñada.</descripcion>
+    <precio>53.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="41" disponible="true">
+    <nombre>Limonada / Naranja (Vaso)</nombre>
+    <categoria>Bebidas</categoria>
+    <descripcion>Bebida cítrica refrescante en presentación individual.</descripcion>
+    <precio>32.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="42" disponible="true">
+    <nombre>Cóctel de Frutos Rojos (Jarra)</nombre>
+    <categoria>Bebidas</categoria>
+    <descripcion>Mezcla refrescante de frutos rojos en presentación de jarra.</descripcion>
+    <precio>300.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="43" disponible="true">
+    <nombre>Capuchino</nombre>
+    <categoria>Bebidas</categoria>
+    <descripcion>Café espresso caliente con leche espumada.</descripcion>
+    <precio>40.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="44" disponible="true">
+    <nombre>Oreo Frappé</nombre>
+    <categoria>Bebidas</categoria>
+    <descripcion>Café frío mezclado con galleta Oreo y crema.</descripcion>
+    <precio>80.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="45" disponible="true">
+    <nombre>Tarro Michelada</nombre>
+    <categoria>Bebidas</categoria>
+    <descripcion>Cerveza servida en tarro escarchado con limón y sal.</descripcion>
+    <precio>50.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="46" disponible="true">
+    <nombre>Piña Colada</nombre>
+    <categoria>Bebidas</categoria>
+    <descripcion>Mixología clásica preparada con ron, crema de coco y piña.</descripcion>
+    <precio>55.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="47" disponible="true">
+    <nombre>Clericot (Jarra)</nombre>
+    <categoria>Bebidas</categoria>
+    <descripcion>Vino tinto mezclado con fruta fresca picada en jarra.</descripcion>
+    <precio>350.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="48" disponible="true">
+    <nombre>Carajillo Petricor</nombre>
+    <categoria>Bebidas</categoria>
+    <descripcion>Café espresso agitado con licor, especialidad de la casa.</descripcion>
+    <precio>80.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+  <platillo id="49" disponible="true">
+    <nombre>Vino Tinto (Copa)</nombre>
+    <categoria>Bebidas</categoria>
+    <descripcion>Copa de vino tinto de la casa.</descripcion>
+    <precio>250.00</precio>
+    <fechaRegistro>2026-11-29</fechaRegistro>
+  </platillo>
+</menu>

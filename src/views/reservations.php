@@ -37,5 +37,50 @@
                 </tbody>
             </table>
         </div>
+
+        <h2 class="subheading">Agenda por día</h2>
+        <form method="get" class="row-form agenda-form">
+            <input type="hidden" name="page" value="reservations">
+            <label>Fecha<input type="date" name="fecha" value="<?= h($reservationDate) ?>" required></label>
+            <button class="button button-small" type="submit">Consultar</button>
+        </form>
+        <?php if ($reservationDate !== ''): ?>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Hora</th><th>Cliente</th><th>Teléfono</th><th>Personas</th><th>Estado</th></tr></thead>
+                    <tbody>
+                    <?php foreach ($dayReservations as $item): ?>
+                        <tr>
+                            <td><?= h(substr($item['fecha_hora'], 11, 5)) ?></td>
+                            <td><?= h($item['nombre_cliente']) ?></td>
+                            <td><?= h($item['telefono']) ?></td>
+                            <td><?= (int) $item['personas'] ?></td>
+                            <td><span class="status"><?= h($item['estado']) ?></span></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    <?php if ($dayReservations === []): ?><tr><td colspan="5">No hay reservaciones para ese día.</td></tr><?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        <?php endif; ?>
+
+        <h2 class="subheading">Historial de cambios</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Fecha del cambio</th><th>Reservación</th><th>Cliente</th><th>Estado anterior</th><th>Estado nuevo</th></tr></thead>
+                <tbody>
+                <?php foreach ($reservationLog as $entry): ?>
+                    <tr>
+                        <td><?= h($entry['cambiado_en']) ?></td>
+                        <td>#<?= (int) $entry['reservacion_id'] ?></td>
+                        <td><?= h($entry['nombre_cliente']) ?></td>
+                        <td><?= h($entry['estado_anterior']) ?></td>
+                        <td><span class="status"><?= h($entry['estado_nuevo']) ?></span></td>
+                    </tr>
+                <?php endforeach; ?>
+                <?php if ($reservationLog === []): ?><tr><td colspan="5">Sin cambios registrados.</td></tr><?php endif; ?>
+                </tbody>
+            </table>
+        </div>
     </div>
 </section>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitud de reservación</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #ffffff;
+      --color-paper-2: #f3f3f3;
+      --color-ink: #111111;
+      --color-muted: #444444;
+      --color-accent: #000000;
+      --font-sans: Arial, Helvetica, sans-serif;
+      --font-mono: Menlo, Consolas, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.4rem, 2vw + 0.75rem, 1.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Diagrama de flujo · Reservaciones</p>
+    <h1>Solicitud de reservación</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flujo-reservacion-title flujo-reservacion-desc">
+        <title id="flujo-reservacion-title">Solicitud de reservación de un visitante</title>
+        <desc id="flujo-reservacion-desc">Diagrama de flujo de una solicitud de reservación: validación en el navegador, token CSRF, validación en el servidor e inserción con estado solicitada, sin envío de correo.</desc>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#444444"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#000000"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="360" y1="96" x2="360" y2="108" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="360" y1="180" x2="360" y2="196" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="360" y1="268" x2="360" y2="284" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="360" y1="356" x2="360" y2="376" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="360" y1="432" x2="360" y2="452" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<line x1="476" y1="144" x2="600" y2="144" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="476" y1="232" x2="600" y2="232" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="476" y1="320" x2="600" y2="320" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="368" y="182" width="60" height="12" rx="2" fill="#ffffff"/>
+<text x="398.0" y="191" fill="#444444" font-size="8" font-family="Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ · POST</text>
+<rect x="368" y="270" width="22" height="12" rx="2" fill="#ffffff"/>
+<text x="379.0" y="279" fill="#444444" font-size="8" font-family="Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+<rect x="368" y="360" width="22" height="12" rx="2" fill="#ffffff"/>
+<text x="379.0" y="369" fill="#444444" font-size="8" font-family="Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+<rect x="527" y="124" width="22" height="12" rx="2" fill="#ffffff"/>
+<text x="538" y="133" fill="#444444" font-size="8" font-family="Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+<rect x="527" y="212" width="22" height="12" rx="2" fill="#ffffff"/>
+<text x="538" y="221" fill="#444444" font-size="8" font-family="Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+<rect x="527" y="300" width="22" height="12" rx="2" fill="#ffffff"/>
+<text x="538" y="309" fill="#444444" font-size="8" font-family="Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+<text x="228" y="147" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="end">app.js</text>
+<text x="228" y="235" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="end">verifyCsrf()</text>
+<text x="228" y="323" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="end">actions.php</text>
+<rect x="220" y="40" width="280" height="56" rx="20" fill="#ffffff"/>
+<rect x="220" y="40" width="280" height="56" rx="20" fill="#f3f3f3" stroke="#5a5a5a" stroke-width="1"/>
+<text x="360.0" y="61" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Visitante llena la solicitud</text>
+<text x="360.0" y="73" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">nombre, correo, teléfono, fecha,</text>
+<text x="360.0" y="85" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">hora, personas (1–20), notas</text>
+<polygon points="360,108 476,144 360,180 244,144" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="360" y="140" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">¿Datos completos y</text>
+<text x="360" y="156" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">fecha y hora futuras?</text>
+<rect x="600" y="120" width="264" height="48" rx="6" fill="#ffffff"/>
+<rect x="600" y="120" width="264" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="732.0" y="143" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Muestra aviso en el formulario</text>
+<text x="732.0" y="155" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">el formulario no se envía</text>
+<polygon points="360,196 476,232 360,268 244,232" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="360" y="228" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">¿El token CSRF</text>
+<text x="360" y="244" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">coincide?</text>
+<rect x="600" y="208" width="264" height="48" rx="20" fill="#ffffff"/>
+<rect x="600" y="208" width="264" height="48" rx="20" fill="#f3f3f3" stroke="#5a5a5a" stroke-width="1"/>
+<text x="732.0" y="231" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Error 403</text>
+<text x="732.0" y="243" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">solicitud no válida</text>
+<polygon points="360,284 476,320 360,356 244,320" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="360" y="316" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">¿El servidor valida</text>
+<text x="360" y="332" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">datos y fecha futura?</text>
+<rect x="600" y="296" width="264" height="48" rx="6" fill="#ffffff"/>
+<rect x="600" y="296" width="264" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="732.0" y="319" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">“Revisa tus datos…”</text>
+<text x="732.0" y="331" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">mensaje · respuesta 400</text>
+<rect x="220" y="376" width="280" height="56" rx="6" fill="#ffffff"/>
+<rect x="220" y="376" width="280" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="360.0" y="397" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Guarda la reservación</text>
+<text x="360.0" y="409" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">INSERT INTO reservaciones</text>
+<text x="360.0" y="421" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">estado = &#x27;solicitada&#x27;</text>
+<rect x="220" y="452" width="280" height="56" rx="20" fill="#ffffff"/>
+<rect x="220" y="452" width="280" height="56" rx="20" fill="rgba(0,0,0,0.07)" stroke="#000000" stroke-width="2"/>
+<text x="360.0" y="473" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">La solicitud quedó registrada</text>
+<text x="360.0" y="485" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">sin correo automático:</text>
+<text x="360.0" y="497" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">se confirma llamando al restaurante</text>
+<line x1="40" y1="532" x2="920" y2="532" stroke="rgba(0,0,0,0.14)" stroke-width="0.8"/>
+<text x="40" y="548" fill="#444444" font-size="8" font-family="Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.18em">LEYENDA · LA FORMA INDICA EL TIPO</text>
+<rect x="40" y="564" width="24" height="12" rx="6" fill="#f3f3f3" stroke="#5a5a5a" stroke-width="1"/>
+<text x="72" y="574" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">Inicio / fin (óvalo)</text>
+<rect x="216" y="564" width="24" height="12" rx="2" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="248" y="574" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">Paso o mensaje (rectángulo)</text>
+<polygon points="428,570 440,564 452,570 440,576" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="464" y="574" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">Decisión (rombo)</text>
+<rect x="592" y="564" width="24" height="12" rx="2" fill="rgba(0,0,0,0.07)" stroke="#000000" stroke-width="2"/>
+<text x="624" y="574" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">Solicitud registrada</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

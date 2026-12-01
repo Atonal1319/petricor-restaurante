@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de acceso a páginas privadas</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #ffffff;
+      --color-paper-2: #f3f3f3;
+      --color-ink: #111111;
+      --color-muted: #444444;
+      --color-accent: #000000;
+      --font-sans: Arial, Helvetica, sans-serif;
+      --font-mono: Menlo, Consolas, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.4rem, 2vw + 0.75rem, 1.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Diagrama de flujo · Autorización</p>
+    <h1>Control de acceso a páginas privadas</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flujo-acceso-title flujo-acceso-desc">
+        <title id="flujo-acceso-title">Control de acceso por sesión y rol</title>
+        <desc id="flujo-acceso-desc">Diagrama de flujo del control de acceso: sin sesión se redirige a Ingresar, con un rol no permitido se responde 403 y en otro caso se muestra la vista; incluye la tabla de roles por página.</desc>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#444444"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#000000"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="260" y1="104" x2="260" y2="156" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="260" y1="236" x2="260" y2="284" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<line x1="260" y1="364" x2="260" y2="404" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<line x1="376" y1="196" x2="500" y2="196" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="376" y1="324" x2="500" y2="324" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="268" y="254" width="22" height="12" rx="2" fill="#ffffff"/>
+<text x="279.0" y="263" fill="#111111" font-size="8" font-weight="700" font-family="Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+<rect x="268" y="378" width="22" height="12" rx="2" fill="#ffffff"/>
+<text x="279.0" y="387" fill="#111111" font-size="8" font-weight="700" font-family="Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+<rect x="427" y="176" width="22" height="12" rx="2" fill="#ffffff"/>
+<text x="438" y="185" fill="#444444" font-size="8" font-family="Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+<rect x="427" y="304" width="22" height="12" rx="2" fill="#ffffff"/>
+<text x="438" y="313" fill="#444444" font-size="8" font-family="Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+<text x="132" y="199" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="end">requireLogin()</text>
+<text x="132" y="327" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="end">requireRoles()</text>
+<rect x="140" y="48" width="240" height="56" rx="20" fill="#ffffff"/>
+<rect x="140" y="48" width="240" height="56" rx="20" fill="#f3f3f3" stroke="#5a5a5a" stroke-width="1"/>
+<text x="260.0" y="75" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Pide una página privada</text>
+<text x="260.0" y="87" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">index.php · ?page=…</text>
+<polygon points="260,156 376,196 260,236 144,196" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="260" y="192" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">¿Hay una sesión</text>
+<text x="260" y="208" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">iniciada?</text>
+<rect x="500" y="168" width="216" height="56" rx="20" fill="#ffffff"/>
+<rect x="500" y="168" width="216" height="56" rx="20" fill="#f3f3f3" stroke="#5a5a5a" stroke-width="1"/>
+<text x="608.0" y="195" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Redirige a Ingresar</text>
+<text x="608.0" y="207" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=login</text>
+<polygon points="260,284 376,324 260,364 144,324" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="260" y="320" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">¿Su rol está</text>
+<text x="260" y="336" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">permitido?</text>
+<rect x="500" y="296" width="216" height="56" rx="20" fill="#ffffff"/>
+<rect x="500" y="296" width="216" height="56" rx="20" fill="#f3f3f3" stroke="#5a5a5a" stroke-width="1"/>
+<text x="608.0" y="323" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Error 403</text>
+<text x="608.0" y="335" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">“No tienes permiso…”</text>
+<rect x="140" y="404" width="240" height="48" rx="6" fill="#ffffff"/>
+<rect x="140" y="404" width="240" height="48" rx="6" fill="rgba(0,0,0,0.07)" stroke="#000000" stroke-width="2"/>
+<text x="260.0" y="433" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Muestra la vista</text>
+<text x="752" y="56" fill="#444444" font-size="8" font-family="Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.16em">PÁGINA → ROLES</text>
+<line x1="752" y1="64" x2="920" y2="64" stroke="#bdbdbd" stroke-width="0.8"/>
+<text x="752" y="84" fill="#111111" font-size="9" font-weight="700" font-family="Menlo, Consolas, monospace" text-anchor="start">account · orders</text>
+<text x="752" y="98" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">solo sesión iniciada</text>
+<text x="752" y="112" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">(cualquier rol)</text>
+<line x1="752" y1="124" x2="920" y2="124" stroke="rgba(0,0,0,0.14)" stroke-width="0.8"/>
+<text x="752" y="144" fill="#111111" font-size="9" font-weight="700" font-family="Menlo, Consolas, monospace" text-anchor="start">reservations</text>
+<text x="752" y="158" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">administrador, gerente,</text>
+<text x="752" y="172" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">mesero</text>
+<line x1="752" y1="184" x2="920" y2="184" stroke="rgba(0,0,0,0.14)" stroke-width="0.8"/>
+<text x="752" y="204" fill="#111111" font-size="9" font-weight="700" font-family="Menlo, Consolas, monospace" text-anchor="start">inventory</text>
+<text x="752" y="218" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">administrador, gerente,</text>
+<text x="752" y="232" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">cocinero</text>
+<line x1="752" y1="244" x2="920" y2="244" stroke="rgba(0,0,0,0.14)" stroke-width="0.8"/>
+<text x="752" y="264" fill="#111111" font-size="9" font-weight="700" font-family="Menlo, Consolas, monospace" text-anchor="start">menu_admin · reports</text>
+<text x="752" y="278" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">administrador, gerente</text>
+<line x1="752" y1="290" x2="920" y2="290" stroke="rgba(0,0,0,0.14)" stroke-width="0.8"/>
+<text x="752" y="310" fill="#444444" font-size="9" font-style="italic" font-family="Arial, Helvetica, sans-serif" text-anchor="start">Las páginas que solo piden</text>
+<text x="752" y="324" fill="#444444" font-size="9" font-style="italic" font-family="Arial, Helvetica, sans-serif" text-anchor="start">sesión omiten la segunda decisión.</text>
+<line x1="40" y1="512" x2="920" y2="512" stroke="rgba(0,0,0,0.14)" stroke-width="0.8"/>
+<text x="40" y="528" fill="#444444" font-size="8" font-family="Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.18em">LEYENDA · LA FORMA INDICA EL TIPO</text>
+<rect x="40" y="544" width="24" height="12" rx="6" fill="#f3f3f3" stroke="#5a5a5a" stroke-width="1"/>
+<text x="72" y="554" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">Inicio / fin (óvalo)</text>
+<rect x="216" y="544" width="24" height="12" rx="2" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="248" y="554" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">Paso o mensaje (rectángulo)</text>
+<polygon points="428,550 440,544 452,550 440,556" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="464" y="554" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">Decisión (rombo)</text>
+<rect x="592" y="544" width="24" height="12" rx="2" fill="rgba(0,0,0,0.07)" stroke="#000000" stroke-width="2"/>
+<text x="624" y="554" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">Acceso concedido</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

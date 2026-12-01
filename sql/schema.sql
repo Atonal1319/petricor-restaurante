@@ -150,3 +150,28 @@ CREATE TABLE IF NOT EXISTS movimientos_inventario (
     CONSTRAINT fk_movimientos_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE SET NULL,
     INDEX idx_movimientos_fecha (creado_en)
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS bitacora_reservaciones (
+    id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+    reservacion_id INT UNSIGNED NOT NULL,
+    estado_anterior VARCHAR(20) NOT NULL,
+    estado_nuevo VARCHAR(20) NOT NULL,
+    cambiado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_bitacora_reservacion FOREIGN KEY (reservacion_id) REFERENCES reservaciones(id) ON DELETE CASCADE,
+    INDEX idx_bitacora_fecha (cambiado_en)
+) ENGINE=InnoDB;
+
+DROP TRIGGER IF EXISTS trg_reservaciones_bitacora;
+CREATE TRIGGER trg_reservaciones_bitacora
+    AFTER UPDATE ON reservaciones
+    FOR EACH ROW
+    INSERT INTO bitacora_reservaciones (reservacion_id, estado_anterior, estado_nuevo)
+    SELECT NEW.id, OLD.estado, NEW.estado FROM DUAL WHERE OLD.estado <> NEW.estado;
+
+DROP PROCEDURE IF EXISTS sp_reservaciones_por_fecha;
+CREATE PROCEDURE sp_reservaciones_por_fecha(IN p_fecha DATE)
+    SQL SECURITY INVOKER
+    SELECT id, nombre_cliente, telefono, personas, fecha_hora, estado
+    FROM reservaciones
+    WHERE DATE(fecha_hora) = p_fecha
+    ORDER BY fecha_hora;

@@ -95,7 +95,7 @@ Abre <http://127.0.0.1:8080>. El servidor incorporado es solo para desarrollo.
 | `/?page=reservation` | Guarda solicitudes en la base local; no envía correos automáticos ni confirma la reserva. |
 | `/?page=register` / `/?page=login` | Cuenta de cliente y acceso. |
 | `/?page=orders` | Consulta de pedidos del cliente o cola operativa del personal. |
-| `/?page=reservations` | Confirmar, completar o cancelar solicitudes. |
+| `/?page=reservations` | Confirmar, completar o cancelar solicitudes; agenda por día (procedimiento `sp_reservaciones_por_fecha`) e historial de cambios (trigger `trg_reservaciones_bitacora`). |
 | `/?page=menu_admin` | Crear y editar platillos y disponibilidad. |
 | `/?page=inventory` | Entradas, ajustes, alertas y auditoría de insumos. |
 | `/?page=reports` | Pagos registrados, ventas por producto y alertas. |
@@ -158,26 +158,36 @@ bancarios ni se envían notificaciones por correo desde la app.
 - [Manual técnico e instalación](docs/manual_tecnico.md)
 - [Borrador académico de contrato de servicios](docs/contrato_servicios.md)
 - [Créditos y autorización de imágenes](docs/creditos_imagenes.md)
-- [Memoria LaTeX y PDF](docs/memoria.tex), [PDF compilado](docs/memoria.pdf)
+- [Documentación final en LaTeX](docs/latex/documentacion_petricor.tex) y [PDF compilado](docs/latex/documentacion_petricor.pdf)
+- [Diagramas fuente en HTML](docs/diagramas/)
 
-Para regenerar el compendio con Tectonic:
+Para regenerar el PDF (requiere XeLaTeX y la fuente Arial):
 
 ```bash
-cd docs
-tectonic memoria.tex
+cd docs/latex
+xelatex documentacion_petricor.tex
+xelatex documentacion_petricor.tex
+```
+
+## XML y esquema
+
+`public/data/menu.xml` contiene la carta y se valida contra `public/data/menu.xsd`:
+
+```bash
+python3 -m pip install lxml
+python3 scripts/validar_xml.py
 ```
 
 ```text
 public/       Páginas, robots.txt, sitemap.xml y recursos públicos
 src/          Sesión, PDO, acciones y vistas PHP
-sql/          Esquema relacional InnoDB
+sql/          Esquema InnoDB, trigger y procedimiento almacenado
 scripts/      Catálogo, seed demo, simulador de pago local y alta de personal
 docs/         Modelado, manuales, contrato y memoria
 ```
 
 La web utiliza el logotipo y fotografías publicadas por Petricor Restaurante en
-Facebook y Google Maps. Las imágenes heredadas de Pexels permanecen como archivos
-sin uso en la versión pública; consulta `docs/creditos_imagenes.md`.
+Facebook y Google Maps; consulta `docs/creditos_imagenes.md`.
 
 ## Validar sintaxis
 

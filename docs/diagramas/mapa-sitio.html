@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa de sitio de Petricor Restaurante</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #ffffff;
+      --color-ink:     #111111;
+      --color-muted:   #444444;
+      --color-accent:  #000000;
+      --font-sans:     Arial, Helvetica, sans-serif;
+      --font-mono:     Menlo, Consolas, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.4rem, 2vw + 0.75rem, 1.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Mapa de sitio · Petricor Restaurante</p>
+    <h1>Mapa de sitio de Petricor Restaurante</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mapa-sitio-title mapa-sitio-desc">
+        <title id="mapa-sitio-title">Mapa de sitio de Petricor Restaurante</title>
+        <desc id="mapa-sitio-desc">Árbol jerárquico del sitio: desde Inicio se desprenden siete páginas públicas y seis páginas del área con sesión, cada una con su ruta y los roles que pueden abrirla.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#444444"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#000000"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#333333"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#ffffff"/>
+        <!-- Zonas (ramas) -->
+        <rect x="40" y="128" width="392" height="356" rx="6" fill="#f3f3f3" stroke="rgba(0,0,0,0.14)" stroke-width="1"/>
+        <text x="52" y="146" fill="#444444" font-size="8" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="start" letter-spacing="0.14em">ACCESO LIBRE</text>
+        <rect x="448" y="128" width="472" height="356" rx="6" fill="#f3f3f3" stroke="rgba(0,0,0,0.14)" stroke-width="1"/>
+        <text x="460" y="146" fill="#444444" font-size="8" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="start" letter-spacing="0.14em">REQUIERE SESIÓN</text>
+        <!-- Conectores (antes que las cajas) -->
+        <path d="M 480 88 L 480 100" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 480 100 Q 480 108 472 108 L 244 108 Q 236 108 236 116 L 236 160" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 480 100 Q 480 108 488 108 L 676 108 Q 684 108 684 116 L 684 160" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 236 208 L 236 438 Q 236 446 228 446 L 224 446" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 236 254 L 224 254" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 236 254 L 248 254" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 236 318 L 224 318" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 236 318 L 248 318" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 236 382 L 224 382" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 236 382 L 248 382" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 684 208 L 684 386" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 684 258 L 672 258" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 684 258 L 696 258" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 684 322 L 672 322" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 684 322 L 696 322" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 684 386 L 672 386" fill="none" stroke="#444444" stroke-width="1"/>
+        <path d="M 684 386 L 696 386" fill="none" stroke="#444444" stroke-width="1"/>
+        <!-- Raíz -->
+        <rect x="360" y="40" width="240" height="48" rx="6" fill="#ffffff"/>
+        <rect x="360" y="40" width="240" height="48" rx="6" fill="rgba(0,0,0,0.07)" stroke="#000000" stroke-width="2"/>
+        <text x="480" y="60" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Petricor Restaurante — Inicio</text>
+        <text x="480" y="76" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/</text>
+        <!-- Ramas -->
+        <rect x="148" y="160" width="176" height="48" rx="6" fill="#ffffff"/>
+        <rect x="148" y="160" width="176" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <text x="236" y="180" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Páginas públicas</text>
+        <text x="236" y="196" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">sin iniciar sesión</text>
+        <rect x="588" y="160" width="192" height="48" rx="6" fill="#ffffff"/>
+        <rect x="588" y="160" width="192" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <text x="684" y="180" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Área con sesión</text>
+        <text x="684" y="196" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">requiere ingresar</text>
+        <!-- Hojas: páginas públicas -->
+        <rect x="52" y="232" width="172" height="44" rx="6" fill="#ffffff"/>
+        <rect x="52" y="232" width="172" height="44" rx="6" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="138" y="251" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">La carta</text>
+        <text x="138" y="265" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=menu</text>
+        <rect x="52" y="296" width="172" height="44" rx="6" fill="#ffffff"/>
+        <rect x="52" y="296" width="172" height="44" rx="6" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="138" y="315" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Sobre Petricor</text>
+        <text x="138" y="329" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=story</text>
+        <rect x="52" y="360" width="172" height="44" rx="6" fill="#ffffff"/>
+        <rect x="52" y="360" width="172" height="44" rx="6" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="138" y="379" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Desayunos y reuniones</text>
+        <text x="138" y="393" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=experiences</text>
+        <rect x="52" y="424" width="172" height="44" rx="6" fill="#ffffff"/>
+        <rect x="52" y="424" width="172" height="44" rx="6" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="138" y="443" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Visítanos / contacto</text>
+        <text x="138" y="457" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=contact</text>
+        <rect x="248" y="232" width="172" height="44" rx="6" fill="#ffffff"/>
+        <rect x="248" y="232" width="172" height="44" rx="6" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="334" y="251" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Reservar mesa</text>
+        <text x="334" y="265" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=reservation</text>
+        <rect x="248" y="296" width="172" height="44" rx="6" fill="#ffffff"/>
+        <rect x="248" y="296" width="172" height="44" rx="6" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="334" y="315" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Ingresar</text>
+        <text x="334" y="329" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=login</text>
+        <rect x="248" y="360" width="172" height="44" rx="6" fill="#ffffff"/>
+        <rect x="248" y="360" width="172" height="44" rx="6" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="334" y="379" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Crear cuenta</text>
+        <text x="334" y="393" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=register</text>
+        <!-- Hojas: área con sesión -->
+        <rect x="460" y="232" width="212" height="52" rx="6" fill="#ffffff"/>
+        <rect x="460" y="232" width="212" height="52" rx="6" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="566" y="250" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Mi cuenta</text>
+        <text x="566" y="263" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=account</text>
+        <text x="566" y="276" fill="#5a5a5a" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">cualquier usuario con sesión</text>
+        <rect x="460" y="296" width="212" height="52" rx="6" fill="#ffffff"/>
+        <rect x="460" y="296" width="212" height="52" rx="6" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="566" y="314" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Pedidos</text>
+        <text x="566" y="327" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=orders</text>
+        <text x="566" y="340" fill="#5a5a5a" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">cliente y personal</text>
+        <rect x="460" y="360" width="212" height="52" rx="6" fill="#ffffff"/>
+        <rect x="460" y="360" width="212" height="52" rx="6" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="566" y="378" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Reservaciones</text>
+        <text x="566" y="391" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=reservations</text>
+        <text x="566" y="404" fill="#5a5a5a" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">administrador · gerente · mesero</text>
+        <rect x="696" y="232" width="212" height="52" rx="6" fill="#ffffff"/>
+        <rect x="696" y="232" width="212" height="52" rx="6" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="802" y="250" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Administrar menú</text>
+        <text x="802" y="263" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=menu_admin</text>
+        <text x="802" y="276" fill="#5a5a5a" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">administrador · gerente</text>
+        <rect x="696" y="296" width="212" height="52" rx="6" fill="#ffffff"/>
+        <rect x="696" y="296" width="212" height="52" rx="6" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="802" y="314" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Inventario</text>
+        <text x="802" y="327" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=inventory</text>
+        <text x="802" y="340" fill="#5a5a5a" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">administrador · gerente · cocinero</text>
+        <rect x="696" y="360" width="212" height="52" rx="6" fill="#ffffff"/>
+        <rect x="696" y="360" width="212" height="52" rx="6" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="802" y="378" fill="#111111" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Reportes</text>
+        <text x="802" y="391" fill="#444444" font-size="9" font-family="Menlo, Consolas, monospace" text-anchor="middle">/?page=reports</text>
+        <text x="802" y="404" fill="#5a5a5a" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">administrador · gerente</text>
+        <!-- Convenciones -->
+        <line x1="40" y1="512" x2="920" y2="512" stroke="rgba(0,0,0,0.14)" stroke-width="0.8"/>
+        <text x="40" y="532" fill="#444444" font-size="8" font-weight="700" font-family="Arial, Helvetica, sans-serif" text-anchor="start" letter-spacing="0.14em">CONVENCIONES</text>
+        <rect x="40" y="544" width="14" height="10" rx="2" fill="rgba(0,0,0,0.07)" stroke="#000000" stroke-width="2"/>
+        <text x="60" y="553" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">Raíz: página de inicio</text>
+        <rect x="200" y="544" width="14" height="10" rx="2" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <text x="220" y="553" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">Rama del sitio</text>
+        <rect x="320" y="544" width="14" height="10" rx="2" fill="#ffffff" stroke="#5a5a5a" stroke-width="0.8"/>
+        <text x="340" y="553" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">Página</text>
+        <text x="420" y="553" fill="#444444" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-style="italic">En cada página: nombre, ruta y, en el área con sesión, los roles con acceso.</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -18,14 +18,8 @@ restaurante las proporcione. Cada tarjeta del menú conserva la etiqueta
 | `public/assets/images/petricor-publicacion-plato.jpg` | Publicación de [Petricor Restaurante en Facebook](https://www.facebook.com/photo.php?fbid=122242211528566341&set=pb.61566990253664.-2207520000&type=3). | Galería editorial; el nombre del platillo no está identificado. |
 | `public/assets/images/petricor-publicacion-pastas.jpg` | Publicación de [Petricor Restaurante en Facebook](https://www.facebook.com/photo.php?fbid=122240165552566341&set=pb.61566990253664.-2207520000&type=3). | Galería editorial; no se asocia a productos concretos del catálogo. |
 | `public/assets/images/petricor-publicacion-bebida.jpg` | Publicación de [Petricor Restaurante en Facebook](https://www.facebook.com/photo.php?fbid=122241385496566341&set=pb.61566990253664.-2207520000&type=3). | Galería editorial; las tarjetas de bebidas usan referencias distintas de Pexels, asignadas por producto en `src/views/menu.php`. |
-| `public/assets/images/petricor-facebook-01.jpg` | Fotografía visible en el perfil público oficial de Petricor Restaurante. | Platillo editorial. |
-| `public/assets/images/petricor-facebook-03.jpg` | Publicación visible en el perfil público oficial de Petricor Restaurante. | Referencia gráfica de menú. |
 | `public/assets/images/petricor-facebook-04.jpg` | Publicación visible en el perfil público oficial de Petricor Restaurante. | Interior y ambiente del restaurante. |
 | `public/assets/images/petricor-facebook-05.jpg` | Publicación visible en el perfil público oficial de Petricor Restaurante. | Interior y ambiente del restaurante. |
-| `public/assets/images/petricor-facebook-06.jpg` | Publicación visible en el perfil público oficial de Petricor Restaurante. | Bebida editorial. |
-| `public/assets/images/petricor-facebook-02.jpg` | Publicación visible en el perfil público oficial de Petricor Restaurante. | Recurso oficial conservado para futura ampliación. |
-| `public/assets/images/petricor-facebook-07.jpg` | Publicación visible en el perfil público oficial de Petricor Restaurante. | Recurso oficial conservado para futura ampliación. |
-| `public/assets/images/petricor-facebook-08.jpg` | Publicación visible en el perfil público oficial de Petricor Restaurante. | Promoción de sushi y rollos. |
 
 ## Referencias fotográficas del menú
 

@@ -32,6 +32,9 @@ $dishes = [];
 $categories = [];
 $orders = [];
 $reservations = [];
+$reservationDate = '';
+$dayReservations = [];
+$reservationLog = [];
 $ingredients = [];
 $inventoryMovements = [];
 $adminDishes = [];
@@ -82,8 +85,27 @@ try {
     }
 
     if ($page === 'reservations') {
+        $reservationDate = $_GET['fecha'] ?? '';
+        $validDate = is_string($reservationDate)
+            ? DateTimeImmutable::createFromFormat('!Y-m-d', $reservationDate)
+            : false;
+        if ($validDate !== false && $validDate->format('Y-m-d') === $reservationDate) {
+            $statement = $pdo->prepare('CALL sp_reservaciones_por_fecha(?)');
+            $statement->execute([$reservationDate]);
+            $dayReservations = $statement->fetchAll();
+            $statement->closeCursor();
+        } else {
+            $reservationDate = '';
+        }
         $reservations = $pdo->query(
             'SELECT * FROM reservaciones ORDER BY fecha_hora DESC LIMIT 100'
+        )->fetchAll();
+        $reservationLog = $pdo->query(
+            'SELECT b.reservacion_id, b.estado_anterior, b.estado_nuevo, b.cambiado_en,
+                    r.nombre_cliente
+             FROM bitacora_reservaciones b
+             JOIN reservaciones r ON r.id = b.reservacion_id
+             ORDER BY b.id DESC LIMIT 20'
         )->fetchAll();
     }
 

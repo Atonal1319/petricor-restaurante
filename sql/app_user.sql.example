@@ -14,3 +14,5 @@ GRANT SELECT, INSERT ON petricor_restaurante.pagos TO 'petricor_app'@'127.0.0.1'
 GRANT SELECT, UPDATE ON petricor_restaurante.ingredientes TO 'petricor_app'@'127.0.0.1';
 GRANT SELECT ON petricor_restaurante.recetas TO 'petricor_app'@'127.0.0.1';
 GRANT INSERT, SELECT, UPDATE ON petricor_restaurante.movimientos_inventario TO 'petricor_app'@'127.0.0.1';
+GRANT SELECT ON petricor_restaurante.bitacora_reservaciones TO 'petricor_app'@'127.0.0.1';
+GRANT EXECUTE ON PROCEDURE petricor_restaurante.sp_reservaciones_por_fecha TO 'petricor_app'@'127.0.0.1';

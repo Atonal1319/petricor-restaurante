@@ -180,11 +180,12 @@ usuarios 1 ── * reservaciones       (cuenta opcional)
 usuarios 1 ── * pedidos             (cuenta opcional)
 pedidos 1 ── * pedido_detalles * ── 1 platillos
 pedidos 1 ── 0..1 pagos
+reservaciones 1 ── * bitacora_reservaciones (trigger)
 ingredientes 1 ── * movimientos_inventario
 usuarios 1 ── * movimientos_inventario (usuario opcional)
 ```
 
-El esquema contiene doce tablas InnoDB. Los detalles de pedido conservan el
+El esquema contiene trece tablas InnoDB, el trigger `trg_reservaciones_bitacora` y el procedimiento `sp_reservaciones_por_fecha`. Los detalles de pedido conservan el
 `precio_unitario` histórico; cambios posteriores del menú no alteran pedidos
 anteriores. El esquema se crea en la base nueva `petricor_restaurante`; no se
 ejecutó una migración sobre `casona_fogon`.
