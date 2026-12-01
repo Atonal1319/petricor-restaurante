@@ -39,13 +39,6 @@
 
 \newcommand{\ruta}[1]{\texttt{#1}}
 
-\newcommand{\captura}[1]{%
-  \begin{center}
-  \fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}
-  \centering\small Espacio para captura de pantalla:\\[4pt] \textit{#1}
-  \end{minipage}}
-  \end{center}}
-
 \newcommand{\figura}[3]{%
   \begin{figure}[H]
   \centering
@@ -624,7 +617,6 @@ CALL sp_reservaciones_por_fecha('2026-12-03');
 
 La consulta a la bitácora muestra el registro \textit{solicitada} $\rightarrow$ \textit{confirmada} y el procedimiento devuelve las reservaciones de ese día.
 
-\captura{resultado de \texttt{SELECT * FROM bitacora\_reservaciones} en phpMyAdmin.}
 
 \subsection{Pruebas realizadas}
 
@@ -739,7 +731,6 @@ Reportes & Administrador y gerente \\ \hline
   \item El \textbf{Historial de cambios} muestra cada cambio de estado con su fecha.
 \end{enumerate}
 \figura{capturas/12-reservaciones.jpg}{Solicitudes de reservación vistas por el personal.}{0.9}
-\captura{agenda por día e historial de cambios.}
 
 \subsubsection{Atender pedidos}
 En \textbf{Pedidos}, elegir el siguiente estado del pedido y pulsar \textbf{Actualizar}. Si se cancela, los insumos se devuelven automáticamente al inventario.
