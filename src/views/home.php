@@ -68,7 +68,17 @@ $offerCategories = [
         </div>
         <div class="petricor-offer-grid">
             <?php foreach ($offerCategories as $index => $category): ?>
-                <a class="petricor-offer-card" href="/?page=menu">
+                <?php
+                $hasCategoryDishes = array_filter(
+                    $dishes,
+                    static fn (array $dish): bool => $dish['categoria'] === $category['name']
+                        && (int) $dish['disponible'] === 1
+                ) !== [];
+                $categoryTarget = $hasCategoryDishes
+                    ? 'menu-category-' . strtolower(str_replace(' ', '-', $category['name']))
+                    : 'menu-catalog';
+                ?>
+                <a class="petricor-offer-card" href="/?page=menu#<?= h($categoryTarget) ?>">
                     <span class="petricor-offer-number"><?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></span>
                     <strong><?= h($category['name']) ?></strong>
                     <span><?= h($category['description']) ?></span>
@@ -98,7 +108,7 @@ $offerCategories = [
             <p class="eyebrow"><span class="eyebrow-line"></span> De la cocina de Petricor</p>
             <h2>Una mesa,<br><em>muchas posibilidades.</em></h2>
             <p>Rollos, preparaciones con arroz, platos fuertes, pastas y más. La carta completa cambia según las opciones vigentes del restaurante; consúltala antes de ordenar.</p>
-            <a class="button" href="tel:+522454522325">Consultar menú y precios <span aria-hidden="true">↗</span></a>
+            <a class="button" href="tel:+522454522325">Llamar para menú y precios <span aria-hidden="true">↗</span></a>
         </div>
         <figure class="petricor-menu-photo">
             <img src="/assets/images/petricor-plato.jpg" alt="Platillo fotografiado por Restaurante Petricor" loading="lazy">

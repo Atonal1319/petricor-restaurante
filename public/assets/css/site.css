@@ -3265,6 +3265,7 @@ html {
 
     .nav {
         column-gap: 6px;
+        grid-template-columns: minmax(46px, 1fr) auto minmax(46px, 1fr);
     }
 
     .nav-action {
@@ -3272,12 +3273,43 @@ html {
     }
 
     .nav-actions .nav-reserve {
-        padding: 11px 9px;
-        font-size: 0.57rem;
+        display: none;
     }
 
     .welcome-copy .text-link + .text-link {
         margin-left: 0;
+    }
+
+    .menu-catalog-grid {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        gap: 14px;
+        padding-bottom: 12px;
+        overscroll-behavior-x: contain;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 1px;
+        scrollbar-color: var(--wine) transparent;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .menu-item-card {
+        flex: 0 0 88%;
+        min-width: 0;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    .menu-sections {
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .menu-category-section {
+        min-width: 0;
     }
 }
 
